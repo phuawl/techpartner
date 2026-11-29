@@ -1,36 +1,247 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ASEAN Technology Partners — corporate website
 
-## Getting Started
+The corporate website for **ASEAN Technology Partners**, a Singapore-based, founder-led commercial expansion partner for international enterprise technology companies entering or growing across Southeast Asia.
 
-First, run the development server:
+> Positioning: *Your outsourced ASEAN revenue organisation for enterprise technology.*
+
+Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS 4** and **Lucide** icons. Every page is statically prerendered; the only server code is the contact-form API route.
+
+---
+
+## Quick start
+
+Requires **Node.js 20.9 or later** (developed on Node 26).
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env.local
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>. With no environment variables set, the site runs fully and the contact form works in **development mode**: it validates input and tells the visitor clearly that nothing was sent.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Production build (static prerendering) |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint (Next.js core-web-vitals + TypeScript rules) |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm run check` | Lint, typecheck and build in sequence — run before deploying |
+| `npm run generate:map` | Regenerate the Southeast Asia map assets (see [Maps](#maps)) |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+content/insights/          Markdown articles (front matter + body)
+public/geo/                Generated map SVGs (dark hero base, light markets map)
+scripts/generate-sea-map.mjs  Builds map assets from Natural Earth data
+src/
+  app/                     Routes (App Router)
+    page.tsx               Home
+    services/              Overview + one folder per service
+    technology-focus/  asean-markets/  why-us/  about/  partners/
+    insights/              Index + [slug] article pages
+    contact/  privacy/
+    api/contact/route.ts   Contact form endpoint
+    sitemap.ts  robots.ts  opengraph-image.tsx  icon.svg  apple-icon.tsx
+  config/site.ts           Company details, founder profile, contact & integrations
+  content/                 All page copy as typed data
+    navigation.ts  services.ts  technology.ts  markets.ts  company.ts
+  components/
+    layout/                Header (dropdown + mobile menu), footer, logo, analytics
+    sections/              Reusable page sections (hero, services, FAQ, CTA, …)
+    pages/service-page.tsx Shared template for the three service pages
+    geo/                   Hero network map, markets map, generated coordinates
+    forms/contact-form.tsx Accessible client-side form
+    ui/                    Primitives (Container, Section, buttons, icons)
+    seo/json-ld.tsx        Structured data renderer
+  lib/                     Metadata, structured data, insights loader,
+                           contact schema/options/delivery, analytics helper
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Editing content
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Almost all copy lives in typed data files, so most edits do not touch components.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| To change… | Edit |
+| --- | --- |
+| Company name, positioning, location | `src/config/site.ts` |
+| Founder name, role, photo, LinkedIn | environment variables (see below) or `src/config/site.ts` |
+| Navigation and primary CTA | `src/content/navigation.ts` |
+| Service pages (scope, deliverables, phases, FAQs) | `src/content/services.ts` |
+| Technology categories | `src/content/technology.ts` |
+| Market profiles and prioritisation criteria | `src/content/markets.ts` |
+| Credentials strip, journeys, process, differentiators, operating model, home FAQs, partner page | `src/content/company.ts` |
+| Privacy policy | `src/app/privacy/page.tsx` (update `LAST_UPDATED`) |
+
+### Insights articles
+
+Add a Markdown file to `content/insights/`. The file name becomes the URL slug.
+
+```md
+---
+title: Article title
+description: One or two sentences for search results and social cards.
+excerpt: Optional shorter teaser for cards (defaults to description).
+date: 2026-11-24
+updated: 2026-12-10
+category: Market entry
+tags: [ASEAN market entry, Go-to-market]
+order: 4
+draft: false
+---
+
+Article body in GitHub-flavoured Markdown (headings, lists, tables, blockquotes).
+```
+
+Articles are rendered at build time with `marked`, get their own Open Graph image, `Article` structured data and a sitemap entry automatically. `order` controls listing order (lower first); `draft: true` hides an article.
+
+**Editorial guardrails** used throughout the initial content — please keep them:
+
+- No invented statistics, testimonials, client names, partnerships, awards or office locations.
+- The founder's prior experience is described as individual experience, not the company's track record.
+- Technology categories are areas of *focus*, not products represented or services implemented.
+- Markets are *target markets*, not locations with offices or staff.
+- Commercial outcomes are never guaranteed; deliverables and reporting are.
+
+---
+
+## Configuration
+
+All configuration is via environment variables — see [`.env.example`](.env.example) for the full annotated list. Everything is optional; unset values are simply not displayed.
+
+`NEXT_PUBLIC_*` variables are embedded at **build time**, so rebuild after changing them. Server variables (form delivery) are read at runtime by the API route.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical tags, sitemap, Open Graph and JSON-LD. **Set in production.** |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | `false` adds `noindex` and disallows crawling (use on previews) |
+| `NEXT_PUBLIC_CONTACT_EMAIL`, `_PHONE`, `NEXT_PUBLIC_LINKEDIN_URL` | Public contact channels (footer, contact page, privacy page, structured data) |
+| `NEXT_PUBLIC_FOUNDER_NAME`, `_ROLE`, `_PHOTO`, `_LINKEDIN_URL` | Founder section. With no photo, a credentials panel is shown instead |
+| `NEXT_PUBLIC_LEGAL_NAME`, `NEXT_PUBLIC_UEN` | Footer legal line, once the company is registered |
+| `NEXT_PUBLIC_SCHEDULING_URL`, `_LABEL` | Calendly / Cal.com / HubSpot Meetings link |
+| `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Email delivery for the contact form |
+| `CONTACT_WEBHOOK_URL`, `CONTACT_WEBHOOK_SECRET` | Webhook delivery for CRM / automation |
+| `NEXT_PUBLIC_ANALYTICS_PROVIDER` + provider settings | Plausible or GA4 |
+
+### Founder photo
+
+Place a portrait (around 800×960) at `public/images/founder.jpg` and set `NEXT_PUBLIC_FOUNDER_PHOTO=/images/founder.jpg`.
+
+### Contact form delivery
+
+`POST /api/contact` validates the submission with the same rules as the browser form (`src/lib/contact.ts`), then sends it through every configured channel (`src/lib/contact-delivery.ts`):
+
+- **Email** via the [Resend](https://resend.com) HTTP API — set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (on a domain verified with Resend). The visitor's address is set as `reply_to`.
+- **Webhook** — set `CONTACT_WEBHOOK_URL` to receive a JSON `POST` (`{ type, source, submittedAt, data, labels }`). Use it to create CRM records via HubSpot, Pipedrive or Salesforce workflows, or through Zapier, Make or n8n. If `CONTACT_WEBHOOK_SECRET` is set it is sent as `X-Webhook-Secret` so the receiver can verify the request.
+
+Behaviour:
+
+- **Nothing configured:** the API returns `503 not_configured`; the form shows an amber "Development mode — your enquiry was not sent" message (and the public contact email, if set). A notice above the form says the same before submission.
+- **Delivered through at least one channel:** `200` and a success message. Success is **never** shown unless delivery was confirmed.
+- **All channels failed:** `502`, and the visitor is told the enquiry was not sent. Failures are logged without the enquiry contents.
+
+Built-in protections: JSON-only requests, same-origin check, 20 KB size limit, a hidden honeypot field, option allow-lists, length limits and a best-effort in-memory rate limit (5 submissions / 10 minutes / IP). On serverless or multi-instance hosting the in-memory limiter is per instance; add a shared limiter (CDN/WAF rule or KV store) if spam becomes an issue.
+
+To use a different email provider, replace `sendEmail` in `src/lib/contact-delivery.ts` — the rest of the flow is provider-agnostic.
+
+### Analytics
+
+Nothing loads by default. Set `NEXT_PUBLIC_ANALYTICS_PROVIDER=plausible` with `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (cookie-free; recommended), or `ga4` with `NEXT_PUBLIC_GA4_MEASUREMENT_ID`. The Content Security Policy adds the provider's origins automatically, and the privacy policy text adapts to the configured provider. `trackEvent()` in `src/lib/analytics.ts` is provider-agnostic; the contact form already sends a `contact_submitted` event. If you enable GA4, review consent requirements for your audiences.
+
+### Newsletter
+
+`NEXT_PUBLIC_NEWSLETTER_ENABLED` is reserved in `src/config/site.ts` for a future subscription module; no newsletter UI is rendered yet.
+
+---
+
+## Design system
+
+- **Palette** (Tailwind tokens in `src/app/globals.css`): `midnight #0B192B`, `navy #152B42`, `teal #38BEB6`, `canvas #F6F8FA`, `ink #142332`, `ink-muted #596B7C`. `teal-ink #0F766E` is a darker teal used for text and focus rings on light backgrounds so they meet WCAG AA contrast; bright teal is reserved for dark sections and accents.
+- **Typography:** Manrope (headings and body) with IBM Plex Mono for small technical labels, self-hosted through `next/font`.
+- **Motifs:** fine grid backgrounds, a hub-and-spoke network map, diamond list markers, 6 px radii, 1 px borders. Dark hero and conversion sections alternate with light content sections.
+- **Motion:** a short staggered entrance in heroes, route animations on the hero map and subtle hover states. All motion is disabled under `prefers-reduced-motion`.
+- **Logo:** `src/components/layout/logo.tsx` — a Singapore hub (teal) connected to five regional nodes in an expanding fan. This is an **initial concept**, not a cleared trademark; have it reviewed before registering or using it widely.
+
+### Maps
+
+The maps are drawn from [Natural Earth](https://www.naturalearthdata.com/) 1:50m boundaries (public domain) via the `world-atlas` package. `npm run generate:map` projects them (Mercator), simplifies them, and writes:
+
+- `public/geo/sea-base-dark.svg` — the hero base map
+- `public/geo/sea-markets-light.svg` — the light markets map
+- `src/components/geo/sea-map-data.ts` — projected coordinates for the inline markers and labels
+
+The geo libraries are dev dependencies only; no map code ships to the browser. Re-run the script only if you change the countries, bounds or styling in it.
+
+---
+
+## Accessibility, performance and SEO
+
+- Semantic landmarks, one `h1` per page, ordered headings, skip link, visible focus rings (colour adapts to dark sections), breadcrumbs with `aria-current`.
+- Desktop dropdown uses the disclosure pattern (click, hover, Escape, outside click). The mobile menu traps focus, locks scroll and returns focus on close.
+- FAQs use native `<details>/<summary>`, so they work without JavaScript.
+- Form: labelled fields, required-field indication, inline errors linked with `aria-describedby`, an error summary that receives focus, and live status messages.
+- All pages are statically prerendered. Article pages stream their body behind `<Suspense>` so client navigation stays instant; article links prefetch their content.
+- Per-page titles, descriptions, canonical URLs, Open Graph/Twitter cards and generated social images; `sitemap.xml`, `robots.txt`; JSON-LD for `ProfessionalService`, `WebSite`, `Service`, `Article`, `FAQPage` and `BreadcrumbList`.
+- Security headers (CSP, HSTS, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) are set in `next.config.ts`. The CSP allows `'unsafe-inline'` scripts because statically generated Next.js pages rely on inline bootstrap scripts; moving to nonces would require dynamic rendering.
+
+Run a Lighthouse audit against a production build (`npm run build && npm start`) rather than the dev server.
+
+---
+
+## Deployment
+
+The site needs a Node.js runtime for the single API route; everything else is static.
+
+**Vercel (simplest):** import the repository, set `NEXT_PUBLIC_SITE_URL` and any delivery/analytics variables, and deploy. Set `NEXT_PUBLIC_ALLOW_INDEXING=false` for preview environments.
+
+**Any Node host (Render, Railway, Fly.io, a VM):**
+
+```bash
+npm ci && npm run build && npm start
+```
+
+`npm start` listens on port 3000 (override with `PORT` or `-p`). Put it behind HTTPS.
+
+**Netlify / AWS Amplify / Cloudflare:** use the platform's Next.js adapter, which supports App Router route handlers.
+
+A static export (`output: "export"`) is **not** used, because the contact form needs a server endpoint. If you ever need a purely static host, point the form at an external form service and remove `src/app/api`.
+
+Before going live:
+
+1. Set `NEXT_PUBLIC_SITE_URL` to the production `https://` origin.
+2. Configure at least one contact delivery channel and send a test enquiry.
+3. Add the public contact email, LinkedIn and (optionally) the founder's name and photo.
+4. Have the privacy policy reviewed against your actual data handling, and update `LAST_UPDATED`.
+5. Review the logo concept before registering it as a trademark.
+6. Run `npm run check`.
+
+---
+
+## Extending the site
+
+The architecture is intended to grow into a broader regional technology business without a redesign:
+
+| Future module | Suggested approach |
+| --- | --- |
+| Technology vendor pages / authorised partner pages | `src/content/vendors.ts` + `src/app/vendors/[slug]/page.tsx`; add a "Vendors" item to `mainNav` |
+| Enterprise technology solutions / discovery | `src/app/solutions/` grouped by the existing technology category IDs |
+| Regional partner directory | Extend `partnerTypes` into a data file and add `src/app/partners/directory/` |
+| Case studies, market reports, webinars and events | New Markdown collections alongside `content/insights/`, reusing the loader pattern in `src/lib/insights.ts` |
+| Newsletter | A `NewsletterSignup` section plus `src/app/api/newsletter/route.ts`, gated by `NEXT_PUBLIC_NEWSLETTER_ENABLED` |
+| Customer and partner portals, proprietary products | Separate route groups (for example `src/app/(portal)/`) with their own layouts and authentication |
+
+Navigation items support one level of children, so new sections can be added to `src/content/navigation.ts` as dropdowns. Keep new capabilities off the public site until they are genuinely offered.

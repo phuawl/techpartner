@@ -1,26 +1,360 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ──────────────────────────────────────────────────────────────
+   ASEAN Technology Partners — design tokens
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  --color-midnight: #0b192b;
+  --color-midnight-950: #07111e;
+  --color-navy: #152b42;
+  --color-navy-700: #1d3854;
+  --color-navy-600: #284867;
+  --color-teal: #38beb6;
+  --color-teal-300: #7fd8d2;
+  --color-teal-100: #d3f1ef;
+  --color-teal-50: #ecf8f7;
+  /* Darker teal for text and focus on light backgrounds (5.1:1 on #F6F8FA). */
+  --color-teal-ink: #0f766e;
+  --color-canvas: #f6f8fa;
+  --color-ink: #142332;
+  --color-ink-muted: #596b7c;
+  --color-line: #dfe5eb;
+  --color-line-strong: #c7d2dc;
+  /* Secondary text on dark backgrounds (9:1 on midnight). */
+  --color-mist: #a9b8c7;
+  --color-danger: #b42318;
+  --color-danger-50: #fef3f2;
+  --color-warning: #8a5a00;
+  --color-warning-50: #fff8e6;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
+/* ──────────────────────────────────────────────────────────────
+   Base
+   ────────────────────────────────────────────────────────────── */
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --focus-ring: var(--color-teal-ink);
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-balance;
+    letter-spacing: -0.022em;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+
+  ::selection {
+    background: var(--color-teal-100);
+    color: var(--color-midnight);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Sections with dark backgrounds switch the focus colour automatically. */
+  .on-dark {
+    --focus-ring: var(--color-teal);
+    color-scheme: dark;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ──────────────────────────────────────────────────────────────
+   Motifs
+   ────────────────────────────────────────────────────────────── */
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(21 43 66 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(21 43 66 / 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
+}
+
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse at 70% 40%, black 20%, transparent 70%);
+}
+
+/* Small mono label used for section indices and metadata. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Motion — purposeful and minimal
+   ────────────────────────────────────────────────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes node-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.8s var(--ease-out-quint) both;
+}
+
+@utility animate-fade {
+  animation: fade 1.2s ease-out both;
+}
+
+@utility route-flow {
+  stroke-dasharray: 3 9;
+  animation: route-flow 2.8s linear infinite;
+}
+
+@utility route-draw {
+  stroke-dasharray: var(--len, 600);
+  animation: draw 1.6s var(--ease-out-quint) both;
+}
+
+@utility node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 2.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .node-pulse,
+  .route-flow {
+    animation: none !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Long-form article typography
+   ────────────────────────────────────────────────────────────── */
+.prose-article {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--color-ink);
+}
+.prose-article > * + * {
+  margin-top: 1.25em;
+}
+.prose-article h2 {
+  margin-top: 2.4em;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--color-midnight);
+}
+.prose-article h3 {
+  margin-top: 1.9em;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--color-midnight);
+}
+.prose-article h2 + *,
+.prose-article h3 + * {
+  margin-top: 0.75em;
+}
+.prose-article strong {
+  font-weight: 700;
+  color: var(--color-midnight);
+}
+.prose-article a {
+  color: var(--color-teal-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-article a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose-article ul,
+.prose-article ol {
+  padding-left: 1.25em;
+}
+.prose-article ul {
+  list-style: none;
+  padding-left: 0;
+}
+.prose-article ul > li {
+  position: relative;
+  padding-left: 1.5em;
+}
+.prose-article ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.78em;
+  width: 0.45em;
+  height: 0.45em;
+  border: 1.5px solid var(--color-teal-ink);
+  transform: rotate(45deg);
+}
+.prose-article ol {
+  list-style: decimal;
+}
+.prose-article ol > li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--color-teal-ink);
+}
+.prose-article li + li {
+  margin-top: 0.5em;
+}
+.prose-article blockquote {
+  border-left: 2px solid var(--color-teal);
+  background: var(--color-canvas);
+  padding: 1em 1.25em;
+  color: var(--color-ink);
+}
+.prose-article blockquote p {
+  margin: 0;
+}
+.prose-article hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 2.5em 0;
+}
+.prose-article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.prose-article th,
+.prose-article td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.7em 0.8em 0.7em 0;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-article th {
+  font-weight: 700;
+  color: var(--color-midnight);
+  border-bottom-color: var(--color-line-strong);
+}
+.prose-article .table-wrap {
+  overflow-x: auto;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Markets map — CSS-only marker highlighting (no client JavaScript)
+   ────────────────────────────────────────────────────────────── */
+.geo-map .geo-node-halo,
+.geo-map .geo-node-dot {
+  transition:
+    fill-opacity 0.25s ease,
+    fill 0.25s ease;
+}
+.geo-map:has([data-market="SG"]:is(:hover, :focus-visible)) [data-node="SG"] .geo-node-halo,
+.geo-map:has([data-market="MY"]:is(:hover, :focus-visible)) [data-node="MY"] .geo-node-halo,
+.geo-map:has([data-market="ID"]:is(:hover, :focus-visible)) [data-node="ID"] .geo-node-halo,
+.geo-map:has([data-market="TH"]:is(:hover, :focus-visible)) [data-node="TH"] .geo-node-halo,
+.geo-map:has([data-market="VN"]:is(:hover, :focus-visible)) [data-node="VN"] .geo-node-halo,
+.geo-map:has([data-market="PH"]:is(:hover, :focus-visible)) [data-node="PH"] .geo-node-halo {
+  fill-opacity: 0.35;
+}
+.geo-map:has([data-market="SG"]:is(:hover, :focus-visible)) [data-node="SG"] .geo-node-dot,
+.geo-map:has([data-market="MY"]:is(:hover, :focus-visible)) [data-node="MY"] .geo-node-dot,
+.geo-map:has([data-market="ID"]:is(:hover, :focus-visible)) [data-node="ID"] .geo-node-dot,
+.geo-map:has([data-market="TH"]:is(:hover, :focus-visible)) [data-node="TH"] .geo-node-dot,
+.geo-map:has([data-market="VN"]:is(:hover, :focus-visible)) [data-node="VN"] .geo-node-dot,
+.geo-map:has([data-market="PH"]:is(:hover, :focus-visible)) [data-node="PH"] .geo-node-dot {
+  fill: var(--color-teal-ink);
 }

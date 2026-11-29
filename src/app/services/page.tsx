@@ -1,0 +1,143 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { services, serviceHref } from "@/content/services";
+import { primaryCta } from "@/content/navigation";
+import { buildMetadata } from "@/lib/metadata";
+import { PageHero } from "@/components/sections/page-hero";
+import { ServicesOverviewSection } from "@/components/sections/services-overview";
+import { ProcessSection } from "@/components/sections/process";
+import { CtaBand } from "@/components/sections/cta-band";
+import { ButtonLink, Container, Section, SectionHeading } from "@/components/ui/primitives";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Services: ASEAN Market Entry, Outsourced Sales & Channel Development",
+  description:
+    "Three engagements for enterprise technology vendors expanding into Southeast Asia: ASEAN market validation, fractional ASEAN sales leadership and ASEAN channel development.",
+  path: "/services",
+});
+
+const paths = [
+  {
+    situation: "Considering Southeast Asia for the first time",
+    route: ["asean-market-validation", "fractional-asean-sales-leadership"] as const,
+    note: "Validate first, then build pipeline in the markets that justify it.",
+  },
+  {
+    situation: "Regional interest or customers, but no dedicated coverage",
+    route: ["fractional-asean-sales-leadership"] as const,
+    note: "Go straight to execution, with a market plan built during onboarding.",
+  },
+  {
+    situation: "A distributor or partners in place, but little pipeline",
+    route: ["asean-channel-development", "fractional-asean-sales-leadership"] as const,
+    note: "Reactivate partners while building direct demand to share with them.",
+  },
+];
+
+const models = [
+  {
+    title: "Fixed-scope project",
+    body: "Used for market validation and channel strategy work with clearly defined deliverables and timelines.",
+  },
+  {
+    title: "Monthly retainer",
+    body: "Used for fractional sales leadership and ongoing partner management, with a defined initial term and review point.",
+  },
+  {
+    title: "Combined programme",
+    body: "Validation followed by execution, or direct and channel work managed together under one plan.",
+  },
+];
+
+export default function ServicesPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Services"
+        title="An outsourced ASEAN revenue organisation for enterprise technology."
+        intro={
+          <p>
+            We help international technology vendors move from market exploration to customer acquisition, pipeline
+            development, closed business and a sustainable regional presence — with founder-led accountability at every
+            stage.
+          </p>
+        }
+        crumbs={[{ name: "Services", path: "/services" }]}
+      >
+        <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
+      </PageHero>
+
+      <ServicesOverviewSection eyebrow="Three engagements" />
+
+      <Section tone="white" labelledBy="paths-title">
+        <Container>
+          <SectionHeading
+            id="paths-title"
+            eyebrow="Where to start"
+            title="Different starting points, one commercial objective."
+            intro="You do not need all three services. Most vendors start with one and add others as the regional business develops."
+          />
+          <div className="mt-12 overflow-hidden rounded-lg border border-line">
+            {paths.map((p, i) => (
+              <div
+                key={p.situation}
+                className={`grid gap-4 p-6 sm:p-7 lg:grid-cols-12 lg:items-center ${i > 0 ? "border-t border-line" : ""}`}
+              >
+                <p className="font-semibold text-midnight lg:col-span-4">{p.situation}</p>
+                <div className="flex flex-wrap items-center gap-2 lg:col-span-5">
+                  {p.route.map((slug, j) => {
+                    const s = services.find((x) => x.slug === slug)!;
+                    return (
+                      <span key={slug} className="flex items-center gap-2">
+                        {j > 0 && (
+                          <>
+                            <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+                            <span className="sr-only">then</span>
+                          </>
+                        )}
+                        <Link
+                          href={serviceHref(slug)}
+                          className="rounded-md border border-line-strong px-3 py-1.5 text-sm font-semibold text-teal-ink hover:border-teal-ink"
+                        >
+                          {s.shortName}
+                        </Link>
+                      </span>
+                    );
+                  })}
+                </div>
+                <p className="text-[0.9375rem] leading-relaxed text-ink-muted lg:col-span-3">{p.note}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <ProcessSection />
+
+      <Section tone="canvas" labelledBy="models-title">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12">
+            <SectionHeading
+              id="models-title"
+              eyebrow="Engagement structure"
+              title="Scoped to your situation, not a price list."
+              intro="We do not publish standard pricing. Each engagement is tailored to your commercial maturity, regional objectives and the scope required — and agreed in writing before work begins."
+              className="lg:col-span-5"
+            />
+            <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line lg:col-span-7">
+              {models.map((m) => (
+                <li key={m.title} className="bg-white p-7">
+                  <h3 className="text-lg font-bold text-midnight">{m.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-muted">{m.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </Section>
+
+      <CtaBand />
+    </>
+  );
+}
