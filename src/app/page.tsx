@@ -1,45 +1,45 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { homeFaqs } from "@/content/company";
 import { buildMetadata } from "@/lib/metadata";
 import { getAllArticles } from "@/lib/insights";
 import { HomeHero } from "@/components/sections/home-hero";
+import { FounderBand } from "@/components/sections/founder-band";
 import { JourneysSection } from "@/components/sections/journeys";
-import { ServicesOverviewSection } from "@/components/sections/services-overview";
+import { ServicesRowsSection } from "@/components/sections/services-rows";
 import { TechnologyGridSection } from "@/components/sections/technology-grid";
+import { LaunchProgrammeSection } from "@/components/sections/launch-programme";
+import { AdvantagesSection } from "@/components/sections/differentiators";
 import { GeoFocusSection } from "@/components/sections/geo-focus";
-import { OperatingModelSection } from "@/components/sections/operating-model";
-import { ProcessSection } from "@/components/sections/process";
-import { DifferentiatorsSection } from "@/components/sections/differentiators";
-import { FounderSection } from "@/components/sections/founder";
 import { InsightsPreviewSection } from "@/components/sections/insights-preview";
-import { FaqSection } from "@/components/sections/faq";
 import { CtaBand } from "@/components/sections/cta-band";
 
 export const metadata: Metadata = buildMetadata({
-  title: `${siteConfig.name} | ASEAN Market Entry & Enterprise Sales for Technology Companies`,
+  title: `${siteConfig.name} | Outsourced ASEAN Enterprise Software Sales`,
   description:
-    "Singapore-based ASEAN market entry and outsourced enterprise sales partner for international technology companies. Market validation, fractional ASEAN sales leadership and Southeast Asia channel development.",
+    "Singapore-based, founder-led outsourced sales for enterprise technology vendors in Southeast Asia. We help cybersecurity, cloud infrastructure, DevOps and AI software companies win enterprise customers and build channels.",
   path: "/",
   absoluteTitle: true,
   hasOwnImage: true,
 });
 
+/**
+ * Homepage, ordered for busy executives: proposition, credibility, fit,
+ * offer, proof of focus, entry offer, differentiation, coverage, thinking,
+ * action. Detailed methodology and FAQs live on the subpages.
+ */
 export default function HomePage() {
   const articles = getAllArticles();
   return (
     <>
       <HomeHero />
+      <FounderBand />
       <JourneysSection />
-      <ServicesOverviewSection />
+      <ServicesRowsSection />
       <TechnologyGridSection />
+      <LaunchProgrammeSection />
+      <AdvantagesSection />
       <GeoFocusSection />
-      <OperatingModelSection />
-      <ProcessSection />
-      <DifferentiatorsSection />
-      <FounderSection />
       <InsightsPreviewSection articles={articles} />
-      <FaqSection faqs={homeFaqs} />
       <CtaBand />
     </>
   );

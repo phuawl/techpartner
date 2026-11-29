@@ -15,17 +15,10 @@ export function GeoFocusSection({ linkToMarketsPage = true }: { linkToMarketsPag
               eyebrow="Geographic focus"
               title="Singapore‑based. Southeast Asia‑focused."
               intro={
-                <>
-                  <p>
-                    We are headquartered in Singapore and focus on six initial priority markets. These are target
-                    markets for our clients — we engage across them as each engagement requires, rather than
-                    maintaining offices in every country.
-                  </p>
-                  <p className="mt-4">
-                    Which market comes first depends on your product, customer profile, commercial maturity and
-                    regional objectives.
-                  </p>
-                </>
+                <p>
+                  Six initial priority markets, sequenced by your product, customer profile and objectives. These are
+                  target markets for our clients, covered from Singapore — not countries where we maintain offices.
+                </p>
               }
             />
 
@@ -72,7 +65,7 @@ export function GeoFocusSection({ linkToMarketsPage = true }: { linkToMarketsPag
                   <span aria-hidden="true" className="size-3 rounded-full border-[1.5px] border-midnight bg-teal-ink" />
                   Headquarters
                 </span>
-                <span className="ml-auto font-mono text-xs text-ink-muted/80">Source: Natural Earth</span>
+                <span className="ml-auto font-mono text-xs text-ink-muted">Source: Natural Earth</span>
               </div>
             </div>
           </div>

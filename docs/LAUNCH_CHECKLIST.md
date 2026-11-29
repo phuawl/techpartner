@@ -1,0 +1,67 @@
+# Launch checklist
+
+Status of the site against launch requirements, and the facts and credentials that still need to come from the founder. Update this file as items are resolved.
+
+## 1. Blockers — must be done before public launch
+
+| # | Item | Where | Status |
+| --- | --- | --- | --- |
+| 1 | **Set the canonical domain.** Add `NEXT_PUBLIC_SITE_URL=https://<your-domain>` in Vercel (Production), then redeploy. Until this is set, the site is automatically `noindex` and canonical URLs fall back to the Vercel hostname. | Vercel → Settings → Environment Variables | Not set (live site currently publishes `http://localhost:3000` canonicals — fixed in code, needs redeploy) |
+| 2 | **Connect the custom domain** and make it the primary domain; redirect `www` ↔ apex as preferred. | Vercel → Settings → Domains; DNS provider | Not done |
+| 3 | **Configure contact delivery** (Resend and/or webhook), send a real test enquiry, confirm receipt, then set `CONTACT_DELIVERY_VERIFIED=true` and redeploy. The visible "Development mode" / "Pre-launch" notice disappears only after this. | Vercel env vars | Not configured |
+| 4 | **Add a public contact email** (`NEXT_PUBLIC_CONTACT_EMAIL`) on the company domain, and the company LinkedIn page if one exists. Without an email, visitors have no fallback if the form fails. | Vercel env vars | Not set |
+| 5 | **Review the privacy policy** against actual data handling (email provider, CRM, analytics) and confirm who acts as data protection contact. Update `LAST_UPDATED`. | `src/app/privacy/page.tsx` | Template text — needs review |
+| 6 | **Confirm the founder facts below** (section 3). | `src/content/founder.ts` | Awaiting confirmation |
+
+## 2. Recommended before launch
+
+- **Founder name, photo and LinkedIn** — `NEXT_PUBLIC_FOUNDER_NAME`, `NEXT_PUBLIC_FOUNDER_PHOTO`, `NEXT_PUBLIC_FOUNDER_LINKEDIN_URL`. The site renders a complete, credible profile without them, but a named founder with a photograph is significantly more persuasive for a founder-led business.
+- **Scheduling link** — `NEXT_PUBLIC_SCHEDULING_URL` (Calendly, Cal.com or HubSpot Meetings). Adds "pick a time" buttons to the contact page.
+- **Analytics** — `NEXT_PUBLIC_ANALYTICS_PROVIDER=plausible` plus domain (cookie-free; no consent banner needed in most cases).
+- **Logo** — the mark is an initial concept. Have it checked before trademark registration or print use.
+- **Social preview check** — after the domain is live, paste URLs into LinkedIn's Post Inspector to refresh cached previews.
+
+## 3. Claims that need the founder's confirmation
+
+The site states only what was supplied in the briefs. Please confirm each, or tell us what to change.
+
+| Claim | Where it appears | Notes |
+| --- | --- | --- |
+| Electrical Engineering degree, National University of Singapore | Home (founder band), About | Wording avoids naming the degree level |
+| Former software engineer at A*STAR | Home, About | |
+| Approximately 14 years in enterprise technology sales | Home, About, Why Us, Launch Programme | |
+| Previous employers: AspenTech, Autonomy, CallidusCloud, Oracle, Sitecore, SUSE | Home, About | Shown alphabetically as text only, with a disclaimer that they are not clients or partners. Add roles and periods in `founder.ts` to turn the list into a dated timeline |
+| Career order: education → A*STAR → enterprise sales | About (career path) | Assumed from the brief; confirm |
+| Experience of "long, multi-stakeholder cycles with technical evaluations and formal procurement" | About | General description of enterprise sales at these vendors; confirm it is accurate |
+| "Singapore-based" / "Based in Singapore" | Hero, footer, contact, structured data | The site deliberately does **not** claim registration, a registered office or a UEN. Add `NEXT_PUBLIC_LEGAL_NAME` and `NEXT_PUBLIC_UEN` only after incorporation |
+| "We deliberately take on a limited number of engagements" and "do not represent directly competing products" | Why Us, service FAQs | Business policy statements — confirm you will operate this way |
+| "We reply within two business days" | Contact page | Configurable via `NEXT_PUBLIC_RESPONSE_TIME` |
+| Engagement structures (fixed-scope project, monthly retainer, optional performance-linked component, minimum initial term) | Service pages, FAQs | No prices are published; confirm the structures |
+| Indicative phase timings (e.g. validation in ~8 weeks, 90-day launch programme) | Service pages, Launch Programme | Labelled as indicative/illustrative |
+
+Claims that are **not** made anywhere on the site: client names, testimonials, case studies, revenue or pipeline figures, partner or distribution agreements, offices outside Singapore, staff beyond the founder, awards or accreditations.
+
+## 4. Verified in this build
+
+- Lint, TypeScript and production build pass; all pages are statically prerendered except `/api/contact`.
+- No broken internal links (automated crawl of every page in the sitemap).
+- Desktop (1440px), tablet (768px) and mobile (375px) layouts checked; no horizontal overflow.
+- Contact form: required-field validation, error summary focus, honeypot, time-to-fill check, same-origin check, rate limit, and "not sent" messaging when delivery is unavailable. Success is only shown on confirmed delivery.
+- Security headers (CSP, HSTS, frame, referrer, permissions) present.
+- Lighthouse (production build with `NEXT_PUBLIC_SITE_URL` set; home, about, why-us, insights): accessibility, best practices and SEO 100 on mobile and desktop; performance 100 on desktop and 94–98 on mobile. The home page's mobile LCP is about 3.1 s under simulated slow 4G, driven by the hero map image.
+- Pre-launch deployments are `noindex` until `NEXT_PUBLIC_SITE_URL` is set.
+
+## 5. Credentials and values needed from you
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Production domain, e.g. `https://aseantechpartners.com` |
+| `RESEND_API_KEY` | Resend API key (Sending access) |
+| `CONTACT_FROM_EMAIL` | Sender on a Resend-verified domain, e.g. `Website <website@yourdomain.com>` |
+| `CONTACT_TO_EMAIL` | Inbox that receives enquiries |
+| `CONTACT_WEBHOOK_URL` / `CONTACT_WEBHOOK_SECRET` | Optional CRM or automation webhook |
+| `CONTACT_DELIVERY_VERIFIED` | Set to `true` only after a successful end-to-end test |
+| `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_LINKEDIN_URL` | Public contact channels |
+| `NEXT_PUBLIC_FOUNDER_NAME`, `NEXT_PUBLIC_FOUNDER_PHOTO`, `NEXT_PUBLIC_FOUNDER_LINKEDIN_URL` | Founder profile |
+| `NEXT_PUBLIC_SCHEDULING_URL` | Booking link |
+| `NEXT_PUBLIC_ANALYTICS_PROVIDER`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Analytics |

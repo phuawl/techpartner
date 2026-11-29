@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { X } from "lucide-react";
-import { alternativesComparison, whatWeAreNot } from "@/content/company";
+import { alternativesComparison, boutiqueComparison, whatWeAreNot } from "@/content/company";
 import { primaryCta } from "@/content/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/page-hero";
-import { DifferentiatorsSection } from "@/components/sections/differentiators";
+import { AdvantagesSection } from "@/components/sections/differentiators";
 import { OperatingModelSection } from "@/components/sections/operating-model";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/components/ui/primitives";
@@ -30,12 +30,12 @@ export default function WhyUsPage() {
     <>
       <PageHero
         eyebrow="Why us"
-        title="More than introductions. Continuous commercial execution."
+        title="A specialist sales organisation for enterprise infrastructure software."
         intro={
           <p>
-            Vendors expanding into Southeast Asia have several options: hire, appoint a distributor, buy meetings or
-            commission a strategy. We exist for the gap between them — someone accountable for building regional
-            revenue, with the technical understanding to sell sophisticated software.
+            Vendors expanding into Southeast Asia can hire, appoint a distributor, buy meetings or commission a
+            strategy. We exist for the gap between them: senior, technically fluent selling that stays accountable
+            for the whole sales cycle.
           </p>
         }
         crumbs={[{ name: "Why Us", path: "/why-us" }]}
@@ -43,7 +43,48 @@ export default function WhyUsPage() {
         <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
       </PageHero>
 
-      <DifferentiatorsSection showLink={false} />
+      <AdvantagesSection detailed />
+
+      <Section tone="white" labelledBy="boutique-title">
+        <Container>
+          <SectionHeading
+            id="boutique-title"
+            eyebrow="Boutique or generalist"
+            title="Why a specialist, rather than a generalist market-entry agency."
+            intro="Generalist agencies offer breadth and scale. A boutique specialist offers depth, seniority and ownership. Which is right depends on your product and what you need first."
+          />
+          <div className="mt-12 overflow-x-auto rounded-lg border border-line">
+            <table className="w-full min-w-[640px] text-left text-[0.9375rem]">
+              <caption className="sr-only">Typical generalist agency model compared with a boutique specialist</caption>
+              <thead>
+                <tr className="border-b border-line-strong">
+                  <th scope="col" className="w-[20%] p-5">
+                    <span className="sr-only">Dimension</span>
+                  </th>
+                  <th scope="col" className="p-5 font-bold text-midnight">
+                    {boutiqueComparison.columns[0]}
+                  </th>
+                  <th scope="col" className="bg-midnight p-5 font-bold text-white">
+                    {boutiqueComparison.columns[1]}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {boutiqueComparison.rows.map((row) => (
+                  <tr key={row.dimension} className="border-b border-line last:border-b-0">
+                    <th scope="row" className="p-5 align-top font-semibold text-midnight">
+                      {row.dimension}
+                    </th>
+                    <td className="p-5 align-top leading-relaxed text-ink-muted">{row.values[0]}</td>
+                    <td className="bg-teal-50 p-5 align-top leading-relaxed font-medium text-ink">{row.values[1]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-ink-muted">{boutiqueComparison.note}</p>
+        </Container>
+      </Section>
 
       <Section tone="white" labelledBy="not-title">
         <Container>

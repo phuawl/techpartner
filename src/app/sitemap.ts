@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/config/site";
 import { services, serviceHref } from "@/content/services";
 import { getAllArticles } from "@/lib/insights";
+import { launchProgramme } from "@/content/launch-programme";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: { path: string; priority: number }[] = [
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages.map((p) => ({ url: absoluteUrl(p.path), priority: p.priority })),
+    { url: absoluteUrl(launchProgramme.href), priority: 0.9 },
     ...services.map((s) => ({ url: absoluteUrl(serviceHref(s.slug)), priority: s.flagship ? 0.9 : 0.8 })),
     ...getAllArticles().map((a) => ({
       url: absoluteUrl(`/insights/${a.slug}`),

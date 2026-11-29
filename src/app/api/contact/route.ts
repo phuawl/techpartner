@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { validateContact, type ContactResponse } from "@/lib/contact";
+import { MIN_FILL_MS, validateContact, type ContactResponse } from "@/lib/contact";
 import { normaliseContact } from "@/lib/contact-options";
 import { deliverEnquiry, isDeliveryConfigured } from "@/lib/contact-delivery";
 
@@ -60,6 +60,15 @@ export async function POST(request: Request) {
   // Honeypot: a hidden field real visitors never see or fill in.
   if (raw && typeof raw === "object" && "fax" in raw && String((raw as { fax: unknown }).fax ?? "").trim() !== "") {
     return json({ ok: false, code: "bad_request", message: "The submission was rejected." }, 400);
+  }
+
+  // Time-to-fill check: the form reports how long it was open before submission.
+  const elapsed = Number((raw as { elapsedMs?: unknown } | null)?.elapsedMs);
+  if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) {
+    return json(
+      { ok: false, code: "bad_request", message: "That was very quick — please wait a moment and submit again." },
+      400,
+    );
   }
 
   const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";

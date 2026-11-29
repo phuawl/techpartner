@@ -2,7 +2,9 @@
 title: When should a global software company enter Southeast Asia?
 description: A practical framework for deciding when an enterprise software company is ready for Southeast Asia — the readiness signals, the warning signs, and a staged entry that limits the cost of being wrong.
 excerpt: The question is rarely "is the region big enough?" It is whether your company is ready to sell there, and whether you can learn quickly enough to justify further investment.
-date: 2026-11-24
+date: 2026-11-29
+topic: commercialisation
+type: article
 category: Market entry
 tags: [ASEAN market entry, Go-to-market, Enterprise software]
 order: 1
@@ -78,7 +80,7 @@ Rather than a single decision to "enter Southeast Asia", we recommend treating m
 
 Each stage is designed to produce a clear decision. The validation stage should tell you whether to proceed and where. The proving stage should tell you whether the pipeline justifies permanent investment. Only at the third stage do you take on the fixed costs — employees, entities, office space — that are difficult to reverse.
 
-This sequence is particularly valuable for companies whose leadership teams are unsure about the region. It replaces a single high-stakes decision with a series of smaller ones, each backed by evidence. Our [ASEAN Market Validation](/services/asean-market-validation) and [Fractional ASEAN Sales Leadership](/services/fractional-asean-sales-leadership) services are designed around the first two stages.
+This sequence is particularly valuable for companies whose leadership teams are unsure about the region. It replaces a single high-stakes decision with a series of smaller ones, each backed by evidence. Our [ASEAN Market Validation](/services/asean-market-validation) service addresses the first stage, and the 90-day [ASEAN Market Launch Programme](/services/asean-market-launch-programme) and [Fractional ASEAN Sales Leadership](/services/fractional-asean-sales-leadership) are designed for the second.
 
 ## Questions to answer before you commit
 
@@ -99,4 +101,4 @@ If you can answer most of these with confidence, the timing may well be right. I
 
 The best time to enter Southeast Asia is when your sales motion is repeatable, your product can be sold and supported at a distance, and you are prepared to learn market by market rather than all at once. The size of the region matters — but readiness, sequencing and patience matter more.
 
-If you are weighing up the region and would like a candid second opinion, we offer a complimentary 30-minute [ASEAN expansion discussion](/contact).
+If you are weighing up the region and would like a candid second opinion, we offer a complimentary [introductory call](/contact).

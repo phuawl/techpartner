@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { enquiryCta, primaryCta } from "@/content/navigation";
+import { siteConfig } from "@/config/site";
 import { ButtonLink, Container } from "@/components/ui/primitives";
 
 const discussionPoints = [
@@ -18,7 +19,7 @@ const partnerPoints = [
 
 export function CtaBand({
   title = "Ready to build your Southeast Asian business?",
-  body = "Let's discuss your technology, regional ambitions and the commercial opportunities that may be available across Southeast Asia.",
+  body = "Tell us about your technology and regional ambitions. We will give you a candid view of the opportunity — and whether we are the right partner to pursue it.",
   primary = primaryCta,
   secondary = enquiryCta,
   aside = "vendor",
@@ -40,6 +41,7 @@ export function CtaBand({
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
+            <p className="label-mono mb-6 text-teal">{siteConfig.tagline}</p>
             <h2 id="cta-title" className="text-3xl leading-[1.1] font-bold sm:text-4xl lg:text-5xl">
               {title}
             </h2>
@@ -61,7 +63,7 @@ export function CtaBand({
                 {aside === "partner" ? "Partner introduction" : "Complimentary · 30 minutes"}
               </p>
               <p className="mt-4 text-xl font-bold">
-                {aside === "partner" ? "What we would like to understand" : "ASEAN expansion discussion"}
+                {aside === "partner" ? "What we would like to understand" : "Introductory call"}
               </p>
               <ul className="mt-6 space-y-3.5">
                 {points.map((point) => (

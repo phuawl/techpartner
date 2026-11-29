@@ -84,8 +84,8 @@ export function renderOgImage({ eyebrow, title }: { eyebrow: string; title: stri
             color: "#a9b8c7",
           }}
         >
-          <span>Singapore-based · Southeast Asia-focused</span>
-          <span style={{ color: "#38beb6" }}>Enterprise technology</span>
+          <span>Singapore-based · Founder-led · Full-cycle enterprise sales</span>
+          <span style={{ color: "#38beb6" }}>Your technology. Southeast Asia. New growth.</span>
         </div>
       </div>
     ),

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { preload } from "react-dom";
 import { MAP_AXIS, MAP_HEIGHT, MAP_HUBS, MAP_WIDTH } from "./sea-map-data";
 
 type Point = { x: number; y: number };
@@ -44,6 +45,8 @@ const ORIGINS = [
  * by the surrounding copy.
  */
 export function HeroNetworkMap({ className }: { className?: string }) {
+  // The base map is the largest above-the-fold element on mobile: fetch it early.
+  preload("/geo/sea-base-dark.svg", { as: "image", fetchPriority: "high" });
   const hub = MAP_HUBS.find((h) => h.code === "SG")!;
   const spokes = MAP_HUBS.filter((h) => h.code !== "SG");
 
@@ -65,7 +68,7 @@ export function HeroNetworkMap({ className }: { className?: string }) {
         </linearGradient>
       </defs>
 
-      <image href="/geo/sea-base-dark.svg" width={MAP_WIDTH} height={MAP_HEIGHT} className="animate-fade" />
+      <image href="/geo/sea-base-dark.svg" width={MAP_WIDTH} height={MAP_HEIGHT} />
 
       {/* Axis annotations */}
       <g className="font-mono" fill="#ffffff" fillOpacity="0.32" fontSize="13" letterSpacing="1.5">

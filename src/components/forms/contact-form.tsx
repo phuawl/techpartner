@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { AlertTriangle, CircleCheck, Info, LoaderCircle } from "lucide-react";
+import { AlertTriangle, ChevronDown, CircleCheck, Info, LoaderCircle } from "lucide-react";
 import {
   emptyContact,
   MESSAGE_MAX,
@@ -13,6 +13,7 @@ import {
   type ContactField,
   type ContactInput,
   type ContactResponse,
+  type DeliveryStatus,
 } from "@/lib/contact";
 import type { ContactOptions, Option } from "@/lib/contact-options";
 import { trackEvent } from "@/lib/analytics";
@@ -27,31 +28,34 @@ type Status =
   | { kind: "error"; message: string };
 
 const fieldLabels: Record<ContactField, string> = {
-  enquirerType: "I am a",
-  intent: "I would like",
-  name: "Name",
+  name: "Full name",
   email: "Work email",
-  company: "Company name",
+  company: "Company",
+  message: "How can we help?",
   website: "Company website",
   jobTitle: "Job title",
-  presence: "Current ASEAN presence",
+  enquirerType: "I am a",
+  presence: "Current presence in Southeast Asia",
   technology: "Technology category",
-  services: "Services of interest",
-  markets: "Target markets",
-  message: "Message",
 };
 
 const inputBase =
   "block w-full rounded-md border bg-white px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-ink-muted/70 transition-colors focus:border-teal-ink focus:outline-2 focus:outline-offset-0 focus:outline-teal-ink";
 
+/**
+ * Primary enquiry form. Four required fields; optional context is collapsed.
+ * Success is shown only when the server confirms delivery.
+ */
 export function ContactForm({
   options,
-  deliveryConfigured,
+  deliveryStatus,
   contactEmail,
+  responseTime,
 }: {
   options: ContactOptions;
-  deliveryConfigured: boolean;
+  deliveryStatus: DeliveryStatus;
   contactEmail: string | null;
+  responseTime: string;
 }) {
   const formId = useId();
   const [values, setValues] = useState<ContactInput>(emptyContact);
@@ -60,6 +64,14 @@ export function ContactForm({
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [honeypot, setHoneypot] = useState("");
   const [submitAttempted, setSubmitAttempted] = useState(false);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const statusRef = useRef<HTMLDivElement>(null);
+  const startedAt = useRef<number | null>(null);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
+
   // Move focus after React has committed the summary or status message.
   const [focusRequest, setFocusRequest] = useState<{ target: "summary" | "status"; n: number } | null>(null);
   useEffect(() => {
@@ -67,12 +79,10 @@ export function ContactForm({
     (focusRequest.target === "summary" ? summaryRef : statusRef).current?.focus();
   }, [focusRequest]);
   const requestFocus = (target: "summary" | "status") => setFocusRequest((prev) => ({ target, n: (prev?.n ?? 0) + 1 }));
-  const summaryRef = useRef<HTMLDivElement>(null);
-  const statusRef = useRef<HTMLDivElement>(null);
 
   const id = (field: string) => `${formId}-${field}`;
 
-  function update<K extends ContactField>(field: K, value: ContactInput[K]) {
+  function update(field: ContactField, value: string) {
     const next = { ...values, [field]: value };
     setValues(next);
     if (touched[field] && validatedFields.includes(field)) {
@@ -87,24 +97,13 @@ export function ContactForm({
     }
   }
 
-  function toggle(field: "services" | "markets", value: string, checked: boolean) {
-    const current = values[field];
-    update(field, checked ? [...current, value] : current.filter((v) => v !== value));
-  }
-
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status.kind === "submitting") return;
 
-    const trimmed: ContactInput = {
-      ...values,
-      name: values.name.trim(),
-      email: values.email.trim(),
-      company: values.company.trim(),
-      website: values.website.trim(),
-      jobTitle: values.jobTitle.trim(),
-      message: values.message.trim(),
-    };
+    const trimmed = Object.fromEntries(
+      Object.entries(values).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v]),
+    ) as ContactInput;
     const found = validateContact(trimmed);
     setSubmitAttempted(true);
     setErrors(found);
@@ -120,7 +119,11 @@ export function ContactForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...trimmed, fax: honeypot }),
+        body: JSON.stringify({
+          ...trimmed,
+          fax: honeypot,
+          elapsedMs: startedAt.current ? Date.now() - startedAt.current : 0,
+        }),
       });
       const body = (await res.json().catch(() => null)) as ContactResponse | null;
 
@@ -129,7 +132,7 @@ export function ContactForm({
         setValues(emptyContact);
         setTouched({});
         setSubmitAttempted(false);
-        trackEvent("contact_submitted", { intent: trimmed.intent, type: trimmed.enquirerType });
+        trackEvent("contact_submitted", { type: trimmed.enquirerType || "unspecified" });
       } else if (body && !body.ok && body.code === "validation" && body.errors) {
         setErrors(body.errors);
         setStatus({ kind: "idle" });
@@ -154,51 +157,52 @@ export function ContactForm({
 
   const errorList = validatedFields.filter((f) => errors[f]);
   const showSummary = submitAttempted && errorList.length > 0;
+  const emailFallback = contactEmail ? (
+    <>
+      {" "}
+      You can also email{" "}
+      <a href={`mailto:${contactEmail}`} className="font-semibold underline">
+        {contactEmail}
+      </a>
+      .
+    </>
+  ) : null;
 
   if (status.kind === "success") {
     return (
-      <div
-        ref={statusRef}
-        tabIndex={-1}
-        role="status"
-        className="rounded-lg border border-teal-ink/30 bg-teal-50 p-8 outline-none"
-      >
+      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-lg border border-teal-ink/30 bg-teal-50 p-8 outline-none">
         <CircleCheck aria-hidden="true" className="size-8 text-teal-ink" />
-        <h3 className="mt-4 text-xl font-bold text-midnight">Thank you — your enquiry has been sent.</h3>
+        <h3 className="mt-4 text-xl font-bold text-midnight">Thank you — your message has been sent.</h3>
         <p className="mt-3 leading-relaxed text-ink">
-          We will review it and reply by email to arrange next steps. If you asked for a discussion, we will propose
-          some times that suit your time zone.
+          We will reply by email {responseTime} to arrange a time that suits your time zone.
         </p>
         <button
           type="button"
           onClick={() => setStatus({ kind: "idle" })}
           className="mt-6 text-sm font-semibold text-teal-ink underline underline-offset-4"
         >
-          Send another enquiry
+          Send another message
         </button>
       </div>
     );
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} aria-describedby={`${id("required")} ${id("privacy")}`} className="space-y-10">
-      {!deliveryConfigured && (
+    <form noValidate onSubmit={onSubmit} aria-describedby={id("privacy")} className="space-y-6">
+      {deliveryStatus !== "live" && (
         <div className="flex gap-3 rounded-md border border-warning/30 bg-warning-50 p-4 text-sm leading-relaxed text-ink">
           <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warning" />
-          <p>
-            <strong className="font-semibold">Development mode.</strong> Form delivery has not been configured on this
-            deployment, so submissions are validated but not sent.
-            {contactEmail && (
-              <>
-                {" "}
-                Please email{" "}
-                <a href={`mailto:${contactEmail}`} className="font-semibold underline">
-                  {contactEmail}
-                </a>{" "}
-                instead.
-              </>
-            )}
-          </p>
+          {deliveryStatus === "not_configured" ? (
+            <p>
+              <strong className="font-semibold">Development mode.</strong> Form delivery has not been configured on
+              this deployment, so messages are validated but not sent.{emailFallback}
+            </p>
+          ) : (
+            <p>
+              <strong className="font-semibold">Pre-launch.</strong> Form delivery is being tested. If you do not hear
+              back {responseTime}, please contact us another way.{emailFallback}
+            </p>
+          )}
         </div>
       )}
 
@@ -226,63 +230,71 @@ export function ContactForm({
         </div>
       )}
 
-      <p id={id("required")} className="text-sm text-ink-muted">
-        Fields marked <span className="font-semibold text-danger">*</span> are required. Everything else is optional.
-      </p>
-
-      <Fieldset legend="About your enquiry">
-        <RadioGroup
-          name="enquirerType"
-          legend={fieldLabels.enquirerType}
-          options={options.enquirerType}
-          value={values.enquirerType}
-          onChange={(v) => update("enquirerType", v)}
-          idPrefix={id("enquirerType")}
+      <div className="grid gap-5 sm:grid-cols-2">
+        <TextField
+          id={id("name")}
+          label={fieldLabels.name}
+          required
+          autoComplete="name"
+          value={values.name}
+          error={errors.name}
+          onChange={(v) => update("name", v)}
+          onBlur={() => blur("name")}
         />
-        <RadioGroup
-          name="intent"
-          legend={fieldLabels.intent}
-          options={options.intent}
-          value={values.intent}
-          onChange={(v) => update("intent", v)}
-          idPrefix={id("intent")}
+        <TextField
+          id={id("email")}
+          label={fieldLabels.email}
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          placeholder="you@company.com"
+          value={values.email}
+          error={errors.email}
+          onChange={(v) => update("email", v)}
+          onBlur={() => blur("email")}
         />
-      </Fieldset>
+      </div>
+      <TextField
+        id={id("company")}
+        label={fieldLabels.company}
+        required
+        autoComplete="organization"
+        value={values.company}
+        error={errors.company}
+        onChange={(v) => update("company", v)}
+        onBlur={() => blur("company")}
+      />
+      <div>
+        <Label htmlFor={id("message")} required>
+          {fieldLabels.message}
+        </Label>
+        <textarea
+          id={id("message")}
+          name="message"
+          rows={5}
+          required
+          aria-required="true"
+          maxLength={MESSAGE_MAX}
+          placeholder="Your product, current traction and what you would like to achieve in Southeast Asia."
+          aria-invalid={errors.message ? true : undefined}
+          aria-describedby={errors.message ? id("message-error") : undefined}
+          value={values.message}
+          onChange={(e) => update("message", e.target.value)}
+          onBlur={() => blur("message")}
+          className={cn(inputBase, "mt-2 resize-y", errors.message ? "border-danger" : "border-line-strong")}
+        />
+        <FieldError id={id("message-error")} message={errors.message} />
+      </div>
 
-      <Fieldset legend="About you">
-        <div className="grid gap-5 sm:grid-cols-2">
-          <TextField
-            id={id("name")}
-            label={fieldLabels.name}
-            required
-            autoComplete="name"
-            value={values.name}
-            error={errors.name}
-            onChange={(v) => update("name", v)}
-            onBlur={() => blur("name")}
-          />
-          <TextField
-            id={id("email")}
-            label={fieldLabels.email}
-            type="email"
-            required
-            autoComplete="email"
-            inputMode="email"
-            value={values.email}
-            error={errors.email}
-            onChange={(v) => update("email", v)}
-            onBlur={() => blur("email")}
-          />
-          <TextField
-            id={id("company")}
-            label={fieldLabels.company}
-            required
-            autoComplete="organization"
-            value={values.company}
-            error={errors.company}
-            onChange={(v) => update("company", v)}
-            onBlur={() => blur("company")}
-          />
+      <details className="group rounded-md border border-line" open={Boolean(errors.website)}>
+        <summary className="flex items-center justify-between gap-4 px-4 py-3.5 text-[0.9375rem] font-semibold text-midnight">
+          <span>
+            Add context <span className="font-normal text-ink-muted">(optional)</span>
+          </span>
+          <ChevronDown aria-hidden="true" className="size-4 text-ink-muted transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="grid gap-5 border-t border-line p-4 sm:grid-cols-2">
           <TextField
             id={id("website")}
             label={fieldLabels.website}
@@ -302,17 +314,12 @@ export function ContactForm({
             onChange={(v) => update("jobTitle", v)}
             onBlur={() => blur("jobTitle")}
           />
-        </div>
-      </Fieldset>
-
-      <Fieldset legend="Your ASEAN plans">
-        <div className="grid gap-5 sm:grid-cols-2">
           <SelectField
-            id={id("presence")}
-            label={fieldLabels.presence}
-            options={options.presence}
-            value={values.presence}
-            onChange={(v) => update("presence", v)}
+            id={id("enquirerType")}
+            label={fieldLabels.enquirerType}
+            options={options.enquirerType}
+            value={values.enquirerType}
+            onChange={(v) => update("enquirerType", v)}
           />
           <SelectField
             id={id("technology")}
@@ -321,49 +328,17 @@ export function ContactForm({
             value={values.technology}
             onChange={(v) => update("technology", v)}
           />
+          <div className="sm:col-span-2">
+            <SelectField
+              id={id("presence")}
+              label={fieldLabels.presence}
+              options={options.presence}
+              value={values.presence}
+              onChange={(v) => update("presence", v)}
+            />
+          </div>
         </div>
-        <CheckboxGroup
-          legend={fieldLabels.services}
-          options={options.services}
-          values={values.services}
-          onToggle={(v, c) => toggle("services", v, c)}
-          idPrefix={id("services")}
-        />
-        <CheckboxGroup
-          legend={fieldLabels.markets}
-          options={options.markets}
-          values={values.markets}
-          onToggle={(v, c) => toggle("markets", v, c)}
-          idPrefix={id("markets")}
-          columns={3}
-        />
-      </Fieldset>
-
-      <Fieldset legend="Your message">
-        <div>
-          <Label htmlFor={id("message")} required>
-            {fieldLabels.message}
-          </Label>
-          <p id={id("message-hint")} className="mt-1 text-sm text-ink-muted">
-            Your product, current traction and what you would like to achieve in Southeast Asia.
-          </p>
-          <textarea
-            id={id("message")}
-            name="message"
-            rows={6}
-            required
-            aria-required="true"
-            maxLength={MESSAGE_MAX}
-            aria-invalid={errors.message ? true : undefined}
-            aria-describedby={cn(id("message-hint"), errors.message && id("message-error"))}
-            value={values.message}
-            onChange={(e) => update("message", e.target.value)}
-            onBlur={() => blur("message")}
-            className={cn(inputBase, "mt-2.5 resize-y", errors.message ? "border-danger" : "border-line-strong")}
-          />
-          <FieldError id={id("message-error")} message={errors.message} />
-        </div>
-      </Fieldset>
+      </details>
 
       {/* Honeypot — hidden from people and assistive technology. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -379,88 +354,65 @@ export function ContactForm({
         />
       </div>
 
-      <div className="space-y-5 border-t border-line pt-8">
-        <p id={id("privacy")} className="text-sm leading-relaxed text-ink-muted">
-          We use the details you provide only to respond to your enquiry and to discuss a potential engagement. We do not
-          sell your information or add you to marketing lists without your consent. See our{" "}
-          <Link href="/privacy" className="font-semibold text-teal-ink underline underline-offset-2">
-            privacy policy
-          </Link>
-          .
-        </p>
-
-        <div ref={statusRef} tabIndex={-1} aria-live="polite" className="outline-none">
-          {status.kind === "not_configured" && (
-            <div role="alert" className="flex gap-3 rounded-md border border-warning/40 bg-warning-50 p-4 text-sm leading-relaxed">
-              <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warning" />
-              <p>
-                <strong className="font-semibold">Your enquiry was not sent.</strong> {status.message}
-                {contactEmail && (
-                  <>
-                    {" "}
-                    Please email{" "}
-                    <a href={`mailto:${contactEmail}`} className="font-semibold underline">
-                      {contactEmail}
-                    </a>
-                    .
-                  </>
-                )}
-              </p>
-            </div>
-          )}
-          {status.kind === "error" && (
-            <div role="alert" className="flex gap-3 rounded-md border border-danger/40 bg-danger-50 p-4 text-sm leading-relaxed">
-              <AlertTriangle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-danger" />
-              <p>
-                <strong className="font-semibold text-danger">Your enquiry was not sent.</strong> {status.message}
-              </p>
-            </div>
-          )}
-        </div>
-
-        <button
-          type="submit"
-          disabled={status.kind === "submitting"}
-          aria-disabled={status.kind === "submitting"}
-          className={buttonClasses("dark", "w-full sm:w-auto")}
-        >
-          {status.kind === "submitting" ? (
-            <>
-              <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-              Sending…
-            </>
-          ) : values.intent === "discussion" ? (
-            "Request a discussion"
-          ) : (
-            "Send enquiry"
-          )}
-        </button>
+      <div ref={statusRef} tabIndex={-1} aria-live="polite" className="outline-none">
+        {status.kind === "not_configured" && (
+          <div role="alert" className="flex gap-3 rounded-md border border-warning/40 bg-warning-50 p-4 text-sm leading-relaxed">
+            <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warning" />
+            <p>
+              <strong className="font-semibold">Your message was not sent.</strong> {status.message}
+              {emailFallback}
+            </p>
+          </div>
+        )}
+        {status.kind === "error" && (
+          <div role="alert" className="flex gap-3 rounded-md border border-danger/40 bg-danger-50 p-4 text-sm leading-relaxed">
+            <AlertTriangle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-danger" />
+            <p>
+              <strong className="font-semibold text-danger">Your message was not sent.</strong> {status.message}
+              {emailFallback}
+            </p>
+          </div>
+        )}
       </div>
+
+      <button
+        type="submit"
+        disabled={status.kind === "submitting"}
+        aria-disabled={status.kind === "submitting"}
+        className={buttonClasses("dark", "w-full py-3.5")}
+      >
+        {status.kind === "submitting" ? (
+          <>
+            <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
+            Sending…
+          </>
+        ) : (
+          "Request an introductory call"
+        )}
+      </button>
+
+      <p id={id("privacy")} className="text-sm leading-relaxed text-ink-muted">
+        All fields marked <span className="text-danger">*</span> are required. We use your details only to respond and
+        to discuss a potential engagement, and never add you to mailing lists without consent. See our{" "}
+        <Link href="/privacy" className="font-semibold text-teal-ink underline underline-offset-2">
+          privacy policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }
 
 /* ── Field components ───────────────────────────────────────── */
 
-function Fieldset({ legend, children }: { legend: string; children: ReactNode }) {
-  return (
-    <fieldset className="space-y-6">
-      <legend className="label-mono mb-6 w-full border-b border-line pb-3 text-teal-ink">{legend}</legend>
-      {children}
-    </fieldset>
-  );
-}
-
 function Label({ htmlFor, required, children }: { htmlFor: string; required?: boolean; children: ReactNode }) {
   return (
     <label htmlFor={htmlFor} className="block text-[0.9375rem] font-semibold text-midnight">
       {children}
-      {required ? (
+      {required && (
         <span className="ml-1 text-danger" aria-hidden="true">
           *
         </span>
-      ) : (
-        <span className="ml-1.5 text-sm font-normal text-ink-muted">(optional)</span>
       )}
     </label>
   );
@@ -557,90 +509,5 @@ function SelectField({
         ))}
       </select>
     </div>
-  );
-}
-
-function RadioGroup({
-  name,
-  legend,
-  options,
-  value,
-  onChange,
-  idPrefix,
-}: {
-  name: string;
-  legend: string;
-  options: Option[];
-  value: string;
-  onChange: (v: string) => void;
-  idPrefix: string;
-}) {
-  return (
-    <fieldset>
-      <legend className="text-[0.9375rem] font-semibold text-midnight">{legend}</legend>
-      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-        {options.map((o) => (
-          <label
-            key={o.value}
-            htmlFor={`${idPrefix}-${o.value}`}
-            className={cn(
-              "flex cursor-pointer items-start gap-3 rounded-md border p-3.5 text-[0.9375rem] leading-snug transition-colors",
-              value === o.value ? "border-teal-ink bg-teal-50" : "border-line-strong bg-white hover:border-ink-muted",
-            )}
-          >
-            <input
-              id={`${idPrefix}-${o.value}`}
-              type="radio"
-              name={name}
-              value={o.value}
-              checked={value === o.value}
-              onChange={() => onChange(o.value)}
-              className="mt-0.5 size-4 shrink-0 accent-teal-ink"
-            />
-            <span className="text-ink">{o.label}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
-function CheckboxGroup({
-  legend,
-  options,
-  values,
-  onToggle,
-  idPrefix,
-  columns = 2,
-}: {
-  legend: string;
-  options: Option[];
-  values: string[];
-  onToggle: (value: string, checked: boolean) => void;
-  idPrefix: string;
-  columns?: 2 | 3;
-}) {
-  return (
-    <fieldset>
-      <legend className="text-[0.9375rem] font-semibold text-midnight">
-        {legend}
-        <span className="ml-1.5 text-sm font-normal text-ink-muted">(optional — select any)</span>
-      </legend>
-      <div className={cn("mt-3 grid gap-x-6 gap-y-2.5", columns === 3 ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-2")}>
-        {options.map((o) => (
-          <label key={o.value} htmlFor={`${idPrefix}-${o.value}`} className="flex cursor-pointer items-start gap-3 text-[0.9375rem] text-ink">
-            <input
-              id={`${idPrefix}-${o.value}`}
-              type="checkbox"
-              value={o.value}
-              checked={values.includes(o.value)}
-              onChange={(e) => onToggle(o.value, e.target.checked)}
-              className="mt-0.5 size-4 shrink-0 rounded-sm accent-teal-ink"
-            />
-            {o.label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
   );
 }

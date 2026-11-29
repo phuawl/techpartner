@@ -11,14 +11,21 @@ export type NavLink = {
 
 export type NavItem = NavLink & {
   children?: NavLink[];
+  /** Hide from the desktop bar (the logo already links home); still shown in the mobile menu. */
+  mobileOnly?: boolean;
 };
 
 export const mainNav: NavItem[] = [
-  { label: "Home", href: "/" },
+  { label: "Home", href: "/", mobileOnly: true },
   {
     label: "Services",
     href: "/services",
     children: [
+      {
+        label: "ASEAN Market Launch Programme",
+        href: "/services/asean-market-launch-programme",
+        description: "A structured 90-day programme to test and build your pipeline.",
+      },
       {
         label: "ASEAN Market Validation",
         href: "/services/asean-market-validation",
@@ -45,11 +52,11 @@ export const mainNav: NavItem[] = [
 ];
 
 export const primaryCta = {
-  label: "Discuss your ASEAN expansion",
+  label: "Book an introductory call",
   href: "/contact",
 } as const;
 
 export const enquiryCta = {
-  label: "Send us an enquiry",
+  label: "Send a written enquiry",
   href: "/contact#enquiry",
 } as const;

@@ -2,42 +2,41 @@
  * Contact form schema, shared by the browser form and the API route so that
  * validation rules are identical on both sides. Kept free of content imports
  * so it stays small in the client bundle (options live in contact-options.ts).
+ *
+ * Required: name, email, company, message. Everything else is optional
+ * context that can also be collected later in the conversation.
  */
 export type ContactInput = {
-  enquirerType: string;
-  intent: string;
   name: string;
   email: string;
   company: string;
+  message: string;
   website: string;
   jobTitle: string;
+  enquirerType: string;
   presence: string;
   technology: string;
-  services: string[];
-  markets: string[];
-  message: string;
 };
 
 export type ContactField = keyof ContactInput;
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
 export const emptyContact: ContactInput = {
-  enquirerType: "vendor",
-  intent: "discussion",
   name: "",
   email: "",
   company: "",
+  message: "",
   website: "",
   jobTitle: "",
+  enquirerType: "",
   presence: "",
   technology: "",
-  services: [],
-  markets: [],
-  message: "",
 };
 
-export const MESSAGE_MIN = 20;
+export const MESSAGE_MIN = 10;
 export const MESSAGE_MAX = 5000;
+/** Submissions faster than this after the form renders are treated as automated. */
+export const MIN_FILL_MS = 2500;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const DOMAIN_RE = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i;
@@ -56,7 +55,7 @@ export function validateField(field: ContactField, data: ContactInput): string |
         ? undefined
         : "Enter a valid website address, like company.com.";
     case "message":
-      if (!data.message) return "Tell us briefly about your product and what you would like to discuss.";
+      if (!data.message) return "Tell us briefly what you would like to discuss.";
       if (data.message.length < MESSAGE_MIN) return `Add a little more detail (at least ${MESSAGE_MIN} characters).`;
       if (data.message.length > MESSAGE_MAX) return `Keep your message under ${MESSAGE_MAX} characters.`;
       return undefined;
@@ -66,7 +65,7 @@ export function validateField(field: ContactField, data: ContactInput): string |
 }
 
 /** Fields that are validated, in the order they appear in the form. */
-export const validatedFields: ContactField[] = ["name", "email", "company", "website", "message"];
+export const validatedFields: ContactField[] = ["name", "email", "company", "message", "website"];
 
 export function validateContact(data: ContactInput): ContactErrors {
   const errors: ContactErrors = {};
@@ -76,6 +75,14 @@ export function validateContact(data: ContactInput): ContactErrors {
   }
   return errors;
 }
+
+/**
+ * Delivery state, decided on the server:
+ *  - not_configured: no email or webhook credentials — nothing is sent
+ *  - unverified: credentials present, but CONTACT_DELIVERY_VERIFIED is not "true"
+ *  - live: configured and confirmed by a successful end-to-end test
+ */
+export type DeliveryStatus = "not_configured" | "unverified" | "live";
 
 /** API response contract. */
 export type ContactResponse =

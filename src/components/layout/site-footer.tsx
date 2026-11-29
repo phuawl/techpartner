@@ -4,6 +4,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { primaryCta } from "@/content/navigation";
 import { services, serviceHref } from "@/content/services";
+import { launchProgramme } from "@/content/launch-programme";
 import { technologyCategories, technologyHref } from "@/content/technology";
 import { markets } from "@/content/markets";
 import { Container } from "@/components/ui/primitives";
@@ -45,7 +46,8 @@ export async function SiteFooter() {
             <Link href="/" className="inline-block rounded-sm" aria-label="ASEAN Technology Partners — home">
               <Logo />
             </Link>
-            <p className="mt-6 max-w-sm leading-relaxed text-mist">{siteConfig.positioning}</p>
+            <p className="mt-6 max-w-sm text-lg leading-snug font-semibold text-white">{siteConfig.tagline}</p>
+            <p className="mt-3 max-w-sm leading-relaxed text-mist">{siteConfig.positioning}</p>
             <p className="mt-6 flex items-center gap-2 text-sm text-white/75">
               <MapPin aria-hidden="true" className="size-4 text-teal" />
               {location.display}
@@ -95,6 +97,7 @@ export async function SiteFooter() {
             <FooterColumn
               title="Services"
               links={[
+                { label: launchProgramme.name, href: launchProgramme.href },
                 ...services.map((s) => ({ label: s.name, href: serviceHref(s.slug) })),
                 { label: "All services", href: "/services" },
               ]}

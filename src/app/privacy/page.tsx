@@ -40,8 +40,8 @@ export default function PrivacyPage() {
           <ul>
             <li>
               <strong>Information you submit.</strong> When you use our enquiry form we collect your name, work email
-              address, company name, and any optional details you choose to provide — such as your company website, job
-              title, regional presence, technology category, services of interest, target markets and your message.
+              address, company name and message, and any optional details you choose to provide — your company website,
+              job title, enquirer type, regional presence and technology category.
             </li>
             <li>
               <strong>Technical information.</strong> Our hosting provider may process standard request data such as IP

@@ -1,8 +1,11 @@
 # ASEAN Technology Partners — corporate website
 
-The corporate website for **ASEAN Technology Partners**, a Singapore-based, founder-led commercial expansion partner for international enterprise technology companies entering or growing across Southeast Asia.
+The corporate website for **ASEAN Technology Partners**, a Singapore-based, founder-led outsourced enterprise technology sales organisation for international infrastructure, security, data and AI software companies entering or growing across Southeast Asia.
 
-> Positioning: *Your outsourced ASEAN revenue organisation for enterprise technology.*
+> Headline: *Build your ASEAN revenue engine. Before building your ASEAN office.*
+> Tagline: *Your technology. Southeast Asia. New growth.*
+
+**Before going live, work through [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md)** — it lists the remaining blockers, the founder facts that need confirming and the credentials required.
 
 Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS 4** and **Lucide** icons. Every page is statically prerendered; the only server code is the contact-form API route.
 
@@ -44,12 +47,13 @@ Open <http://localhost:3000>. With no environment variables set, the site runs f
 
 ```
 content/insights/          Markdown articles (front matter + body)
+docs/LAUNCH_CHECKLIST.md   Launch blockers, claims to confirm, credentials needed
 public/geo/                Generated map SVGs (dark hero base, light markets map)
 scripts/generate-sea-map.mjs  Builds map assets from Natural Earth data
 src/
   app/                     Routes (App Router)
     page.tsx               Home
-    services/              Overview + one folder per service
+    services/              Overview, the 90-day launch programme and one folder per core service
     technology-focus/  asean-markets/  why-us/  about/  partners/
     insights/              Index + [slug] article pages
     contact/  privacy/
@@ -57,7 +61,8 @@ src/
     sitemap.ts  robots.ts  opengraph-image.tsx  icon.svg  apple-icon.tsx
   config/site.ts           Company details, founder profile, contact & integrations
   content/                 All page copy as typed data
-    navigation.ts  services.ts  technology.ts  markets.ts  company.ts
+    navigation.ts  services.ts  launch-programme.ts  technology.ts  markets.ts
+    company.ts  founder.ts  insight-topics.ts
   components/
     layout/                Header (dropdown + mobile menu), footer, logo, analytics
     sections/              Reusable page sections (hero, services, FAQ, CTA, …)
@@ -78,13 +83,16 @@ Almost all copy lives in typed data files, so most edits do not touch components
 
 | To change… | Edit |
 | --- | --- |
-| Company name, positioning, location | `src/config/site.ts` |
-| Founder name, role, photo, LinkedIn | environment variables (see below) or `src/config/site.ts` |
+| Company name, tagline, positioning, location | `src/config/site.ts` |
+| Founder profile: education, A*STAR, previous employers (roles and periods optional), verified achievements | `src/content/founder.ts` |
+| Founder name, photo, LinkedIn | environment variables (see below) or `src/content/founder.ts` |
+| ASEAN Market Launch Programme (90-day phases, deliverables, milestones, FAQs) | `src/content/launch-programme.ts` |
+| Insights topics (ASEAN Technology Intelligence taxonomy) | `src/content/insight-topics.ts` |
 | Navigation and primary CTA | `src/content/navigation.ts` |
 | Service pages (scope, deliverables, phases, FAQs) | `src/content/services.ts` |
 | Technology categories | `src/content/technology.ts` |
 | Market profiles and prioritisation criteria | `src/content/markets.ts` |
-| Credentials strip, journeys, process, differentiators, operating model, home FAQs, partner page | `src/content/company.ts` |
+| Journeys, the four advantages, boutique comparison, process, operating model, general FAQs, partner page | `src/content/company.ts` |
 | Privacy policy | `src/app/privacy/page.tsx` (update `LAST_UPDATED`) |
 
 ### Insights articles
@@ -100,12 +108,16 @@ date: 2026-11-24
 updated: 2026-12-10
 category: Market entry
 tags: [ASEAN market entry, Go-to-market]
+topic: commercialisation
+type: article
 order: 4
 draft: false
 ---
 
 Article body in GitHub-flavoured Markdown (headings, lists, tables, blockquotes).
 ```
+
+`topic` must match an id in `src/content/insight-topics.ts`; the Insights page shows each topic as "published" or "in development". `type` can be `article` (default), `report` or `brief`, and a report or brief can link a download with `resource: /downloads/file.pdf` (put the file in `public/downloads/`). This prepares the section for research reports without adding a backend.
 
 Articles are rendered at build time with `marked`, get their own Open Graph image, `Article` structured data and a sitemap entry automatically. `order` controls listing order (lower first); `draft: true` hides an article.
 
@@ -127,14 +139,15 @@ All configuration is via environment variables — see [`.env.example`](.env.exa
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical tags, sitemap, Open Graph and JSON-LD. **Set in production.** |
-| `NEXT_PUBLIC_ALLOW_INDEXING` | `false` adds `noindex` and disallows crawling (use on previews) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical tags, sitemap, Open Graph and JSON-LD. **Set to the custom domain in production.** If unset, the Vercel production hostname is used and the whole site is `noindex` |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | `false` keeps the site `noindex` even when `NEXT_PUBLIC_SITE_URL` is set (staging domains) |
 | `NEXT_PUBLIC_CONTACT_EMAIL`, `_PHONE`, `NEXT_PUBLIC_LINKEDIN_URL` | Public contact channels (footer, contact page, privacy page, structured data) |
 | `NEXT_PUBLIC_FOUNDER_NAME`, `_ROLE`, `_PHOTO`, `_LINKEDIN_URL` | Founder section. With no photo, a credentials panel is shown instead |
 | `NEXT_PUBLIC_LEGAL_NAME`, `NEXT_PUBLIC_UEN` | Footer legal line, once the company is registered |
 | `NEXT_PUBLIC_SCHEDULING_URL`, `_LABEL` | Calendly / Cal.com / HubSpot Meetings link |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Email delivery for the contact form |
 | `CONTACT_WEBHOOK_URL`, `CONTACT_WEBHOOK_SECRET` | Webhook delivery for CRM / automation |
+| `CONTACT_DELIVERY_VERIFIED` | `true` once a real test enquiry has been received; removes the pre-launch notice |
 | `NEXT_PUBLIC_ANALYTICS_PROVIDER` + provider settings | Plausible or GA4 |
 
 ### Founder photo
@@ -148,13 +161,16 @@ Place a portrait (around 800×960) at `public/images/founder.jpg` and set `NEXT_
 - **Email** via the [Resend](https://resend.com) HTTP API — set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (on a domain verified with Resend). The visitor's address is set as `reply_to`.
 - **Webhook** — set `CONTACT_WEBHOOK_URL` to receive a JSON `POST` (`{ type, source, submittedAt, data, labels }`). Use it to create CRM records via HubSpot, Pipedrive or Salesforce workflows, or through Zapier, Make or n8n. If `CONTACT_WEBHOOK_SECRET` is set it is sent as `X-Webhook-Secret` so the receiver can verify the request.
 
+The form asks for four things — name, work email, company and a short message. Website, job title, enquirer type, regional presence and technology category sit in a collapsed "Add context (optional)" panel.
+
 Behaviour:
 
 - **Nothing configured:** the API returns `503 not_configured`; the form shows an amber "Development mode — your enquiry was not sent" message (and the public contact email, if set). A notice above the form says the same before submission.
 - **Delivered through at least one channel:** `200` and a success message. Success is **never** shown unless delivery was confirmed.
+- **Configured but not yet verified:** messages are sent, and a "Pre-launch" notice asks visitors to use another channel if they do not hear back. Send a real test enquiry, confirm it arrives, then set `CONTACT_DELIVERY_VERIFIED=true` and redeploy.
 - **All channels failed:** `502`, and the visitor is told the enquiry was not sent. Failures are logged without the enquiry contents.
 
-Built-in protections: JSON-only requests, same-origin check, 20 KB size limit, a hidden honeypot field, option allow-lists, length limits and a best-effort in-memory rate limit (5 submissions / 10 minutes / IP). On serverless or multi-instance hosting the in-memory limiter is per instance; add a shared limiter (CDN/WAF rule or KV store) if spam becomes an issue.
+Built-in protections: JSON-only requests, same-origin check, 20 KB size limit, a hidden honeypot field, a time-to-fill check (submissions under 2.5 seconds are rejected), option allow-lists, length limits and a best-effort in-memory rate limit (5 submissions / 10 minutes / IP). On serverless or multi-instance hosting the in-memory limiter is per instance; add a shared limiter (CDN/WAF rule or KV store) if spam becomes an issue.
 
 To use a different email provider, replace `sendEmail` in `src/lib/contact-delivery.ts` — the rest of the flow is provider-agnostic.
 
@@ -206,7 +222,14 @@ Run a Lighthouse audit against a production build (`npm run build && npm start`)
 
 The site needs a Node.js runtime for the single API route; everything else is static.
 
-**Vercel (simplest):** import the repository, set `NEXT_PUBLIC_SITE_URL` and any delivery/analytics variables, and deploy. Set `NEXT_PUBLIC_ALLOW_INDEXING=false` for preview environments.
+**Vercel (simplest):** import the repository and deploy. Preview and unconfigured deployments are automatically `noindex`.
+
+To connect a custom domain on Vercel:
+
+1. Settings → Domains → add the apex domain (e.g. `example.com`) and `www.example.com`; choose which one redirects to the other.
+2. Create the DNS records Vercel shows (an `A` record for the apex, a `CNAME` for `www`) at your DNS provider and wait for verification.
+3. Settings → Environment Variables → set `NEXT_PUBLIC_SITE_URL=https://example.com` (matching the primary domain) for Production.
+4. Redeploy so canonical URLs, the sitemap and social previews use the new domain and indexing is enabled.
 
 **Any Node host (Render, Railway, Fly.io, a VM):**
 
@@ -220,14 +243,7 @@ npm ci && npm run build && npm start
 
 A static export (`output: "export"`) is **not** used, because the contact form needs a server endpoint. If you ever need a purely static host, point the form at an external form service and remove `src/app/api`.
 
-Before going live:
-
-1. Set `NEXT_PUBLIC_SITE_URL` to the production `https://` origin.
-2. Configure at least one contact delivery channel and send a test enquiry.
-3. Add the public contact email, LinkedIn and (optionally) the founder's name and photo.
-4. Have the privacy policy reviewed against your actual data handling, and update `LAST_UPDATED`.
-5. Review the logo concept before registering it as a trademark.
-6. Run `npm run check`.
+Before going live, complete [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md) and run `npm run check`.
 
 ---
 

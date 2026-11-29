@@ -2,7 +2,9 @@
 title: Hiring an ASEAN sales director versus engaging a fractional sales partner
 description: A balanced comparison of hiring a first regional sales director in Singapore versus engaging a fractional ASEAN sales partner — what each option really involves, when each makes sense, and how to combine them.
 excerpt: A first regional hire has to do four jobs at once in an unfamiliar territory. Sometimes that is the right bet. Often, it is premature.
-date: 2026-11-24
+date: 2026-11-29
+topic: commercialisation
+type: article
 category: Sales leadership
 tags: [Fractional sales leadership, Outsourced ASEAN sales, Sales hiring]
 order: 2
@@ -114,4 +116,4 @@ If you choose the fractional route, a few practical conditions make the differen
 
 Hiring a regional sales director is the right decision when the territory is ready for one. Before that point, a fractional sales partner can build the pipeline, test the market and give you the evidence to hire with confidence. The two approaches work best not as alternatives, but in sequence.
 
-Our [Fractional ASEAN Sales Leadership](/services/fractional-asean-sales-leadership) service is built for exactly this stage. If you would like to talk through which option fits your situation, we offer a complimentary 30-minute [ASEAN expansion discussion](/contact).
+Our [Fractional ASEAN Sales Leadership](/services/fractional-asean-sales-leadership) service is built for exactly this stage. If you would like to talk through which option fits your situation, we offer a complimentary [introductory call](/contact).

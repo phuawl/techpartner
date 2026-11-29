@@ -133,12 +133,12 @@ async function ArticleView({ params }: { params: Promise<{ slug: string }> }) {
             <aside aria-label="Next step" className="lg:col-span-4">
               <div className="rounded-lg border border-line bg-canvas p-7 lg:sticky lg:top-28">
                 <p className="label-mono text-teal-ink">Complimentary · 30 minutes</p>
-                <p className="mt-3 text-lg font-bold text-midnight">Discuss your ASEAN expansion</p>
+                <p className="mt-3 text-lg font-bold text-midnight">Book an introductory call</p>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
                   A candid conversation about your product, your regional ambitions and whether we can help.
                 </p>
                 <ButtonLink href={primaryCta.href} variant="dark" className="mt-6 w-full">
-                  Book a discussion
+                  Get in touch
                 </ButtonLink>
                 {article.tags.length > 0 && (
                   <div className="mt-7 border-t border-line pt-5">

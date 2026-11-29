@@ -7,7 +7,13 @@ import { Marked } from "marked";
  * block. They are read and rendered at build time (static generation).
  *
  * Front matter supports simple `key: value` pairs and `key: [a, b]` lists.
+ *
+ * Content types: `type: article` (default), `report` or `brief`. A report or
+ * brief may link a downloadable file with `resource: /downloads/file.pdf`
+ * (place the file under /public/downloads). `topic` must match an id in
+ * src/content/insight-topics.ts.
  */
+export type ContentType = "article" | "report" | "brief";
 export type ArticleMeta = {
   slug: string;
   title: string;
@@ -15,6 +21,9 @@ export type ArticleMeta = {
   date: string;
   updated?: string;
   category: string;
+  topic?: string;
+  type: ContentType;
+  resource?: string;
   tags: string[];
   readingMinutes: number;
   /** Optional preview sentence shown on cards. */
@@ -78,6 +87,9 @@ function loadAll(): Article[] {
       date: str("date"),
       updated: str("updated") || undefined,
       category: str("category") || "Insight",
+      topic: str("topic") || undefined,
+      type: (["report", "brief"].includes(str("type")) ? str("type") : "article") as ContentType,
+      resource: str("resource").startsWith("/") ? str("resource") : undefined,
       tags: Array.isArray(data.tags) ? data.tags : [],
       readingMinutes: readingMinutes(body),
       html: render(body),
@@ -96,6 +108,9 @@ function loadAll(): Article[] {
       date: a.date,
       updated: a.updated,
       category: a.category,
+      topic: a.topic,
+      type: a.type,
+      resource: a.resource,
       tags: a.tags,
       readingMinutes: a.readingMinutes,
       html: a.html,

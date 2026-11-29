@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { services, serviceHref } from "@/content/services";
+import { launchProgramme } from "@/content/launch-programme";
+import { generalFaqs } from "@/content/company";
 import { primaryCta } from "@/content/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/page-hero";
 import { ServicesOverviewSection } from "@/components/sections/services-overview";
 import { ProcessSection } from "@/components/sections/process";
+import { LaunchProgrammeSection } from "@/components/sections/launch-programme";
+import { FaqSection } from "@/components/sections/faq";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, Section, SectionHeading } from "@/components/ui/primitives";
 
@@ -17,20 +21,31 @@ export const metadata: Metadata = buildMetadata({
   path: "/services",
 });
 
+const short = (slug: (typeof services)[number]["slug"]) => {
+  const svc = services.find((x) => x.slug === slug)!;
+  return { label: svc.shortName, href: serviceHref(slug) };
+};
+const launch = { label: launchProgramme.shortName, href: launchProgramme.href };
+
 const paths = [
   {
     situation: "Considering Southeast Asia for the first time",
-    route: ["asean-market-validation", "fractional-asean-sales-leadership"] as const,
-    note: "Validate first, then build pipeline in the markets that justify it.",
+    route: [launch, short("fractional-asean-sales-leadership")],
+    note: "Test the market for 90 days, then keep building where the evidence justifies it.",
+  },
+  {
+    situation: "Need evidence before committing any selling effort",
+    route: [short("asean-market-validation"), launch],
+    note: "Research and buyer conversations first; active selling once the opportunity is clear.",
   },
   {
     situation: "Regional interest or customers, but no dedicated coverage",
-    route: ["fractional-asean-sales-leadership"] as const,
-    note: "Go straight to execution, with a market plan built during onboarding.",
+    route: [short("fractional-asean-sales-leadership")],
+    note: "Go straight to execution, with a territory plan built during onboarding.",
   },
   {
     situation: "A distributor or partners in place, but little pipeline",
-    route: ["asean-channel-development", "fractional-asean-sales-leadership"] as const,
+    route: [short("asean-channel-development"), short("fractional-asean-sales-leadership")],
     note: "Reactivate partners while building direct demand to share with them.",
   },
 ];
@@ -55,7 +70,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="An outsourced ASEAN revenue organisation for enterprise technology."
+        title="An outsourced ASEAN sales organisation for enterprise technology."
         intro={
           <p>
             We help international technology vendors move from market exploration to customer acquisition, pipeline
@@ -68,7 +83,12 @@ export default function ServicesPage() {
         <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
       </PageHero>
 
-      <ServicesOverviewSection eyebrow="Three engagements" />
+      <LaunchProgrammeSection />
+
+      <ServicesOverviewSection
+        eyebrow="Core services"
+        intro="Three engagements that can be used on their own, in sequence or after the launch programme — from testing whether the market is ready, to building pipeline and closing business, to developing the partners who extend your reach."
+      />
 
       <Section tone="white" labelledBy="paths-title">
         <Container>
@@ -86,25 +106,22 @@ export default function ServicesPage() {
               >
                 <p className="font-semibold text-midnight lg:col-span-4">{p.situation}</p>
                 <div className="flex flex-wrap items-center gap-2 lg:col-span-5">
-                  {p.route.map((slug, j) => {
-                    const s = services.find((x) => x.slug === slug)!;
-                    return (
-                      <span key={slug} className="flex items-center gap-2">
-                        {j > 0 && (
-                          <>
-                            <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
-                            <span className="sr-only">then</span>
-                          </>
-                        )}
-                        <Link
-                          href={serviceHref(slug)}
-                          className="rounded-md border border-line-strong px-3 py-1.5 text-sm font-semibold text-teal-ink hover:border-teal-ink"
-                        >
-                          {s.shortName}
-                        </Link>
-                      </span>
-                    );
-                  })}
+                  {p.route.map((step, j) => (
+                    <span key={step.href} className="flex items-center gap-2">
+                      {j > 0 && (
+                        <>
+                          <ArrowRight aria-hidden="true" className="size-4 text-ink-muted" />
+                          <span className="sr-only">then</span>
+                        </>
+                      )}
+                      <Link
+                        href={step.href}
+                        className="rounded-md border border-line-strong px-3 py-1.5 text-sm font-semibold text-teal-ink hover:border-teal-ink"
+                      >
+                        {step.label}
+                      </Link>
+                    </span>
+                  ))}
                 </div>
                 <p className="text-[0.9375rem] leading-relaxed text-ink-muted lg:col-span-3">{p.note}</p>
               </div>
@@ -136,6 +153,8 @@ export default function ServicesPage() {
           </div>
         </Container>
       </Section>
+
+      <FaqSection faqs={generalFaqs} />
 
       <CtaBand />
     </>

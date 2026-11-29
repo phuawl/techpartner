@@ -42,9 +42,8 @@ export function InsightsPreviewSection({ articles }: { articles: ArticleMeta[] }
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             id="insights-title"
-            eyebrow="Insights"
+            eyebrow="Insights · ASEAN Technology Intelligence"
             title="Practical thinking on ASEAN expansion."
-            intro="Perspectives on market entry, regional sales leadership and channel strategy for enterprise technology vendors."
           />
           <TextLink href="/insights" className="shrink-0">
             All insights

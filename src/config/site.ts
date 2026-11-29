@@ -1,13 +1,13 @@
 /**
  * Central company and site configuration.
  *
- * Everything a non-developer is likely to change — company details, founder
- * profile, contact channels and integration switches — lives here or in
- * environment variables (see `.env.example`). Values that are `null` are not
- * rendered anywhere on the site, so nothing is ever shown as a placeholder.
+ * Company details, contact channels and integration switches live here or in
+ * environment variables (see `.env.example`). The founder profile lives in
+ * `src/content/founder.ts`. Values that are `null` are never rendered, so
+ * nothing is shown as a placeholder.
  */
 
-function env(name: string): string | null {
+export function env(name: string): string | null {
   const value = process.env[name];
   return value && value.trim().length > 0 ? value.trim() : null;
 }
@@ -16,51 +16,50 @@ function stripTrailingSlash(url: string) {
   return url.endsWith("/") ? url.slice(0, -1) : url;
 }
 
+/**
+ * Canonical origin. Order of preference:
+ *  1. NEXT_PUBLIC_SITE_URL (set this for the custom domain)
+ *  2. Vercel's production hostname, exposed automatically at build time
+ *  3. Vercel's deployment hostname (previews)
+ *  4. localhost for local development
+ */
+function resolveSiteUrl(): { url: string; explicit: boolean } {
+  const explicit = env("NEXT_PUBLIC_SITE_URL");
+  if (explicit) return { url: stripTrailingSlash(explicit), explicit: true };
+  const vercelProduction = env("VERCEL_PROJECT_PRODUCTION_URL");
+  if (vercelProduction) return { url: `https://${vercelProduction}`, explicit: false };
+  const vercelDeployment = env("VERCEL_URL");
+  if (vercelDeployment) return { url: `https://${vercelDeployment}`, explicit: false };
+  return { url: "http://localhost:3000", explicit: false };
+}
+
+const site = resolveSiteUrl();
+
+/**
+ * Search indexing is only allowed once a canonical URL has been set explicitly
+ * and NEXT_PUBLIC_ALLOW_INDEXING is not "false". Unconfigured deployments
+ * (such as *.vercel.app previews) are kept out of search results.
+ */
+export const indexingAllowed = site.explicit && env("NEXT_PUBLIC_ALLOW_INDEXING") !== "false";
+
 export const siteConfig = {
   name: "ASEAN Technology Partners",
   shortName: "ASEAN Tech Partners",
-  /** Primary positioning line, used in the footer, metadata and structured data. */
-  positioning: "Your outsourced ASEAN revenue organisation for enterprise technology.",
+  /** Original brand tagline, used in the footer, final call to action and social images. */
+  tagline: "Your technology. Southeast Asia. New growth.",
+  /** Primary positioning line, used in metadata and structured data. */
+  positioning: "The specialist outsourced ASEAN sales organisation for enterprise infrastructure software.",
   description:
-    "ASEAN Technology Partners is a Singapore-based commercial expansion partner for international enterprise technology companies. We help vendors enter Southeast Asia, build enterprise pipeline, close regional business and develop channel partners.",
-  /** Canonical origin used for metadata, sitemap and structured data. */
-  url: stripTrailingSlash(env("NEXT_PUBLIC_SITE_URL") ?? "http://localhost:3000"),
+    "ASEAN Technology Partners is a Singapore-based, founder-led enterprise technology sales organisation. We help global cybersecurity, cloud infrastructure, DevOps and AI software companies win enterprise customers and build sales channels across Southeast Asia.",
+  url: site.url,
   locale: "en_SG",
-  foundingLocation: "Singapore",
 
   location: {
     city: "Singapore",
     country: "Singapore",
     countryCode: "SG",
     /** Shown in the footer and contact page. No street address is published. */
-    display: "Headquartered in Singapore",
-  },
-
-  /**
-   * Founder profile. Leave `name` as null to render the founder section
-   * without a personal name. Set `photo` to a path under /public (for example
-   * "/images/founder.jpg") to show a professional photograph.
-   */
-  founder: {
-    name: env("NEXT_PUBLIC_FOUNDER_NAME"),
-    role: env("NEXT_PUBLIC_FOUNDER_ROLE") ?? "Founder",
-    photo: env("NEXT_PUBLIC_FOUNDER_PHOTO"),
-    linkedin: env("NEXT_PUBLIC_FOUNDER_LINKEDIN_URL"),
-    credentials: [
-      {
-        label: "Education",
-        value: "Electrical Engineering degree, National University of Singapore",
-      },
-      { label: "Engineering", value: "Former software engineer" },
-      {
-        label: "Commercial",
-        value: "Approximately 14 years in enterprise technology sales",
-      },
-      {
-        label: "Domains",
-        value: "Enterprise software, industrial software, open-source technology and cloud infrastructure",
-      },
-    ],
+    display: "Based in Singapore",
   },
 
   /** Public contact channels. Any value left null is simply not displayed. */
@@ -87,7 +86,7 @@ export const integrations = {
   scheduling: {
     /** e.g. a Calendly, Cal.com or HubSpot Meetings booking page URL. */
     url: env("NEXT_PUBLIC_SCHEDULING_URL"),
-    label: env("NEXT_PUBLIC_SCHEDULING_LABEL") ?? "Choose a time",
+    label: env("NEXT_PUBLIC_SCHEDULING_LABEL") ?? "Choose a time in the calendar",
   },
   analytics: {
     /** "plausible" | "ga4" | null */
@@ -97,6 +96,7 @@ export const integrations = {
     ga4MeasurementId: env("NEXT_PUBLIC_GA4_MEASUREMENT_ID"),
   },
   newsletter: {
+    /** Reserved for a future subscription module; nothing renders yet. */
     enabled: env("NEXT_PUBLIC_NEWSLETTER_ENABLED") === "true",
   },
 } as const;

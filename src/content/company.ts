@@ -7,30 +7,6 @@ export const mission =
 export const vision =
   "Become a leading Southeast Asian enterprise technology commercialisation company that connects innovative global technologies with the region's enterprises.";
 
-/** Truthful company and founder credentials for the credibility strip. */
-export const credentials: { icon: IconName; title: string; detail: string }[] = [
-  {
-    icon: "pin",
-    title: "Singapore-based",
-    detail: "Headquartered in Singapore and focused on Southeast Asia",
-  },
-  {
-    icon: "clock",
-    title: "~14 years in enterprise sales",
-    detail: "Founder's experience selling enterprise technology",
-  },
-  {
-    icon: "cpu",
-    title: "Engineering and commercial",
-    detail: "Electrical engineering and software background applied to selling",
-  },
-  {
-    icon: "layers",
-    title: "Specialist focus",
-    detail: "Enterprise infrastructure, security, data and AI software",
-  },
-];
-
 export const journeys: {
   step: string;
   title: string;
@@ -114,50 +90,98 @@ export const processStages: {
 export const processNote =
   "We commit to clear activity, transparent reporting and agreed deliverables. Commercial outcomes also depend on product–market fit, pricing, competition and buyer timing — and we will be candid with you about all four.";
 
-export const differentiators: { icon: IconName; title: string; description: string }[] = [
+/**
+ * The four competitive advantages. `summary` is used on the homepage;
+ * `detail` and `points` on the Why Us page.
+ */
+export const advantages: { icon: IconName; title: string; summary: string; detail: string; points: string[] }[] = [
   {
     icon: "layers",
-    title: "Technology-specialist commercial representation",
-    description:
-      "We focus on enterprise infrastructure software — AI infrastructure, security, cloud-native, DevOps, observability, data and cost optimisation. Concentrating on adjacent categories means market knowledge and buyer relationships compound across engagements.",
-  },
-  {
-    icon: "briefcase",
-    title: "Enterprise sales expertise",
-    description:
-      "Our founder has approximately 14 years of experience selling enterprise software, industrial software, open-source technology and cloud infrastructure — including long, multi-stakeholder cycles with technical evaluations and formal procurement.",
+    title: "Deep specialisation in enterprise infrastructure software",
+    summary:
+      "We work only with infrastructure, security, data and AI software, so conversations with architects, platform teams and CISOs start from real understanding.",
+    detail:
+      "Concentrating on adjacent categories — AI infrastructure, cybersecurity, cloud-native, DevOps, observability, data and cost optimisation — means market knowledge, buyer relationships and partner insight compound across engagements instead of starting from zero each time.",
+    points: [
+      "Seven focus categories, from AI infrastructure to FinOps",
+      "Technical qualification before your engineers are involved",
+      "Business value translated for executives and procurement",
+    ],
   },
   {
     icon: "user",
-    title: "Founder-led execution and accountability",
-    description:
-      "The person who scopes your engagement is the person who does the work. There is no hand-off to junior staff, and we deliberately limit the number of concurrent engagements.",
+    title: "Senior, founder-led commercial execution",
+    summary:
+      "An engineer with around 14 years in enterprise technology sales runs every engagement personally. There is no hand-off to junior staff.",
+    detail:
+      "The person who scopes your engagement is the person who represents your product. Because the business is founder-led, we take on a deliberately limited number of engagements and do not represent directly competing products at the same time.",
+    points: [
+      "One accountable, senior point of contact",
+      "Deliberately limited concurrent engagements",
+      "No directly competing products represented",
+    ],
   },
   {
-    icon: "crosshair",
-    title: "Direct customer demand development",
-    description:
-      "We engage target accounts directly and build pipeline ourselves, rather than relying on partners or introductions to create demand on your behalf.",
-  },
-  {
-    icon: "sliders",
-    title: "Flexible engagement models",
-    description:
-      "Start with validation, move straight to fractional sales leadership, or focus on channel development. Each engagement is scoped to your commercial maturity and objectives.",
-  },
-  {
-    icon: "link",
-    title: "Alignment with your teams",
-    description:
-      "We work inside your CRM, sales methodology and approval processes, and coordinate closely with your solutions engineers, marketing and product teams.",
+    icon: "target",
+    title: "Full-cycle enterprise sales ownership",
+    summary:
+      "From target-account research to discovery, qualification, proofs of concept, negotiation and forecasting — not just the first meeting.",
+    detail:
+      "Appointment setting stops where enterprise selling starts. We stay with each opportunity through stakeholder mapping, technical evaluation, business case and procurement, working inside your CRM and methodology so the pipeline is visible to your leadership.",
+    points: [
+      "Works inside your CRM and qualification methodology",
+      "Coordinates your solutions engineers for demos and PoCs",
+      "Weekly reporting against agreed measures",
+    ],
   },
   {
     icon: "network",
-    title: "Channel strategy that complements direct sales",
-    description:
-      "Partners are recruited to extend reach and delivery capacity where buyers expect them — not as a substitute for building demand directly. Direct and partner pipeline are managed together.",
+    title: "Integrated demand generation and channel development",
+    summary:
+      "We build demand directly and recruit the partners who extend reach and delivery, then manage both pipelines together.",
+    detail:
+      "Many regional buyers expect to purchase and deploy through local partners, but partners rarely create demand for a new vendor on their own. Direct engagement creates the opportunities that make a partnership worth a partner's time.",
+    points: [
+      "Partners selected for customer relationships and capability",
+      "Joint account plans rather than passive agreements",
+      "Rules of engagement that protect partners and direct deals",
+    ],
   },
 ];
+
+/** Typical-model comparison used on the Why Us page. No named firms. */
+export const boutiqueComparison = {
+  columns: ["Generalist market-entry agency", "Boutique specialist"],
+  rows: [
+    {
+      dimension: "Sector focus",
+      values: ["Many industries and product types", "Enterprise infrastructure software only"],
+    },
+    {
+      dimension: "Who does the work",
+      values: ["Usually a team of consultants, business developers or SDRs", "The founder, personally"],
+    },
+    {
+      dimension: "Scope",
+      values: [
+        "Often research, lead generation or meeting booking, offered separately",
+        "Full sales cycle, with channel development integrated",
+      ],
+    },
+    {
+      dimension: "Capacity",
+      values: ["Can add people across many countries quickly", "Deliberately limited number of engagements"],
+    },
+    {
+      dimension: "Best suited to",
+      values: [
+        "Broad multi-country coverage, high outreach volume, less technical products",
+        "Complex technical products sold to IT, security and engineering buyers",
+      ],
+    },
+  ],
+  note: "Agencies vary, and some specialise too. This describes typical models rather than any named firm. If you need several sellers across many countries at once, a larger provider may suit you better.",
+};
 
 export const whatWeAreNot: { title: string; description: string }[] = [
   {
@@ -282,7 +306,8 @@ export const operatingModel = {
   ],
 };
 
-export const homeFaqs: Faq[] = [
+/** General questions, shown on the Services page. */
+export const generalFaqs: Faq[] = [
   {
     question: "What types of technology companies do you work with?",
     answer:
@@ -326,7 +351,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "How do we get started?",
     answer:
-      "Book a complimentary 30-minute ASEAN expansion discussion. We will talk through your product, current traction and regional ambitions, give you a candid view of whether and how we can help, and — if it makes sense — follow up with a short written proposal.",
+      "Book a complimentary introductory call. We will talk through your product, current traction and regional ambitions, and give you a candid view of whether and how we can help. Many vendors then start with the 90-day ASEAN Market Launch Programme; others go straight to one of the core services.",
   },
 ];
 

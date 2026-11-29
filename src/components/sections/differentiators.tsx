@@ -1,42 +1,51 @@
-import { differentiators } from "@/content/company";
+import { advantages } from "@/content/company";
 import { Icon } from "@/components/ui/icon";
-import { Container, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
+import { Container, MarkerList, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
 
-export function DifferentiatorsSection({ showLink = true }: { showLink?: boolean }) {
+/**
+ * The four competitive advantages. Compact on the homepage; with detail and
+ * supporting points on the Why Us page.
+ */
+export function AdvantagesSection({ detailed = false }: { detailed?: boolean }) {
   return (
     <Section tone="navy" labelledBy="why-title" className="overflow-hidden">
       <div aria-hidden="true" className="bg-grid-dark absolute inset-0 opacity-60" />
       <Container className="relative">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <SectionHeading
-                id="why-title"
-                dark
-                eyebrow="Why ASEAN Technology Partners"
-                title="Commercial execution, with technical depth."
-                intro="We combine a technical understanding of sophisticated enterprise software with regional market knowledge and direct enterprise sales execution — and we stay accountable for building revenue, not just opening doors."
-              />
-              {showLink && (
-                <TextLink href="/why-us" dark className="mt-8">
-                  How we compare with the alternatives
-                </TextLink>
-              )}
-            </div>
-          </div>
-          <ul className="grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 sm:grid-cols-2 lg:col-span-8">
-            {differentiators.map((d, i) => (
-              <li
-                key={d.title}
-                className={`bg-navy p-7 ${i === differentiators.length - 1 ? "sm:col-span-2" : ""}`}
-              >
-                <Icon name={d.icon} className="size-6 text-teal" />
-                <h3 className="mt-5 text-lg font-bold text-white">{d.title}</h3>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-mist">{d.description}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <SectionHeading
+            id="why-title"
+            dark
+            eyebrow="Why ASEAN Technology Partners"
+            title="A specialist sales organisation, not a generalist agency."
+            className="lg:col-span-7"
+          />
+          <p className="text-lg leading-relaxed text-mist lg:col-span-5">
+            A boutique model trades breadth for depth: one senior seller, one category of software and responsibility
+            for the whole sales cycle.
+          </p>
         </div>
+
+        <ol className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-2">
+          {advantages.map((a, i) => (
+            <li key={a.title} className="border-t border-white/15 pt-7">
+              <div className="flex items-center gap-4">
+                <span className="font-mono text-3xl font-medium text-teal/80 tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <Icon name={a.icon} className="size-5 text-white/50" />
+              </div>
+              <h3 className="mt-5 text-xl font-bold text-white sm:text-2xl">{a.title}</h3>
+              <p className="mt-3 leading-relaxed text-mist">{detailed ? a.detail : a.summary}</p>
+              {detailed && <MarkerList items={a.points} dark className="mt-5 text-[0.9375rem] text-white/85" />}
+            </li>
+          ))}
+        </ol>
+
+        {!detailed && (
+          <TextLink href="/why-us" dark className="mt-12">
+            How the boutique model compares
+          </TextLink>
+        )}
       </Container>
     </Section>
   );

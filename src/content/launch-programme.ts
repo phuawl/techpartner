@@ -1,0 +1,145 @@
+import type { Faq } from "./services";
+
+/**
+ * ASEAN Market Launch Programme — a productised, time-boxed entry offer that
+ * complements the three core services. The 90-day structure is illustrative;
+ * scope and commercial terms are agreed with each vendor.
+ */
+export const launchProgramme = {
+  slug: "asean-market-launch-programme",
+  href: "/services/asean-market-launch-programme",
+  name: "ASEAN Market Launch Programme",
+  shortName: "90-day Launch Programme",
+  headline: "Ninety days to find out what Southeast Asia is worth to your business.",
+  summary:
+    "A structured 90-day engagement for commercially proven technology vendors: onboard, prioritise, engage real enterprise buyers and partners, and finish with evidence for your next investment decision.",
+  metaTitle: "ASEAN Market Launch Programme: 90 Days to Test and Build Pipeline",
+  metaDescription:
+    "A structured 90-day ASEAN market launch programme for enterprise technology vendors: territory planning, target-account outreach, opportunity qualification, partner engagement and an evidence-based investment recommendation.",
+
+  forWhom: [
+    "A commercially proven product with reference customers in your home market",
+    "No dedicated sales coverage in Southeast Asia, or coverage that is spread too thinly",
+    "A leadership team that wants evidence before committing to hires, partners or an entity",
+  ],
+
+  phases: [
+    {
+      days: "Days 1–30",
+      name: "Prepare and prioritise",
+      activities: [
+        "Product onboarding",
+        "Market prioritisation",
+        "Target-account research",
+        "Competitive analysis",
+        "Territory planning",
+      ],
+      deliverables: [
+        "Territory plan with priority markets and segments",
+        "Named target-account list with rationale",
+        "Competitive landscape summary",
+        "Agreed messaging and outreach plan",
+      ],
+      milestone: {
+        day: "Day 30",
+        name: "Plan review",
+        description: "Confirm markets, accounts and measures before outreach begins.",
+      },
+    },
+    {
+      days: "Days 31–60",
+      name: "Engage the market",
+      activities: [
+        "Customer outreach",
+        "Discovery conversations",
+        "Opportunity qualification",
+        "Potential channel partner engagement",
+      ],
+      deliverables: [
+        "Weekly activity and pipeline updates",
+        "Qualified opportunities recorded in your CRM",
+        "Partner conversation summaries",
+      ],
+      milestone: {
+        day: "Day 60",
+        name: "Mid-point review",
+        description: "What the market is saying, and what to adjust for the final month.",
+      },
+    },
+    {
+      days: "Days 61–90",
+      name: "Progress and decide",
+      activities: [
+        "Opportunity progression",
+        "Market feedback",
+        "Pipeline review",
+        "Recommendations for further investment",
+      ],
+      deliverables: [
+        "Pipeline review with stages and next steps",
+        "Market feedback report: buyers, competitors, pricing and partners",
+        "Recommendation to extend, expand, adjust or stop",
+      ],
+      milestone: {
+        day: "Day 90",
+        name: "Decision review",
+        description: "An evidence-based recommendation for the next stage of investment.",
+      },
+    },
+  ],
+
+  vendorProvides: [
+    "Product training and access to sales collateral",
+    "A solutions engineer for demonstrations and technical questions",
+    "Pricing guidance and approval rules",
+    "CRM access, or agreement to use a shared pipeline tracker",
+    "An executive sponsor and a weekly check-in",
+  ],
+
+  afterward: [
+    {
+      title: "Continue",
+      body: "Move into Fractional ASEAN Sales Leadership to keep progressing the pipeline you have built.",
+      href: "/services/fractional-asean-sales-leadership",
+    },
+    {
+      title: "Extend through partners",
+      body: "Add ASEAN Channel Development to recruit the partners buyers expect to work with.",
+      href: "/services/asean-channel-development",
+    },
+    {
+      title: "Pause or stop",
+      body: "Leave with a documented view of the market, the accounts engaged and the reasons behind the recommendation.",
+      href: null,
+    },
+  ],
+
+  commitment:
+    "We commit to the agreed activity plan, transparent weekly reporting and the deliverables above. We do not guarantee meetings, pipeline value or sales results: those depend on product–market fit, pricing, competition and buyer timing.",
+
+  terms:
+    "The 90-day structure is illustrative. Markets covered, time commitment, scope and commercial terms are agreed with each vendor in writing before the programme starts.",
+
+  faqs: [
+    {
+      question: "Is 90 days long enough to close enterprise deals?",
+      answer:
+        "Usually not, and the programme is not designed around closed revenue. Enterprise sales cycles commonly run longer than a quarter. The aim is to reach real buyers, qualify genuine opportunities and give you evidence on which to base the next investment decision.",
+    },
+    {
+      question: "How many markets can the programme cover?",
+      answer:
+        "Most vendors focus on one or two markets — often Singapore plus one other — so that outreach is deep enough to be meaningful. Covering more markets in 90 days reduces depth in each.",
+    },
+    {
+      question: "How is this different from Market Validation?",
+      answer:
+        "Market Validation is primarily research and structured buyer conversations, ending in a go-to-market recommendation. The Launch Programme adds active selling: outreach, qualification and opportunity progression inside a fixed time-box.",
+    },
+    {
+      question: "What happens at the end of the 90 days?",
+      answer:
+        "We review the evidence together and recommend whether to continue, extend through partners, adjust the approach or stop. There is no obligation to continue.",
+    },
+  ] satisfies Faq[],
+};

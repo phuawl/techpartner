@@ -4,7 +4,7 @@ import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 
 export function ProcessSection() {
   return (
-    <Section tone="white" labelledBy="process-title">
+    <Section tone="white" labelledBy="process-title" id="how-we-work">
       <Container>
         <SectionHeading
           id="process-title"

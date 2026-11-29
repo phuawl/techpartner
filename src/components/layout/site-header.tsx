@@ -40,7 +40,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-0.5">
-            {mainNav.map((item) =>
+            {mainNav.filter((item) => !item.mobileOnly).map((item) =>
               item.children ? (
                 <li key={item.href}>
                   <DesktopDropdown item={item} pathname={pathname} />
@@ -161,7 +161,7 @@ function DesktopDropdown({ item, pathname }: { item: NavItem; pathname: string }
       <div
         id={panelId}
         hidden={!open}
-        className="absolute top-full left-1/2 w-[420px] -translate-x-1/2 pt-4"
+        className="absolute top-full left-1/2 w-[440px] -translate-x-1/2 pt-4"
       >
         <div className="overflow-hidden rounded-lg border border-white/10 bg-navy shadow-2xl shadow-black/40">
           <ul className="p-2">

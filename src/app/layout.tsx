@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Manrope } from "next/font/google";
-import { siteConfig } from "@/config/site";
+import { indexingAllowed, siteConfig } from "@/config/site";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Analytics } from "@/components/layout/analytics";
@@ -24,7 +24,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ASEAN Market Entry & Enterprise Sales for Technology Companies`,
+    default: `${siteConfig.name} | Outsourced ASEAN Enterprise Software Sales`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots:
-    process.env.NEXT_PUBLIC_ALLOW_INDEXING === "false" ? { index: false, follow: false } : { index: true, follow: true },
+    indexingAllowed ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

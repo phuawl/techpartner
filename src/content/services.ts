@@ -182,7 +182,7 @@ export const services: Service[] = [
     shortName: "Fractional Sales Leadership",
     flagship: true,
     icon: "target",
-    headline: "Build your ASEAN revenue engine before building your ASEAN office.",
+    headline: "A senior ASEAN sales leader on your team, without the fixed cost of a regional hire.",
     summary:
       "Founder-led regional sales leadership that operates as an extension of your commercial team — building pipeline, engaging enterprise buyers and managing opportunities through to close.",
     outcome:

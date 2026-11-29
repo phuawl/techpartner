@@ -1,106 +1,147 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { employerDisclaimer, founder, hasCareerPeriods } from "@/content/founder";
 import { LogoMark } from "@/components/layout/logo";
-import { Container, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
+import { Container, Eyebrow, MarkerList, Section } from "@/components/ui/primitives";
 
-export function FounderSection({ showAboutLink = true }: { showAboutLink?: boolean }) {
-  const { founder } = siteConfig;
+/**
+ * Full founder profile for the About page: portrait (or a credentials panel
+ * when no photo is configured), narrative, career path and any verified
+ * achievements. Nothing incomplete is rendered — optional fields are omitted.
+ */
+export function FounderProfile() {
+  const timeline = hasCareerPeriods();
 
   return (
     <Section tone="white" labelledBy="founder-title">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="lg:col-span-5">
-            <figure className="relative overflow-hidden rounded-lg border border-line bg-midnight">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <figure className="lg:sticky lg:top-28">
               {founder.photo ? (
                 <Image
                   src={founder.photo}
-                  alt={founder.name ? `${founder.name}, ${founder.role}` : `${founder.role}, ${siteConfig.name}`}
+                  alt={founder.name ? `${founder.name}, ${founder.role}` : founder.role}
                   width={800}
                   height={960}
-                  className="aspect-[5/6] w-full object-cover"
-                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  sizes="(min-width: 1024px) 30vw, 100vw"
+                  className="aspect-[5/6] w-full rounded-lg object-cover"
                 />
               ) : (
-                <div className="on-dark relative flex aspect-[5/6] flex-col justify-between p-8 sm:aspect-[4/3] lg:aspect-[5/6]">
+                <div className="on-dark relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-lg bg-midnight p-8 lg:aspect-[5/6]">
                   <div aria-hidden="true" className="bg-grid-dark absolute inset-0" />
                   <LogoMark className="relative size-14" />
-                  <dl className="relative space-y-5">
-                    {founder.credentials.map((c) => (
-                      <div key={c.label} className="border-t border-white/10 pt-4">
-                        <dt className="label-mono text-teal">{c.label}</dt>
-                        <dd className="mt-1.5 text-[0.9375rem] leading-snug text-white">{c.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                  <p className="relative text-2xl leading-snug font-bold text-white">
+                    Engineer by training.
+                    <br />
+                    <span className="text-teal">Enterprise seller by profession.</span>
+                  </p>
                 </div>
               )}
-              {(founder.name || founder.photo) && (
-                <figcaption className="border-t border-line bg-white px-6 py-4">
-                  <span className="block font-semibold text-midnight">{founder.name ?? founder.role}</span>
-                  <span className="block text-sm text-ink-muted">
-                    {founder.name ? `${founder.role}, ${siteConfig.name}` : siteConfig.name}
-                  </span>
+              {(founder.name || founder.linkedin) && (
+                <figcaption className="mt-4">
+                  {founder.name && <span className="block text-lg font-bold text-midnight">{founder.name}</span>}
+                  <span className="block text-ink-muted">{founder.role}, ASEAN Technology Partners</span>
+                  {founder.linkedin && (
+                    <a
+                      href={founder.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-teal-ink hover:underline"
+                    >
+                      LinkedIn profile
+                      <ArrowUpRight aria-hidden="true" className="size-4" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  )}
                 </figcaption>
               )}
             </figure>
           </div>
 
-          <div className="lg:col-span-7">
-            <SectionHeading
-              id="founder-title"
-              eyebrow="Founder-led"
-              title="Technical understanding. Commercial experience. Regional focus."
-            />
+          <div className="lg:col-span-8">
+            <Eyebrow className="mb-5">The founder</Eyebrow>
+            <h2 id="founder-title" className="text-3xl leading-[1.12] font-bold text-midnight sm:text-4xl">
+              Technical understanding. Commercial experience. Regional focus.
+            </h2>
             <div className="mt-7 space-y-5 text-lg leading-relaxed text-ink-muted">
               <p>
-                ASEAN Technology Partners is a founder-led business.
-                {founder.name ? ` ${founder.name}` : " Our founder"} holds an Electrical Engineering degree from the
-                National University of Singapore, started out as a software engineer, and has since spent
-                approximately 14 years in enterprise technology sales — across enterprise software, industrial
-                software, open-source technology and cloud infrastructure.
+                {founder.name ?? "Our founder"} holds an {founder.education.qualification} from the{" "}
+                {founder.education.institution}, worked as a {founder.engineering.role.toLowerCase()} at{" "}
+                {founder.engineering.organisation} ({founder.engineering.organisationFull}), and has spent{" "}
+                {founder.salesExperience.toLowerCase()} in enterprise technology sales.
               </p>
               <p>
-                That combination matters when the buyer is an architect, a platform team or a CISO. Understanding how
-                a product works — and where it does not fit — makes it possible to qualify opportunities honestly,
-                hold credible technical conversations and translate capability into a business case that procurement
-                will accept.
+                That career has covered {founder.domains.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")} —
+                selling to technical and business stakeholders through long, multi-stakeholder cycles with technical
+                evaluations and formal procurement.
               </p>
               <p>
-                Every engagement is led personally by the founder. The experience described here is individual
-                professional experience: ASEAN Technology Partners is a newly established company, and we intend to
-                build its track record transparently, one engagement at a time.
+                The combination matters when the buyer is an architect, a platform team or a CISO. Understanding how a
+                product works — and where it does not fit — makes it possible to qualify honestly, hold credible
+                technical conversations and build a business case procurement will accept.
               </p>
             </div>
-            {founder.photo && (
-              <dl className="mt-8 grid gap-x-8 gap-y-4 border-t border-line pt-6 sm:grid-cols-2">
-                {founder.credentials.map((c) => (
-                  <div key={c.label}>
-                    <dt className="label-mono text-teal-ink">{c.label}</dt>
-                    <dd className="mt-1 text-[0.9375rem] text-ink">{c.value}</dd>
-                  </div>
-                ))}
-              </dl>
+
+            <h3 className="mt-14 text-xl font-bold text-midnight">Career path</h3>
+            <ol className="mt-6 border-l border-line-strong">
+              <CareerStep label="Education" title={founder.education.institution} detail={founder.education.qualification} />
+              <CareerStep
+                label="Engineering"
+                title={`${founder.engineering.organisation} — ${founder.engineering.organisationFull}`}
+                detail={founder.engineering.role}
+              />
+              <li className="relative pb-10 pl-8">
+                <Marker />
+                <p className="label-mono text-teal-ink">Enterprise technology sales · {founder.salesExperience}</p>
+                <ul className={timeline ? "mt-4 space-y-4" : "mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2"}>
+                  {founder.salesCareer.map((c) => (
+                    <li key={c.organisation}>
+                      <p className="font-semibold text-midnight">
+                        {c.organisation}
+                        {c.period && <span className="ml-2 font-mono text-sm font-normal text-ink-muted">{c.period}</span>}
+                      </p>
+                      <p className="text-[0.9375rem] text-ink-muted">
+                        {c.role ? `${c.role} · ` : ""}
+                        {c.descriptor}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                {!timeline && (
+                  <p className="mt-4 text-sm text-ink-muted">Listed alphabetically.</p>
+                )}
+              </li>
+              <CareerStep label="Today" title="ASEAN Technology Partners" detail={`${founder.role}, Singapore`} last />
+            </ol>
+            <p className="mt-6 rounded-md bg-canvas p-4 text-sm leading-relaxed text-ink-muted">{employerDisclaimer}</p>
+
+            {founder.achievements.length > 0 && (
+              <>
+                <h3 className="mt-12 text-xl font-bold text-midnight">Selected achievements</h3>
+                <MarkerList items={founder.achievements} className="mt-5 text-ink" />
+              </>
             )}
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              {showAboutLink && <TextLink href="/about">About the company</TextLink>}
-              {founder.linkedin && (
-                <a
-                  href={founder.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-teal-ink hover:underline"
-                >
-                  Founder on LinkedIn
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              )}
-            </div>
           </div>
         </div>
       </Container>
     </Section>
+  );
+}
+
+function Marker() {
+  return (
+    <span aria-hidden="true" className="absolute top-1 -left-[7px] size-[13px] rotate-45 border-2 border-teal-ink bg-white" />
+  );
+}
+
+function CareerStep({ label, title, detail, last }: { label: string; title: string; detail: string; last?: boolean }) {
+  return (
+    <li className={`relative pl-8 ${last ? "" : "pb-10"}`}>
+      <Marker />
+      <p className="label-mono text-teal-ink">{label}</p>
+      <p className="mt-2 font-semibold text-midnight">{title}</p>
+      <p className="text-[0.9375rem] text-ink-muted">{detail}</p>
+    </li>
   );
 }

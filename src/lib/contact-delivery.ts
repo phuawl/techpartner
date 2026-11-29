@@ -8,7 +8,7 @@
  * If neither is configured, the API reports `not_configured` and the form
  * clearly tells the visitor their message was NOT sent.
  */
-import type { ContactInput } from "./contact";
+import type { ContactInput, DeliveryStatus } from "./contact";
 import { labelFor } from "./contact-options";
 
 type Channel = "email" | "webhook";
@@ -29,41 +29,43 @@ export function isDeliveryConfigured() {
   return configuredChannels().length > 0;
 }
 
+/**
+ * "live" only once CONTACT_DELIVERY_VERIFIED=true has been set after a
+ * successful end-to-end test. Until then the site keeps a visible notice.
+ */
+export function deliveryStatus(): DeliveryStatus {
+  if (!isDeliveryConfigured()) return "not_configured";
+  return env("CONTACT_DELIVERY_VERIFIED") === "true" ? "live" : "unverified";
+}
+
 function summarise(data: ContactInput) {
-  const list = (group: "services" | "markets", values: string[]) =>
-    values.length ? values.map((v) => labelFor(group, v)).join(", ") : "—";
+  const opt = (group: "enquirerType" | "presence" | "technology", v: string) => (v ? labelFor(group, v) : "—");
   return {
-    enquirerType: labelFor("enquirerType", data.enquirerType),
-    intent: labelFor("intent", data.intent),
     name: data.name,
     email: data.email,
     company: data.company,
+    message: data.message,
     website: data.website || "—",
     jobTitle: data.jobTitle || "—",
-    presence: data.presence ? labelFor("presence", data.presence) : "—",
-    technology: data.technology ? labelFor("technology", data.technology) : "—",
-    services: list("services", data.services),
-    markets: list("markets", data.markets),
-    message: data.message,
+    enquirerType: opt("enquirerType", data.enquirerType),
+    presence: opt("presence", data.presence),
+    technology: opt("technology", data.technology),
   };
 }
 
 function plainTextEmail(data: ContactInput, submittedAt: string) {
   const s = summarise(data);
   return [
-    `New enquiry from ${s.name} (${s.company})`,
+    `New introductory call request from ${s.name} (${s.company})`,
     "",
-    `Requested:          ${s.intent}`,
-    `Enquirer type:      ${s.enquirerType}`,
     `Name:               ${s.name}`,
     `Work email:         ${s.email}`,
     `Company:            ${s.company}`,
     `Website:            ${s.website}`,
     `Job title:          ${s.jobTitle}`,
+    `Enquirer type:      ${s.enquirerType}`,
     `ASEAN presence:     ${s.presence}`,
     `Technology:         ${s.technology}`,
-    `Services:           ${s.services}`,
-    `Target markets:     ${s.markets}`,
     "",
     "Message:",
     s.message,
