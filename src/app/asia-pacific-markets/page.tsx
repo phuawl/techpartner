@@ -16,7 +16,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Asia-Pacific Markets: A Singapore-Based Regional Commercial Model",
+  title: "Asia-Pacific Markets & Regional Model",
   description:
     "A Singapore-based regional model: Southeast Asia as the initial focus, selective opportunities across Asia-Pacific and partner-led routes for Japan and South Korea.",
   path: "/asia-pacific-markets",

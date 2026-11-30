@@ -2,6 +2,8 @@
 title: Why appointing a distributor is not enough to build enterprise software revenue
 description: Why many distributor agreements in Asia-Pacific produce little enterprise software revenue, what distributors are genuinely good at, and how vendors can build a channel that generates pipeline.
 excerpt: Signing a distributor is the easy part. Persuading a partner with a large portfolio to create demand for your product is the real work.
+seoTitle: Why a Distributor Alone Will Not Build Enterprise Revenue
+metaDescription: Why distributor agreements often produce little enterprise software revenue in Asia-Pacific, and how vendors can build a channel that generates pipeline.
 date: 2026-11-29
 topic: partner-ecosystem
 type: article

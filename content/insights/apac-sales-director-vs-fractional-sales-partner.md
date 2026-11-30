@@ -2,6 +2,8 @@
 title: Hiring an Asia-Pacific sales director versus engaging a fractional sales partner
 description: A balanced comparison of hiring a first regional sales director in Singapore versus engaging a fractional Asia-Pacific sales partner — what each option really involves, when each makes sense, and how to combine them.
 excerpt: A first regional hire has to do four jobs at once in an unfamiliar territory. Sometimes that is the right bet. Often, it is premature.
+seoTitle: Sales Director vs Fractional Sales Partner in APAC
+metaDescription: Hire a regional sales director or engage a fractional sales partner? What each involves, when each makes sense and how to combine them.
 date: 2026-11-29
 topic: commercialisation
 type: article

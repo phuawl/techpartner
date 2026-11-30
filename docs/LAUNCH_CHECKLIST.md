@@ -47,16 +47,18 @@ Claims that are **not** made anywhere on the site: client names, testimonials, c
 
 `src/content/evidence.ts` is empty by design. Add genuine research reports, approved case studies or clearly labelled samples when they exist; no section appears until then. Downloads go in `public/evidence/` and the build fails if a linked file is missing. The same check applies to Insights articles with a `resource:` download.
 
-## 4. Verified in this build
+## 4. Verified in the pre-launch QA review (30 November 2026)
 
-- Lint, TypeScript and production build pass; all pages are statically prerendered except `/api/contact`.
-- No broken internal links (automated crawl of every page in the sitemap).
-- Desktop (1440px), tablet (768px) and mobile (375px) layouts checked; no horizontal overflow.
-- Contact form: required-field validation, error summary focus, honeypot, time-to-fill check, same-origin check, rate limit, and "not sent" messaging when delivery is unavailable. Success is only shown on confirmed delivery.
-- Redirects from every previous ASEAN-branded URL (five pages, two articles); sitemap, canonical URLs and robots verified with a production-style site URL; meeting-booking button and contact email appear when configured; webhook delivery verified end to end with a local test receiver.
-- Security headers (CSP, HSTS, frame, referrer, permissions) present.
-- Lighthouse (production build with `NEXT_PUBLIC_SITE_URL` set; home, about, why-us, insights): accessibility, best practices and SEO 100 on mobile and desktop; performance 100 on desktop and 94–98 on mobile. The home page's mobile LCP is about 3.1 s under simulated slow 4G, driven by the hero map image.
-- Pre-launch deployments are `noindex` until `NEXT_PUBLIC_SITE_URL` is set.
+- Lint, TypeScript and a production build pass; all pages are statically prerendered except `/api/contact`.
+- Crawl of all 17 sitemap pages: no broken links or anchors. Old ASEAN-branded URLs (five pages, two articles) redirect permanently; the sitemap lists only current URLs.
+- Metadata with a production-style site URL: unique titles and descriptions on every page (titles ≤ 70 characters, descriptions ≤ 165), correct canonical URLs, Open Graph and Twitter tags, valid JSON-LD, robots and sitemap pointing at the configured domain.
+- Layouts at 375, 768 and 1440 px: no horizontal overflow on any page; the desktop navigation fits on one line.
+- Lighthouse on all 17 pages (mobile): accessibility 100, best practices 100, SEO 100, performance 94–98. Article pages show a layout shift of 0.09 (inside the 0.1 "good" threshold).
+- Contact: validation, error summary focus, honeypot, time-to-fill check, same-origin check and rate limit (429 after five submissions in ten minutes) all behave; a valid submission reaches the webhook with its secret header; the scheduling button and contact email appear only when configured; the "Development mode" / "Pre-launch" notice shows until delivery is verified.
+- Security headers (CSP, HSTS, frame, referrer, permissions) present; pages cannot be framed.
+- Content review: removed repeated and defensive wording, claims that implied a customer history ("many vendors…", "in our experience"), and any statement about staff or offices that cannot be verified. Privacy policy no longer implies a data protection officer or CRM, discloses the scheduling provider when configured, and shows the legal entity once `NEXT_PUBLIC_LEGAL_NAME` is set.
+
+Not testable locally: real email delivery through Resend, the real booking link, and production DNS.
 
 ## 5. Credentials and values needed from you
 

@@ -16,6 +16,8 @@ const LAST_UPDATED = "29 November 2026";
 export default function PrivacyPage() {
   const { contact } = siteConfig;
   const analytics = integrations.analytics.provider;
+  const scheduling = integrations.scheduling.url;
+  const { legal } = siteConfig;
 
   return (
     <>
@@ -31,10 +33,15 @@ export default function PrivacyPage() {
 
           <p>
             {siteConfig.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is based in Singapore. We respect your privacy and
-            handle personal data in accordance with Singapore&apos;s Personal Data Protection Act 2012 (PDPA) and other
-            laws that apply to us. This policy explains what we collect through this website, why, and the choices you
-            have.
+            handle personal data in line with Singapore&apos;s Personal Data Protection Act 2012 (PDPA) and other laws
+            that apply to us. This policy explains what we collect through this website, why, and the choices you have.
           </p>
+          {legal.registeredName && (
+            <p>
+              This website is operated by {legal.registeredName}
+              {legal.registrationNumber ? ` (UEN ${legal.registrationNumber})` : ""}.
+            </p>
+          )}
 
           <h2>What we collect</h2>
           <ul>
@@ -70,8 +77,8 @@ export default function PrivacyPage() {
           <h2>Who we share it with</h2>
           <p>
             We share personal data only with service providers that help us operate the website and handle enquiries —
-            for example website hosting, email delivery and customer relationship management tools — and only for those
-            purposes. Some providers may process data outside Singapore; where they do, we take steps to ensure the data
+            such as website hosting and email delivery — and only for those purposes.
+            {scheduling && " If you book a call through our scheduling link, the booking is processed by the scheduling provider under its own privacy policy."} Some providers may process data outside Singapore; where they do, we take steps to ensure the data
             receives a standard of protection comparable to the PDPA. We may also disclose information where required
             by law.
           </p>
@@ -98,7 +105,7 @@ export default function PrivacyPage() {
 
           <h2>Contact</h2>
           <p>
-            For any privacy question or request, including to reach our data protection officer,{" "}
+            For any privacy question or request,{" "}
             {contact.email ? (
               <>
                 email <a href={`mailto:${contact.email}`}>{contact.email}</a>

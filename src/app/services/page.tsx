@@ -16,7 +16,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Services: Asia-Pacific Market Entry, Outsourced Sales & Channel Development",
+  title: "APAC Market Entry, Sales & Channel Services",
   description:
     "Market validation, fractional APAC sales leadership, channel development and a 90-day launch programme for enterprise technology vendors in Asia-Pacific.",
   path: "/services",

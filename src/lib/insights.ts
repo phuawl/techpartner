@@ -26,6 +26,9 @@ export type ArticleMeta = {
   slug: string;
   title: string;
   description: string;
+  /** Optional shorter title and description for search results. */
+  seoTitle?: string;
+  metaDescription?: string;
   date: string;
   updated?: string;
   category: string;
@@ -95,6 +98,8 @@ function loadAll(): Article[] {
       slug,
       title: str("title"),
       description: str("description"),
+      seoTitle: str("seoTitle") || undefined,
+      metaDescription: str("metaDescription") || undefined,
       excerpt: str("excerpt") || str("description"),
       date: str("date"),
       updated: str("updated") || undefined,
@@ -116,6 +121,8 @@ function loadAll(): Article[] {
       slug: a.slug,
       title: a.title,
       description: a.description,
+      seoTitle: a.seoTitle,
+      metaDescription: a.metaDescription,
       excerpt: a.excerpt,
       date: a.date,
       updated: a.updated,

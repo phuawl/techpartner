@@ -10,9 +10,9 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, MarkerList, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About: Enterprise Technology Commercialisation in Asia-Pacific",
+  title: "About Us: Technology Commercialisation",
   description:
-    "Asia Technology Partners is a Singapore-based enterprise technology commercialisation company helping global infrastructure software vendors grow across Asia-Pacific.",
+    "A Singapore-based enterprise technology commercialisation company helping global infrastructure software vendors enter and grow across Asia-Pacific.",
   path: "/about",
 });
 
@@ -31,7 +31,7 @@ const today = [
 ];
 
 const overTime = [
-  "Regional representation as the team grows",
+  "Regional representation in additional markets",
   "Technology partnerships and distribution",
   "Solutions and technical advisory",
   "Market intelligence products",
@@ -104,8 +104,8 @@ export default function AboutPage() {
               className="lg:col-span-7"
             />
             <p className="text-lg leading-relaxed text-ink-muted lg:col-span-5">
-              Our value comes from the way engagements are structured and run, so results do not depend on any one
-              individual&apos;s contacts or memory.
+              Our value comes from the way engagements are structured and run: defined deliverables, regular reporting
+              and clear review points.
             </p>
           </div>
           <ol className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

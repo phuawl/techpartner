@@ -24,9 +24,10 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
   const article = getArticle(slug);
   if (!article) return {};
   return buildMetadata({
-    title: article.title,
-    description: article.description,
+    title: article.seoTitle ?? article.title,
+    description: article.metaDescription ?? article.description,
     path: `/insights/${article.slug}`,
+    absoluteTitle: true,
     type: "article",
     publishedTime: article.date,
     hasOwnImage: true,

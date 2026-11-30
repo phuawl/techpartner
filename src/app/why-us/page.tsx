@@ -10,7 +10,7 @@ import { Icon } from "@/components/ui/icon";
 import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Why Us: Technology Expertise and Commercial Execution in Asia-Pacific",
+  title: "Technology Expertise & Commercial Execution",
   description:
     "Infrastructure software specialisation, direct commercial execution, market intelligence and measurable deliverables across Asia-Pacific.",
   path: "/why-us",
@@ -19,7 +19,6 @@ export const metadata: Metadata = buildMetadata({
 const commitments = [
   "We tell you early if we believe a market, a segment or the product is not yet ready.",
   "We work inside your CRM and report against agreed measures every week.",
-  "We do not represent directly competing products at the same time.",
   "We report what we have done and what we have learned — and claim credit only for results we produced.",
 ];
 

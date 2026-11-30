@@ -9,9 +9,9 @@ import { Icon } from "@/components/ui/icon";
 import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Technology Focus: AI Infrastructure, Cybersecurity, Cloud-Native & Data",
+  title: "AI, Security, Cloud & Data Focus",
   description:
-    "We specialise in Asia-Pacific commercial development for AI infrastructure and LLMOps, cybersecurity and DevSecOps, cloud-native infrastructure, DevOps, observability, data infrastructure and cloud cost optimisation vendors.",
+    "Asia-Pacific commercial development for AI infrastructure, cybersecurity, cloud-native, DevOps, observability, data and FinOps software vendors.",
   path: "/technology-focus",
 });
 
@@ -152,7 +152,7 @@ export default function TechnologyFocusPage() {
 
       <CtaBand
         title="Building in one of these categories?"
-        body="Tell us about your product and your regional ambitions. We will give you a clear view of the opportunity and whether we are the right partner to pursue it."
+        body="Tell us about your product and your regional ambitions, and we will explain where we see the opportunity and how we can help."
       />
     </>
   );

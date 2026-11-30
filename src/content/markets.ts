@@ -254,7 +254,7 @@ export const partnerLedMarkets = [
 export const commercialModel = [
   {
     title: "Singapore base",
-    body: "Our regional sales leadership operates from Singapore — a hub where many multinational companies run regional operations and where regional buying decisions are often influenced. There are no offices or staff elsewhere.",
+    body: "Our regional sales leadership operates from Singapore — a hub where many multinational companies run regional operations and where regional buying decisions are often influenced. Coverage elsewhere is through direct engagement on specific accounts or agreed partners.",
   },
   {
     title: "Direct market development",

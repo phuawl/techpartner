@@ -290,12 +290,12 @@ export const generalFaqs: Faq[] = [
   {
     question: "Which markets do you cover?",
     answer:
-      "We are based in Singapore, and our initial operational focus is Singapore and Southeast Asia: Malaysia, Indonesia, Thailand, Vietnam and the Philippines. We take on selective opportunities in Australia, New Zealand, India, Hong Kong and Taiwan, case by case. Japan and South Korea are potential partner-led markets rather than current coverage. We do not maintain offices or staff outside Singapore.",
+      "We are based in Singapore, and our initial operational focus is Singapore and Southeast Asia: Malaysia, Indonesia, Thailand, Vietnam and the Philippines. We take on selective opportunities in Australia, New Zealand, India, Hong Kong and Taiwan, case by case. Japan and South Korea are potential partner-led markets rather than current coverage.",
   },
   {
     question: "How are engagements structured?",
     answer:
-      "Every engagement is scoped to your commercial maturity, regional objectives and required scope. Market validation is typically a fixed-scope project. Fractional sales leadership and ongoing channel management are typically monthly retainers with a defined initial term. We do not publish standard pricing because scope varies significantly between vendors.",
+      "Every engagement is scoped to your commercial maturity, regional objectives and required scope. Market validation is typically a fixed-scope project. Fractional sales leadership and ongoing channel management are typically monthly retainers with a defined initial term. Scope varies significantly between vendors, so pricing is agreed per engagement.",
   },
   {
     question: "How do we get started?",

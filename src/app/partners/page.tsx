@@ -7,9 +7,9 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "For Regional Technology Partners: Resellers, Distributors & System Integrators",
+  title: "For Regional Technology Partners",
   description:
-    "Asia Technology Partners works with Asia-Pacific resellers, distributors, system integrators, MSPs and specialist consultancies as commercial and implementation partners for international enterprise technology vendors.",
+    "Resellers, distributors, system integrators and MSPs: how regional partners can work with international enterprise technology vendors.",
   path: "/partners",
 });
 

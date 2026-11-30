@@ -9,7 +9,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Insights: Asia-Pacific Technology Intelligence",
+  title: "Insights: APAC Technology Intelligence",
   description:
     "Practical perspectives on Asia-Pacific market entry, regional sales leadership, partner ecosystems and enterprise technology buying, from Singapore.",
   path: "/insights",

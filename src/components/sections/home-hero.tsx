@@ -65,7 +65,7 @@ export function HomeHero() {
             <HeroNetworkMap className="h-auto w-full" />
             <ul
               aria-label="Map legend"
-              className="mt-3 grid gap-x-5 gap-y-2 font-mono text-[0.6875rem] tracking-[0.1em] text-white/70 uppercase sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3"
+              className="mt-3 grid gap-x-5 gap-y-2 font-mono text-xs tracking-[0.1em] text-white/70 uppercase sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3"
             >
               <li className="flex items-center gap-2.5">
                 <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-[1.5px] border-teal bg-midnight" />

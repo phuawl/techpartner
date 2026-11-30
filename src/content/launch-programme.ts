@@ -13,7 +13,7 @@ export const launchProgramme = {
   headline: "Ninety days to find out what Asia-Pacific is worth to your business.",
   summary:
     "A structured 90-day engagement for commercially proven technology vendors: onboard, prioritise, engage real enterprise buyers and partners, and finish with evidence for your next investment decision.",
-  metaTitle: "APAC Market Launch Programme: 90 Days to Test and Build Pipeline",
+  metaTitle: "APAC Market Launch Programme: 90 Days",
   metaDescription:
     "A structured 90-day Asia-Pacific market launch programme: territory plan, outreach, opportunity qualification, partner engagement and a recommendation at day 90.",
 

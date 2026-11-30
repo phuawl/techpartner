@@ -51,9 +51,9 @@ export const services: Service[] = [
       "Named target accounts and channel ecosystem map",
       "Direct feedback from buyers and potential partners",
     ],
-    metaTitle: "Asia-Pacific Market Validation for Enterprise Technology Companies",
+    metaTitle: "Asia-Pacific Market Validation",
     metaDescription:
-      "Validate Asia-Pacific demand for your enterprise software before committing resources: market prioritisation, ICP refinement, target accounts, channel mapping and a recommended go-to-market plan, starting with Singapore and Southeast Asia.",
+      "Validate Asia-Pacific demand for your enterprise software before committing resources: market prioritisation, target accounts and a go-to-market plan.",
     intro: [
       "Asia-Pacific is often presented as a single opportunity. In practice it is a collection of very different markets — buyers, languages, procurement norms, partner ecosystems and price expectations change from one to the next. A product that sells well to regional headquarters in Singapore may face a very different conversation in Jakarta, Mumbai or Sydney.",
       "Market Validation gives your leadership team a commercially grounded view of the opportunity before you commit to hiring, partner agreements or a local entity. We combine structured desk research with direct conversations with potential buyers and partners, so the conclusions reflect how the market responds to your proposition — not only what published reports say about the region.",
@@ -192,9 +192,9 @@ export const services: Service[] = [
       "Opportunity management through negotiation",
       "Pipeline and forecasts in your CRM",
     ],
-    metaTitle: "Fractional APAC Sales Director for Enterprise Software",
+    metaTitle: "Fractional APAC Sales Director",
     metaDescription:
-      "Outsourced Asia-Pacific sales leadership for enterprise technology vendors, based in Singapore. Build pipeline, engage enterprise buyers and manage opportunities to close — before hiring a permanent regional team.",
+      "Outsourced Asia-Pacific sales leadership for enterprise technology vendors, based in Singapore: build pipeline, engage buyers and manage deals to close.",
     intro: [
       "Hiring a senior regional sales leader is a significant commitment. Recruitment takes time, the cost is fixed from day one, and the new hire must learn your product while building pipeline from nothing. If the market or the hire does not work out, the setback is measured in quarters.",
       "Fractional APAC Sales Leadership gives you an experienced, technically fluent enterprise seller working your territory as part of your commercial organisation. We represent your product to regional buyers, build and qualify pipeline, coordinate your technical team for demonstrations and proofs of concept, and manage opportunities through negotiation — reporting into your sales leadership with the discipline you expect from your own team.",
@@ -345,9 +345,9 @@ export const services: Service[] = [
       "Partner qualification before signature",
       "Joint account plans and pipeline tracking",
     ],
-    metaTitle: "Asia-Pacific Channel Development for Technology Vendors",
+    metaTitle: "Asia-Pacific Channel Development",
     metaDescription:
-      "Asia-Pacific channel development for enterprise technology vendors: channel strategy, distributor and reseller identification, system integrator engagement, partner recruitment and joint pipeline development, starting with Southeast Asia.",
+      "Asia-Pacific channel development for technology vendors: partner strategy, distributor and reseller identification, recruitment and joint pipeline.",
     intro: [
       "Across much of Asia-Pacific, enterprise buyers purchase through local partners, and many deployments depend on regional system integrators — and in some markets a partner-led route is the only realistic one. A credible partner ecosystem is often essential. But signing a distributor or reseller is the easy part. The hard part is persuading partners to prioritise your product among the many others in their portfolio.",
       "We help you design a channel model that complements direct enterprise selling, recruit partners with real customer relationships and relevant capability, and work alongside them on joint pipeline until the partnership is producing opportunities. Where you already have partners, we assess and reactivate those relationships before adding new ones.",
