@@ -48,6 +48,16 @@ export function LaunchTimeline({ detailed = false }: { detailed?: boolean }) {
               {phase.milestone.day}: {phase.milestone.name}
             </p>
             <p className="mt-1 text-sm leading-relaxed text-ink-muted">{phase.milestone.description}</p>
+            {detailed && (
+              <ul className="mt-3 space-y-1.5 text-sm text-ink">
+                {phase.milestone.agenda.map((a) => (
+                  <li key={a} className="flex gap-2.5">
+                    <span aria-hidden="true" className="mt-[0.6em] size-1 shrink-0 rotate-45 bg-teal-ink" />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </li>
       ))}

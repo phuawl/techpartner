@@ -52,7 +52,7 @@ export function GeoFocusSection({ linkToMarketsPage = true }: { linkToMarketsPag
                 <p>
                   We work from Singapore, and Southeast Asia is where we operate today. Other Asia-Pacific markets are
                   taken on selectively, and some are future, partner-led routes. These are target markets for our
-                  clients — we do not maintain offices elsewhere.
+                  clients, covered from Singapore.
                 </p>
               }
             />

@@ -1,6 +1,6 @@
 # Asia Technology Partners — corporate website
 
-The corporate website for **Asia Technology Partners** (company name subject to final approval; change `siteConfig.name` in `src/config/site.ts`), a Singapore-based enterprise technology commercialisation company for international infrastructure, security, data and AI software companies entering or growing across Asia-Pacific. Initial operational focus is Singapore and Southeast Asia.
+The corporate website for **Asia Technology Partners** (company name subject to final approval; change `siteConfig.name` in `src/config/site.ts`), a Singapore-based enterprise technology commercialisation company helping international infrastructure, security, data and AI software companies entering or growing across Asia-Pacific. Initial operational focus is Singapore and Southeast Asia.
 
 > Headline: *Build your Asia-Pacific revenue engine. Before building your regional office.*
 > Tagline: *Your technology. Southeast Asia. New growth.*
@@ -85,7 +85,7 @@ Almost all copy lives in typed data files, so most edits do not touch components
 | --- | --- |
 | Company name, tagline, positioning, location | `src/config/site.ts` |
 | Leadership experience: education, A*STAR, previous employers (roles and periods optional), verified achievements; future team members and country representatives | `src/content/leadership.ts` |
-| Case studies, research reports, sample deliverables (empty until genuine) | `src/content/evidence.ts` |
+| Credibility assets: case studies, engagement reports, sample market reports, target-account strategies, pipeline dashboards, channel frameworks (empty until genuine) | `src/content/evidence.ts`; reusable components in `src/components/credibility/` |
 | Leadership name, title, LinkedIn | environment variables (see below) or `src/content/leadership.ts` |
 | APAC Market Launch Programme (90-day phases, deliverables, milestones, FAQs) | `src/content/launch-programme.ts` |
 | Insights topics (Asia-Pacific Technology Intelligence taxonomy) | `src/content/insight-topics.ts` |
@@ -118,7 +118,7 @@ draft: false
 Article body in GitHub-flavoured Markdown (headings, lists, tables, blockquotes).
 ```
 
-`topic` must match an id in `src/content/insight-topics.ts`; the Insights page shows each topic as "published" or "in development". `type` can be `article` (default), `report` or `brief`, and a report or brief can link a download with `resource: /downloads/file.pdf` (put the file in `public/downloads/`). This prepares the section for research reports without adding a backend.
+`topic` must match an id in `src/content/insight-topics.ts`; the Insights page shows each topic as "published" or "in development". `type` can be `article` (default), `market-intelligence`, `research-report`, `country-analysis` or `brief`, and any of them can link a download with `resource: /downloads/file.pdf` (put the file in `public/downloads/`); the article page then shows a download button. The Insights page lists only topics that have published content, so nothing appears empty. This prepares the section for research without adding a backend.
 
 Articles are rendered at build time with `marked`, get their own Open Graph image, `Article` structured data and a sitemap entry automatically. `order` controls listing order (lower first); `draft: true` hides an article.
 
@@ -250,7 +250,7 @@ The site is built around the company, not any individual, so it can grow without
 
 | Future need | How to add it |
 | --- | --- |
-| Case studies, research reports, sample deliverables | Add real, approved entries to `src/content/evidence.ts`. They list automatically on Insights. For a dedicated case-study page, add `src/app/case-studies/[slug]/` using the loader pattern in `src/lib/insights.ts`. Never add illustrative entries |
+| Case studies, engagement reports and samples | Add entries to `src/content/evidence.ts`. Case studies and engagement reports need `clientApproved: true`; samples must set `illustrative: true` and always display "Illustrative sample — not client data". Sections render only when items exist (Insights; sample kinds also on the launch programme page). `PipelineDashboard` in `src/components/credibility/evidence.tsx` renders sample or approved pipeline data. Never invent client data |
 | Employees | Append real people to `team` in `src/content/leadership.ts`; they appear on the About page |
 | Country-level representatives | Append to `regionalRepresentatives` in `src/content/leadership.ts`; add a market page under `src/app/asia-pacific-markets/` if warranted |
 | Technology partnerships and vendor pages | `src/content/vendors.ts` + `src/app/vendors/[slug]/page.tsx`; add a "Technology partners" item to `mainNav`. Publish only once agreements exist |

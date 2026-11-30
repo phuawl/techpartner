@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { formatDate, type ArticleMeta } from "@/lib/insights";
+import { contentTypeLabels, formatDate, type ArticleMeta } from "@/lib/insights";
 import { Container, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
 
 export function ArticleCard({ article, index }: { article: ArticleMeta; index?: number }) {
   return (
     <article className="group relative flex h-full flex-col rounded-lg border border-line bg-white p-7 transition-colors hover:border-midnight/40">
       <div className="flex items-center justify-between gap-4">
-        <span className="label-mono text-teal-ink">{article.category}</span>
+        <span className="label-mono text-teal-ink">
+          {article.type === "article" ? article.category : contentTypeLabels[article.type]}
+        </span>
         {typeof index === "number" && (
           <span className="label-mono text-ink-muted">{String(index + 1).padStart(2, "0")}</span>
         )}

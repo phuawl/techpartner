@@ -15,7 +15,7 @@ export const launchProgramme = {
     "A structured 90-day engagement for commercially proven technology vendors: onboard, prioritise, engage real enterprise buyers and partners, and finish with evidence for your next investment decision.",
   metaTitle: "APAC Market Launch Programme: 90 Days to Test and Build Pipeline",
   metaDescription:
-    "A structured 90-day Asia-Pacific market launch programme for enterprise technology vendors, run from Singapore: territory planning, target-account outreach, opportunity qualification, partner engagement and an evidence-based investment recommendation.",
+    "A structured 90-day Asia-Pacific market launch programme: territory plan, outreach, opportunity qualification, partner engagement and a recommendation at day 90.",
 
   forWhom: [
     "A commercially proven product with reference customers in your home market",
@@ -44,6 +44,7 @@ export const launchProgramme = {
         day: "Day 30",
         name: "Plan review",
         description: "Confirm markets, accounts and measures before outreach begins.",
+        agenda: ["Territory plan and target-account list walked through", "Messaging and outreach plan approved", "Measures for days 31–90 agreed"],
       },
     },
     {
@@ -64,6 +65,7 @@ export const launchProgramme = {
         day: "Day 60",
         name: "Mid-point review",
         description: "What the market is saying, and what to adjust for the final month.",
+        agenda: ["Activity and pipeline to date, with qualified opportunities", "Buyer and partner feedback so far", "Adjustments to markets, accounts or messaging"],
       },
     },
     {
@@ -84,6 +86,7 @@ export const launchProgramme = {
         day: "Day 90",
         name: "Decision review",
         description: "An evidence-based recommendation for the next stage of investment.",
+        agenda: ["Pipeline review: stages, next steps and risks", "Market feedback report presented", "Recommendation: extend, expand, adjust or stop"],
       },
     },
   ],
@@ -112,6 +115,46 @@ export const launchProgramme = {
       body: "Leave with a documented view of the market, the accounts engaged and the reasons behind the recommendation.",
       href: null,
     },
+  ],
+
+  atAGlance: [
+    { label: "Duration", value: "90 days" },
+    { label: "Focus", value: "One or two markets, or a defined set of named accounts" },
+    { label: "Review points", value: "Days 30, 60 and 90" },
+    { label: "Reporting", value: "Weekly activity and pipeline updates" },
+    { label: "Commercial terms", value: "Scoped and agreed in writing before the programme starts" },
+  ],
+
+  /** What we commit to: activities and deliverables. */
+  weCommitTo: [
+    "A territory plan with named target accounts, delivered by day 30",
+    "Outreach, discovery conversations and opportunity qualification across days 31–60",
+    "Weekly activity and pipeline reporting, in your CRM or a shared tracker",
+    "Three review meetings at days 30, 60 and 90",
+    "A written market feedback report and pipeline review by day 90",
+    "A clear recommendation on whether, and how, to continue",
+  ],
+
+  /** What depends on the market: never guaranteed. */
+  notGuaranteed: [
+    "The number of meetings or opportunities created",
+    "Pipeline value or sales results",
+    "Buyer decisions, procurement timing or partner commitments",
+  ],
+
+  howToStart: [
+    { step: "01", title: "Introductory call", body: "A 30-minute conversation about your product, traction and regional objectives." },
+    { step: "02", title: "Scoping and proposal", body: "We agree markets, accounts, time commitment and terms, and confirm them in a short written proposal." },
+    { step: "03", title: "Kick-off", body: "Product onboarding begins and day 1 starts, with the first review date set." },
+  ],
+
+  day90Package: [
+    "Territory plan and target-account list",
+    "Competitive landscape summary",
+    "Qualified opportunities recorded in your CRM",
+    "Partner conversation summaries",
+    "Market feedback report",
+    "Pipeline review and investment recommendation",
   ],
 
   commitment:

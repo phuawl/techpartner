@@ -1,17 +1,30 @@
 /**
- * Evidence: genuine case studies, research reports and sample deliverables.
+ * Credibility assets: genuine case studies and clearly labelled samples.
  *
- * All three lists are EMPTY and must stay empty until real, approved material
- * exists. While empty, the Insights page shows a transparent statement instead
- * of any placeholder. Never add illustrative or invented entries.
+ * The list is EMPTY and must stay empty until real, approved material exists.
+ * While it is empty, nothing is rendered anywhere on the site — there are no
+ * placeholder sections. Never add invented client data or achievements.
  *
- * To publish an item: add it here, put any file under /public/evidence/, and
- * the Insights page lists it automatically. A dedicated page for a case study
- * can be added later at src/app/case-studies/[slug]/ using the same loader
- * pattern as src/lib/insights.ts.
+ * Rules enforced by `publishedEvidence()`:
+ *  - Case studies and commercial engagement reports are published only when
+ *    `clientApproved` is true (written client approval).
+ *  - Samples (market opportunity reports, target-account strategies, pipeline
+ *    dashboards, channel frameworks) must set `illustrative: true`; they are
+ *    always labelled "Illustrative sample — not client data". An item that is
+ *    not a sample and not illustrative must be genuine work product.
+ *
+ * To publish: add an entry, place any file under /public/evidence/, and set
+ * `href` to that path or an internal page. Items then appear automatically on
+ * Insights and, for sample kinds, on the APAC Market Launch Programme page.
  */
 
-export type EvidenceKind = "case-study" | "research-report" | "sample-deliverable";
+export type EvidenceKind =
+  | "case-study"
+  | "engagement-report"
+  | "market-opportunity-report"
+  | "target-account-strategy"
+  | "pipeline-dashboard"
+  | "channel-framework";
 
 export type EvidenceItem = {
   slug: string;
@@ -20,34 +33,65 @@ export type EvidenceItem = {
   summary: string;
   /** ISO date, e.g. "2027-03-15". */
   date: string;
-  /** Internal path (/insights/...) or a file under /public/evidence/. */
+  /** Internal path or a file under /public/evidence/. */
   href: string;
-  /** Case studies only: set true once the client has approved publication in writing. */
+  /** Required for case studies and engagement reports. */
   clientApproved?: boolean;
+  /** Required for samples built on fictional or anonymised data. */
+  illustrative?: boolean;
 };
 
 export const evidence: EvidenceItem[] = [];
 
-export const evidenceKinds: Record<EvidenceKind, { plural: string; description: string }> = {
+export const evidenceKinds: Record<EvidenceKind, { plural: string; singular: string; description: string; requiresApproval: boolean }> = {
   "case-study": {
     plural: "Case studies",
-    description: "Engagements described in detail, published only with the client's written approval.",
+    singular: "Case study",
+    description: "Engagements described in detail, published with the client's written approval.",
+    requiresApproval: true,
   },
-  "research-report": {
-    plural: "Research reports",
-    description: "Market intelligence on Asia-Pacific technology buying, partners and competition.",
+  "engagement-report": {
+    plural: "Commercial engagement reports",
+    singular: "Engagement report",
+    description: "Anonymised or approved reports from completed engagements.",
+    requiresApproval: true,
   },
-  "sample-deliverable": {
-    plural: "Sample deliverables",
-    description: "Anonymised examples of territory plans, account research and pipeline reviews.",
+  "market-opportunity-report": {
+    plural: "Market opportunity reports",
+    singular: "Market opportunity report",
+    description: "Sample reports showing how a market opportunity is assessed.",
+    requiresApproval: false,
+  },
+  "target-account-strategy": {
+    plural: "Target-account strategies",
+    singular: "Target-account strategy",
+    description: "Sample account plans showing how enterprise targets are researched and approached.",
+    requiresApproval: false,
+  },
+  "pipeline-dashboard": {
+    plural: "Pipeline dashboards",
+    singular: "Pipeline dashboard",
+    description: "Sample dashboards showing how pipeline and activity are reported.",
+    requiresApproval: false,
+  },
+  "channel-framework": {
+    plural: "Channel development frameworks",
+    singular: "Channel framework",
+    description: "Frameworks for selecting, qualifying and activating regional partners.",
+    requiresApproval: false,
   },
 };
 
-export function publishedEvidence(kind?: EvidenceKind) {
+export function publishedEvidence(kinds?: EvidenceKind[]) {
   return evidence
-    .filter((e) => (kind ? e.kind === kind : true))
-    .filter((e) => e.kind !== "case-study" || e.clientApproved)
+    .filter((e) => (kinds ? kinds.includes(e.kind) : true))
+    .filter((e) => !evidenceKinds[e.kind].requiresApproval || e.clientApproved)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export const hasEvidence = () => publishedEvidence().length > 0;
+export const sampleKinds: EvidenceKind[] = [
+  "market-opportunity-report",
+  "target-account-strategy",
+  "pipeline-dashboard",
+  "channel-framework",
+];

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { insightTopics } from "@/content/insight-topics";
-import { evidenceKinds, publishedEvidence, type EvidenceKind } from "@/content/evidence";
-import { formatDate } from "@/lib/insights";
+import { EvidenceSection } from "@/components/credibility/evidence";
 import { getAllArticles } from "@/lib/insights";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/page-hero";
@@ -13,7 +11,7 @@ import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 export const metadata: Metadata = buildMetadata({
   title: "Insights: Asia-Pacific Technology Intelligence",
   description:
-    "Practical perspectives for enterprise technology vendors on Asia-Pacific market entry, regional sales leadership, partner ecosystems and enterprise technology buying, from a Singapore base.",
+    "Practical perspectives on Asia-Pacific market entry, regional sales leadership, partner ecosystems and enterprise technology buying, from Singapore.",
   path: "/insights",
 });
 
@@ -30,8 +28,8 @@ export default function InsightsPage() {
         intro={
           <p>
             Practical perspectives for international enterprise technology vendors on selling into Asia-Pacific.
-            Our articles set out strategic observations from enterprise sales practice. We do not publish invented
-            statistics, interviews or research findings.
+            Articles set out strategic observations from enterprise sales practice and are clearly distinguished from
+            verified research.
           </p>
         }
         crumbs={[{ name: "Insights", path: "/insights" }]}
@@ -52,43 +50,7 @@ export default function InsightsPage() {
         </Container>
       </Section>
 
-      <Section tone="white" labelledBy="evidence-title" className="!pb-0">
-        <Container>
-          <SectionHeading
-            id="evidence-title"
-            eyebrow="Evidence"
-            title="Case studies, research and sample deliverables."
-            intro="We publish these only when they are genuine and, for case studies, approved in writing by the client. Nothing here is illustrative."
-          />
-          <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
-            {(Object.keys(evidenceKinds) as EvidenceKind[]).map((kind) => {
-              const items = publishedEvidence(kind);
-              return (
-                <div key={kind} className="bg-white p-7">
-                  <h3 className="text-lg font-bold text-midnight">{evidenceKinds[kind].plural}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{evidenceKinds[kind].description}</p>
-                  {items.length > 0 ? (
-                    <ul className="mt-5 space-y-3 border-t border-line pt-5">
-                      {items.map((e) => (
-                        <li key={e.slug}>
-                          <Link href={e.href} className="font-semibold text-teal-ink hover:underline">
-                            {e.title}
-                          </Link>
-                          <p className="text-sm text-ink-muted">{formatDate(e.date)}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="label-mono mt-5 border-t border-line pt-5 text-ink-muted">
-                      None published yet
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
+      <EvidenceSection eyebrow="Evidence" title="Case studies, reports and samples." intro="Genuine, approved material only." tone="canvas" />
 
       <Section tone="white" labelledBy="topics-title">
         <Container>
@@ -97,11 +59,11 @@ export default function InsightsPage() {
               id="topics-title"
               eyebrow="Coverage"
               title="What we write about."
-              intro="Seven areas where international vendors most often need clearer, ground-level perspective on the region."
+              intro="The topics our published work covers."
               className="lg:col-span-4"
             />
             <ul className="divide-y divide-line border-y border-line lg:col-span-8">
-              {insightTopics.map((t) => {
+              {insightTopics.filter((t) => (counts.get(t.id) ?? 0) > 0).map((t) => {
                 const n = counts.get(t.id) ?? 0;
                 return (
                   <li key={t.id} className="grid gap-2 py-5 sm:grid-cols-[1fr_auto] sm:gap-8">
@@ -109,9 +71,7 @@ export default function InsightsPage() {
                       <h3 className="font-bold text-midnight">{t.name}</h3>
                       <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink-muted">{t.description}</p>
                     </div>
-                    <span className={`label-mono self-start sm:pt-1 ${n > 0 ? "text-teal-ink" : "text-ink-muted"}`}>
-                      {n > 0 ? `${n} published` : "In development"}
-                    </span>
+                    <span className="label-mono self-start text-teal-ink sm:pt-1">{n} published</span>
                   </li>
                 );
               })}

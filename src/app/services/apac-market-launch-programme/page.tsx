@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Info } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 import { launchProgramme as lp } from "@/content/launch-programme";
 import { primaryCta } from "@/content/navigation";
 import { buildMetadata } from "@/lib/metadata";
@@ -9,6 +9,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
 import { LaunchTimeline } from "@/components/sections/launch-programme";
 import { FaqSection } from "@/components/sections/faq";
+import { EvidenceSection } from "@/components/credibility/evidence";
+import { sampleKinds } from "@/content/evidence";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/components/ui/primitives";
 
@@ -47,6 +49,19 @@ export default function LaunchProgrammePage() {
         <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
       </PageHero>
 
+      <section aria-label="Programme at a glance" className="border-b border-line bg-canvas">
+        <Container>
+          <dl className="grid divide-line sm:grid-cols-2 lg:grid-cols-5 lg:divide-x">
+            {lp.atAGlance.map((g, i) => (
+              <div key={g.label} className={`py-6 lg:px-6 ${i === 0 ? "lg:pl-0" : ""}`}>
+                <dt className="label-mono text-teal-ink">{g.label}</dt>
+                <dd className="mt-2 text-[0.9375rem] leading-snug font-semibold text-midnight">{g.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
       <Section tone="white" labelledBy="structure-title">
         <Container>
           <SectionHeading
@@ -58,16 +73,81 @@ export default function LaunchProgrammePage() {
           <div className="mt-14">
             <LaunchTimeline detailed />
           </div>
-          <p className="mt-12 flex max-w-3xl gap-3 rounded-md border border-line bg-canvas p-5 text-[0.9375rem] leading-relaxed text-ink">
-            <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-teal-ink" />
-            <span>
-              {lp.commitment} {lp.terms}
-            </span>
-          </p>
+          <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
+            <div className="bg-white p-7">
+              <p className="label-mono text-teal-ink">What we commit to</p>
+              <p className="mt-2 text-sm text-ink-muted">Activities and deliverables, reported weekly.</p>
+              <ul className="mt-5 space-y-3">
+                {lp.weCommitTo.map((c) => (
+                  <li key={c} className="flex gap-3 text-[0.9375rem] leading-relaxed text-ink">
+                    <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-teal-ink" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="bg-canvas p-7">
+              <p className="label-mono text-ink-muted">What we do not guarantee</p>
+              <p className="mt-2 text-sm text-ink-muted">
+                These depend on product–market fit, pricing, competition and buyer timing.
+              </p>
+              <ul className="mt-5 space-y-3">
+                {lp.notGuaranteed.map((c) => (
+                  <li key={c} className="flex gap-3 text-[0.9375rem] leading-relaxed text-ink-muted">
+                    <X aria-hidden="true" className="mt-1 size-4 shrink-0 text-ink-muted" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-ink-muted">{lp.terms}</p>
+            </div>
+          </div>
         </Container>
       </Section>
 
-      <Section tone="canvas" labelledBy="provide-title">
+      <Section tone="white" labelledBy="package-title">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12">
+            <SectionHeading
+              id="package-title"
+              eyebrow="At day 90"
+              title="What you will have."
+              intro="A complete, documented picture of the market and your pipeline in it — ready for your leadership team to act on."
+              className="lg:col-span-5"
+            />
+            <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7">
+              {lp.day90Package.map((d, i) => (
+                <li key={d} className="flex gap-4 border-t border-line py-4">
+                  <span className="label-mono pt-0.5 text-teal-ink">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="leading-snug font-semibold text-midnight">{d}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="canvas" labelledBy="start-title">
+        <Container>
+          <SectionHeading id="start-title" eyebrow="How to start" title="From first call to day 1." />
+          <ol className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
+            {lp.howToStart.map((h) => (
+              <li key={h.step} className="border-t-2 border-teal pt-5">
+                <span className="label-mono text-teal-ink">{h.step}</span>
+                <h3 className="mt-3 text-lg font-bold text-midnight">{h.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{h.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10">
+            <ButtonLink href={primaryCta.href} variant="dark">
+              {primaryCta.label}
+            </ButtonLink>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="white" labelledBy="provide-title">
         <Container>
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
@@ -106,6 +186,8 @@ export default function LaunchProgrammePage() {
           </div>
         </Container>
       </Section>
+
+      <EvidenceSection kinds={sampleKinds} eyebrow="Sample deliverables" title="See what a deliverable looks like." tone="canvas" />
 
       <FaqSection faqs={lp.faqs} title="Questions about the programme" />
 

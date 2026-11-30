@@ -12,7 +12,7 @@ import { ButtonLink, Container, MarkerList, Section, SectionHeading, TextLink } 
 export const metadata: Metadata = buildMetadata({
   title: "About: Enterprise Technology Commercialisation in Asia-Pacific",
   description:
-    "Asia Technology Partners is a Singapore-based enterprise technology commercialisation company. We help global infrastructure software vendors enter new markets, win enterprise customers and build channels across Asia-Pacific.",
+    "Asia Technology Partners is a Singapore-based enterprise technology commercialisation company helping global infrastructure software vendors grow across Asia-Pacific.",
   path: "/about",
 });
 
@@ -100,7 +100,7 @@ export default function AboutPage() {
             <SectionHeading
               id="method-title"
               eyebrow="How we operate"
-              title="A commercial method, not a personality."
+              title="A repeatable commercial method."
               className="lg:col-span-7"
             />
             <p className="text-lg leading-relaxed text-ink-muted lg:col-span-5">
@@ -161,18 +161,18 @@ export default function AboutPage() {
           <div className="grid gap-8 lg:grid-cols-12">
             <SectionHeading
               id="history-title"
-              eyebrow="Transparency"
-              title="Leadership experience is not corporate history."
+              eyebrow="Leadership and company"
+              title="Individual experience, clearly attributed."
               className="lg:col-span-5"
             />
             <p className="text-lg leading-relaxed text-ink-muted lg:col-span-7">
-              {siteConfig.name} is a newly established company. We do not present the leadership&apos;s earlier
-              experience as the company&apos;s operating history, and we do not publish client names, testimonials or
-              results we have not earned. Case studies and research will appear on our{" "}
+              The experience described above belongs to our leadership as individuals; it is not {siteConfig.name}&apos;s
+              operating history. We publish client work, testimonials and research only when they are genuine and
+              approved. Case studies and research appear on our{" "}
               <TextLink href="/insights" className="inline-flex">
                 Insights page
               </TextLink>{" "}
-              as genuine, approved material becomes available.
+              as they become available.
             </p>
           </div>
         </Container>

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronRight, Download } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { primaryCta } from "@/content/navigation";
-import { formatDate, getAllArticles, getArticle } from "@/lib/insights";
+import { contentTypeLabels, formatDate, getAllArticles, getArticle } from "@/lib/insights";
 import { buildMetadata } from "@/lib/metadata";
 import { articleSchema, breadcrumbSchema } from "@/lib/structured-data";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -105,7 +105,7 @@ async function ArticleView({ params }: { params: Promise<{ slug: string }> }) {
             <div className="mt-14 max-w-4xl">
               <p className="label-mono animate-rise flex items-center gap-3 text-teal">
                 <span aria-hidden="true" className="h-px w-6 bg-teal" />
-                {article.category}
+                {article.type === "article" ? article.category : contentTypeLabels[article.type]}
               </p>
               <h1
                 id="article-title"
@@ -140,6 +140,16 @@ async function ArticleView({ params }: { params: Promise<{ slug: string }> }) {
                 <ButtonLink href={primaryCta.href} variant="dark" className="mt-6 w-full">
                   Get in touch
                 </ButtonLink>
+                {article.resource && (
+                  <a
+                    href={article.resource}
+                    download
+                    className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md border border-line-strong px-5 py-3 text-[0.9375rem] font-semibold text-midnight hover:border-midnight"
+                  >
+                    <Download aria-hidden="true" className="size-4" />
+                    Download the full report
+                  </a>
+                )}
                 {article.tags.length > 0 && (
                   <div className="mt-7 border-t border-line pt-5">
                     <p className="label-mono text-ink-muted">Topics</p>

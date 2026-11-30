@@ -54,9 +54,9 @@ export const siteConfig = {
   tagline: "Your technology. Asia-Pacific. New growth.",
   /** Primary positioning line, used in metadata and structured data. */
   positioning:
-    "A Singapore-based, specialist enterprise technology sales organisation for international infrastructure software vendors expanding across Asia-Pacific.",
+    "Enterprise technology commercialisation for innovative global technology vendors across Asia-Pacific.",
   description:
-    "Asia Technology Partners is a Singapore-based, enterprise technology commercialisation partner. We help global cybersecurity, cloud infrastructure, DevOps and AI software companies enter new markets, win enterprise customers and build sales channels across Asia-Pacific, starting with Southeast Asia.",
+    "Asia Technology Partners is a Singapore-based enterprise technology commercialisation company helping innovative global technology vendors establish, grow and scale their businesses across Asia-Pacific.",
   url: site.url,
   locale: "en_SG",
 

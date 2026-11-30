@@ -17,7 +17,7 @@ import { ButtonLink, Container, Section, SectionHeading } from "@/components/ui/
 export const metadata: Metadata = buildMetadata({
   title: "Services: Asia-Pacific Market Entry, Outsourced Sales & Channel Development",
   description:
-    "Three engagements for enterprise technology vendors expanding across Asia-Pacific: market validation, fractional APAC sales leadership and channel development, starting from Singapore.",
+    "Market validation, fractional APAC sales leadership, channel development and a 90-day launch programme for enterprise technology vendors in Asia-Pacific.",
   path: "/services",
 });
 
@@ -70,7 +70,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="A specialist outsourced Asia-Pacific sales organisation for enterprise technology."
+        title="Enterprise technology commercialisation, from market validation to regional revenue."
         intro={
           <p>
             We help international technology vendors move from market exploration to customer acquisition, pipeline

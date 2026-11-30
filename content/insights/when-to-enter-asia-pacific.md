@@ -64,7 +64,7 @@ Waiting is not failure. Six months spent tightening your sales motion at home ca
 
 ## Asia-Pacific is not one market
 
-Asia-Pacific is not a single commercial market, and neither is Asia-Pacific within it. Languages, legal systems, procurement norms, currencies, partner ecosystems and price expectations vary significantly from country to country. A plan that treats the whole region as one territory usually ends up thinly spread across all of it.
+Asia-Pacific is not a single commercial market, and neither is Southeast Asia within it. Languages, legal systems, procurement norms, currencies, partner ecosystems and price expectations vary significantly from country to country. A plan that treats the whole region as one territory usually ends up thinly spread across all of it.
 
 Most vendors are better served by prioritising one or two markets first. Singapore is a common starting point: it is our home base, many multinational companies run regional operations from it, English is the language of business, and its enterprises tend to be early adopters of sophisticated infrastructure software. But Singapore alone may not be enough to support a regional business, and a strategy that never leaves Singapore can cap the opportunity. Our own initial focus is Singapore and Southeast Asia; other Asia-Pacific markets such as Australia, India or Hong Kong tend to call for a different approach, often partner-led. The second and third markets should be chosen deliberately — based on where your ideal customers actually are, where partners exist, and where the regulatory and language requirements match what you can support.
 

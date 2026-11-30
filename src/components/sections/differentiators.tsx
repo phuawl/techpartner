@@ -17,12 +17,11 @@ export function AdvantagesSection({ detailed = false }: { detailed?: boolean }) 
             id="why-title"
             dark
             eyebrow={`Why ${siteConfig.name}`}
-            title="A specialist sales organisation, not a generalist agency."
+            title="Why technology vendors choose Asia Technology Partners."
             className="lg:col-span-7"
           />
           <p className="text-lg leading-relaxed text-mist lg:col-span-5">
-            A boutique model trades breadth for depth: dedicated senior sales leadership, one category of software and responsibility
-            for the whole sales cycle.
+            Four capabilities, applied to one category of software: infrastructure, security, data and AI.
           </p>
         </div>
 
@@ -44,7 +43,7 @@ export function AdvantagesSection({ detailed = false }: { detailed?: boolean }) 
 
         {!detailed && (
           <TextLink href="/why-us" dark className="mt-12">
-            How the boutique model compares
+            More on how we work
           </TextLink>
         )}
       </Container>

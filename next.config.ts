@@ -71,6 +71,8 @@ const nextConfig: NextConfig = {
       { source: "/services/fractional-asean-sales-leadership", destination: "/services/fractional-apac-sales-leadership", permanent: true },
       { source: "/services/asean-channel-development", destination: "/services/asia-pacific-channel-development", permanent: true },
       { source: "/services/asean-market-launch-programme", destination: "/services/apac-market-launch-programme", permanent: true },
+      { source: "/insights/when-to-enter-southeast-asia", destination: "/insights/when-to-enter-asia-pacific", permanent: true },
+      { source: "/insights/asean-sales-director-vs-fractional-sales-partner", destination: "/insights/apac-sales-director-vs-fractional-sales-partner", permanent: true },
     ];
   },
   async headers() {

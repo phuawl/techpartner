@@ -199,9 +199,10 @@ export default function MarketsPage() {
           <p className="mt-10 flex max-w-3xl gap-3 rounded-md border border-line bg-canvas p-5 text-[0.9375rem] leading-relaxed text-ink-muted">
             <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-teal-ink" />
             <span>
-              These are target markets for our clients. We are based in Singapore and do not maintain offices, employees,
-              established commercial relationships or implementation partners elsewhere in Asia-Pacific. Regulatory points
-              are prompts for your own legal and compliance review, not legal advice.
+              These are target markets for our clients, covered from Singapore. Outside Singapore, coverage is through
+              direct engagement on specific accounts or through partners agreed for each engagement; we do not
+              currently operate offices elsewhere. Regulatory points are prompts for your own legal and compliance
+              review, not legal advice.
             </span>
           </p>
         </Container>

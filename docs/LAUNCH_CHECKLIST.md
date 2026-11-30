@@ -12,7 +12,7 @@ Status of the site against launch requirements, and the facts and credentials th
 | 4 | **Add a public contact email** (`NEXT_PUBLIC_CONTACT_EMAIL`) on the company domain, and the company LinkedIn page if one exists. Without an email, visitors have no fallback if the form fails. | Vercel env vars | Not set |
 | 5 | **Review the privacy policy** against actual data handling (email provider, CRM, analytics) and confirm who acts as data protection contact. Update `LAST_UPDATED`. | `src/app/privacy/page.tsx` | Template text — needs review |
 | 6 | **Confirm the leadership facts below** (section 3). | `src/content/leadership.ts` | Awaiting confirmation |
-| 7 | **Approve the company name.** The site uses "Asia Technology Partners" provisionally. Check availability (ACRA name search, domain, trademark) before launch; the name changes in one place (`siteConfig.name`). Old ASEAN-branded URLs redirect permanently to the new ones. | `src/config/site.ts` | Pending approval |
+| 7 | **Approve the company name.** The site uses "Asia Technology Partners" provisionally. Check availability (ACRA name search, domain, trademark) before launch; the name changes in one place (`siteConfig.name`). Old ASEAN-branded URLs (pages and the two earlier article URLs) redirect permanently to the new ones. | `src/config/site.ts` | Pending approval |
 
 ## 2. Recommended before launch
 
@@ -30,18 +30,22 @@ The site states only what was supplied in the briefs. Please confirm each, or te
 | --- | --- | --- |
 | Electrical Engineering degree, National University of Singapore | Home (credentials strip), About | Wording avoids naming the degree level |
 | Former software engineer at A*STAR | Home, About | |
-| Approximately 14 years in enterprise technology sales | Home, About, Why Us, Launch Programme | |
+| Approximately 14 years in enterprise technology sales | Home strip, About, Why Us | Always attributed to the leadership's individual experience, never to the company. The site does not state any management title or period |
 | Previous employers: AspenTech, Autonomy, CallidusCloud, Oracle, Sitecore, SUSE | About | Shown alphabetically as text only, with a disclaimer that they are not clients or partners. Add roles and periods in `founder.ts` to turn the list into a dated timeline |
 | Career order: education → A*STAR → enterprise sales | About (career path) | Assumed from the brief; confirm |
 | Experience of "long, multi-stakeholder cycles with technical evaluations and formal procurement" | About | General description of enterprise sales at these vendors; confirm it is accurate |
 | Geographic coverage: initial focus Singapore, Malaysia, Indonesia, Thailand, Vietnam, Philippines; selective Australia, New Zealand, India, Hong Kong, Taiwan; Japan and South Korea as potential partner-led markets | Home, Markets, FAQs, hero map | Described as target markets only; the site states no offices, staff, relationships or implementation partners outside Singapore. Confirm that the leadership is willing to take selective opportunities in the five selective markets |
 | "Singapore-based" / "Based in Singapore" | Hero, footer, contact, structured data | The site deliberately does **not** claim registration, a registered office or a UEN. Add `NEXT_PUBLIC_LEGAL_NAME` and `NEXT_PUBLIC_UEN` only after incorporation |
-| "We deliberately take on a limited number of engagements" and "do not represent directly competing products" | Why Us, service FAQs | Business policy statements — confirm you will operate this way |
+| "We do not represent directly competing products at the same time" | Why Us, service FAQs, advantages | Business policy statement — confirm you will operate this way |
 | "We reply within two business days" | Contact page | Configurable via `NEXT_PUBLIC_RESPONSE_TIME` |
 | Engagement structures (fixed-scope project, monthly retainer, optional performance-linked component, minimum initial term) | Service pages, FAQs | No prices are published; confirm the structures |
 | Indicative phase timings (e.g. validation in ~8 weeks, 90-day launch programme) | Service pages, Launch Programme | Labelled as indicative/illustrative |
 
 Claims that are **not** made anywhere on the site: client names, testimonials, case studies (the Insights page states that none are published yet), employees or management teams beyond the leadership described, revenue or pipeline figures, partner or distribution agreements, offices outside Singapore, staff beyond the founder, awards or accreditations.
+
+## 3b. Credibility assets
+
+`src/content/evidence.ts` is empty by design. Add genuine, approved case studies or clearly labelled samples when they exist; no section appears until then.
 
 ## 4. Verified in this build
 
@@ -49,6 +53,7 @@ Claims that are **not** made anywhere on the site: client names, testimonials, c
 - No broken internal links (automated crawl of every page in the sitemap).
 - Desktop (1440px), tablet (768px) and mobile (375px) layouts checked; no horizontal overflow.
 - Contact form: required-field validation, error summary focus, honeypot, time-to-fill check, same-origin check, rate limit, and "not sent" messaging when delivery is unavailable. Success is only shown on confirmed delivery.
+- Redirects from every previous ASEAN-branded URL (five pages, two articles); sitemap, canonical URLs and robots verified with a production-style site URL; meeting-booking button and contact email appear when configured; webhook delivery verified end to end with a local test receiver.
 - Security headers (CSP, HSTS, frame, referrer, permissions) present.
 - Lighthouse (production build with `NEXT_PUBLIC_SITE_URL` set; home, about, why-us, insights): accessibility, best practices and SEO 100 on mobile and desktop; performance 100 on desktop and 94–98 on mobile. The home page's mobile LCP is about 3.1 s under simulated slow 4G, driven by the hero map image.
 - Pre-launch deployments are `noindex` until `NEXT_PUBLIC_SITE_URL` is set.

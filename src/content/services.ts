@@ -309,7 +309,7 @@ export const services: Service[] = [
       {
         question: "How much time do you dedicate to our business?",
         answer:
-          "Time commitment is agreed in the scope of each engagement and reflected in the activity plan. Because every engagement receives senior attention, we deliberately take on a limited number of engagements at a time and do not represent directly competing products.",
+          "Time commitment is agreed in the scope of each engagement and reflected in the activity plan. We do not represent directly competing products at the same time.",
       },
       {
         question: "Do you work in our CRM and follow our sales process?",

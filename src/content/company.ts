@@ -138,121 +138,44 @@ export const advantages: { icon: IconName; title: string; summary: string; detai
     icon: "user",
     title: "Senior-level commercial execution and direct accountability",
     summary:
-      "Engagements are led by senior sales leadership with an engineering background and around 14 years in enterprise technology sales, directly accountable for pipeline and reporting.",
+      "Senior commercial leadership, with an engineering background and approximately 14 years of individual experience in enterprise technology sales, is directly accountable for pipeline and reporting.",
     detail:
-      "Each engagement has dedicated regional sales leadership with direct commercial accountability: one senior point of contact for your sales leaders, weekly reporting against agreed measures and ownership of the opportunity plan. We limit concurrent engagements so each receives senior attention, and we do not represent directly competing products at the same time.",
+      "Each engagement has dedicated regional sales leadership with direct commercial accountability: one senior point of contact for your sales leaders, weekly reporting against agreed measures and ownership of the opportunity plan. We do not represent directly competing products at the same time, so your account has our full commercial focus.",
     points: [
       "Dedicated regional sales leadership, accountable for agreed measures",
       "Technical expertise to qualify opportunities and support evaluations",
-      "Deliberately limited concurrent engagements",
+      "Full commercial focus: no directly competing products",
     ],
   },
 ];
 
-/** Typical-model comparison used on the Why Us page. No named firms. */
-export const boutiqueComparison = {
-  columns: ["Generalist market-entry agency", "Boutique specialist"],
-  rows: [
-    {
-      dimension: "Sector focus",
-      values: ["Many industries and product types", "Enterprise infrastructure software only"],
-    },
-    {
-      dimension: "Who does the work",
-      values: ["Usually a team of consultants, business developers or SDRs", "Dedicated senior sales leadership, directly accountable"],
-    },
-    {
-      dimension: "Scope",
-      values: [
-        "Often research, lead generation or meeting booking, offered separately",
-        "Full sales cycle, with channel development integrated",
-      ],
-    },
-    {
-      dimension: "Capacity",
-      values: ["Can add people across many countries quickly", "Deliberately limited number of engagements"],
-    },
-    {
-      dimension: "Best suited to",
-      values: [
-        "Broad multi-country coverage, high outreach volume, less technical products",
-        "Complex technical products sold to IT, security and engineering buyers",
-      ],
-    },
-  ],
-  note: "Agencies vary, and some specialise too. This describes typical models rather than any named firm. If you need several sellers across many countries at once, a larger provider may suit you better.",
-};
-
-export const whatWeAreNot: { title: string; description: string }[] = [
+/** What a vendor can expect from an engagement — used on the Why Us page. */
+export const expectations: { icon: IconName; title: string; description: string; points: string[] }[] = [
   {
-    title: "Not a management consultancy",
-    description:
-      "We produce strategy where it is needed, but engagements do not end with a slide deck. Most of our work is commercial execution.",
+    icon: "cpu",
+    title: "Technology expertise",
+    description: "Conversations with architects, platform teams and security leaders start from real technical understanding.",
+    points: ["Technical qualification of every opportunity", "Support for your solutions engineers in evaluations"],
   },
   {
-    title: "Not an appointment-setting agency",
-    description:
-      "We do not hand over meetings and step away. We run opportunities alongside your team, from first conversation to negotiation.",
+    icon: "target",
+    title: "Commercial execution",
+    description: "Target-account engagement, opportunity management and negotiation, run inside your CRM and methodology.",
+    points: ["Weekly activity and pipeline reporting", "Opportunities progressed against agreed stages"],
   },
   {
-    title: "Not an introduction service",
-    description:
-      "Introductions are a small part of the work. The value is in sustained pipeline development and opportunity management.",
+    icon: "telescope",
+    title: "Market intelligence",
+    description: "What buyers, competitors and partners are actually saying, captured and reported back to your leadership.",
+    points: ["Regional ICP and competitive landscape", "Buyer and partner feedback summaries"],
   },
   {
-    title: "Not a competing reseller",
-    description:
-      "Our model does not place us between you and your regional partners. We help those partnerships produce revenue.",
+    icon: "gauge",
+    title: "Measurable deliverables",
+    description: "Every engagement defines what you receive and when, with review points to adjust or stop.",
+    points: ["Named deliverables and review milestones", "Leading indicators reported, never guaranteed outcomes"],
   },
 ];
-
-export const alternativesComparison = {
-  columns: [
-    "Hiring a regional sales director",
-    "Appointing a distributor only",
-    "Appointment-setting agency",
-    "Asia Technology Partners",
-  ],
-  rows: [
-    {
-      dimension: "Who builds demand",
-      values: [
-        "Your hire, once recruited and onboarded",
-        "The distributor, alongside many other vendors in its portfolio",
-        "The agency books meetings; your team follows up",
-        "We engage target accounts directly and coordinate partners",
-      ],
-    },
-    {
-      dimension: "Who manages opportunities",
-      values: [
-        "Your hire",
-        "The distributor or its resellers, with limited visibility",
-        "Your own team, often remotely",
-        "We do, inside your CRM and sales process",
-      ],
-    },
-    {
-      dimension: "Commitment",
-      values: [
-        "Long-term employment and possibly an entity",
-        "Contractual, but difficult to change once appointed",
-        "Usually short-term campaigns",
-        "Defined initial term with a clear review point",
-      ],
-    },
-    {
-      dimension: "Technical fluency",
-      values: [
-        "Depends on the individual",
-        "Varies by partner and product line",
-        "Usually limited",
-        "Engineering background, infrastructure software focus",
-      ],
-    },
-  ],
-  note: "Typical characteristics only. Individual providers and hires vary, and many vendors combine more than one approach.",
-};
 
 export const operatingModel = {
   nodes: {
@@ -362,5 +285,5 @@ export const partnerTypes = [
   { title: "System integrators", description: "Integrators whose projects create demand for specialist software." },
   { title: "Managed service providers", description: "MSPs that operate infrastructure, security or platforms for customers." },
   { title: "Cloud consulting companies", description: "Consultancies advising on cloud migration, architecture and cost." },
-  { title: "Cybersecurity and DevOps specialists", description: "Boutique specialists with deep technical delivery capability." },
+  { title: "Cybersecurity and DevOps specialists", description: "Specialist practices with deep technical delivery capability." },
 ];

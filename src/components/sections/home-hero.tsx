@@ -8,7 +8,7 @@ const proofPoints = ["Singapore-based", "Senior-level sales leadership", "Full-c
 
 const strip: { icon: IconName; title: string; detail: string }[] = [
   { icon: "pin", title: "Singapore-based", detail: "Regional commercial focus across Asia-Pacific" },
-  { icon: "clock", title: "~14 years of experience", detail: "Enterprise technology sales, at leadership level" },
+  { icon: "clock", title: "~14 years in enterprise sales", detail: "Individual experience of our leadership, not company history" },
   { icon: "cpu", title: "Technology specialists", detail: "Deep infrastructure software focus, with an engineering background" },
   { icon: "layers", title: "Full-cycle sales", detail: "From market validation to pipeline, partners and revenue" },
 ];

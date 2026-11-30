@@ -8,12 +8,20 @@ import { Marked } from "marked";
  *
  * Front matter supports simple `key: value` pairs and `key: [a, b]` lists.
  *
- * Content types: `type: article` (default), `report` or `brief`. A report or
- * brief may link a downloadable file with `resource: /downloads/file.pdf`
+ * Content types: `type: article` (default), `market-intelligence`,
+ * `research-report`, `country-analysis` or `brief`. Any of them may link a downloadable file with `resource: /downloads/file.pdf`
  * (place the file under /public/downloads). `topic` must match an id in
  * src/content/insight-topics.ts.
  */
-export type ContentType = "article" | "report" | "brief";
+export type ContentType = "article" | "market-intelligence" | "research-report" | "country-analysis" | "brief";
+
+export const contentTypeLabels: Record<ContentType, string> = {
+  article: "Article",
+  "market-intelligence": "Market intelligence",
+  "research-report": "Research report",
+  "country-analysis": "Country analysis",
+  brief: "Brief",
+};
 export type ArticleMeta = {
   slug: string;
   title: string;
@@ -88,7 +96,7 @@ function loadAll(): Article[] {
       updated: str("updated") || undefined,
       category: str("category") || "Insight",
       topic: str("topic") || undefined,
-      type: (["report", "brief"].includes(str("type")) ? str("type") : "article") as ContentType,
+      type: (str("type") in contentTypeLabels ? str("type") : "article") as ContentType,
       resource: str("resource").startsWith("/") ? str("resource") : undefined,
       tags: Array.isArray(data.tags) ? data.tags : [],
       readingMinutes: readingMinutes(body),
