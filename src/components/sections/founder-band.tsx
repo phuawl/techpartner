@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { siteConfig } from "@/config/site";
 import { employerDisclaimer, founder } from "@/content/founder";
 import { Container, Eyebrow, TextLink } from "@/components/ui/primitives";
 
@@ -61,7 +62,7 @@ export function FounderBand() {
                 />
                 <div>
                   {founder.name && <p className="font-semibold text-midnight">{founder.name}</p>}
-                  <p className="text-sm text-ink-muted">{founder.role}, ASEAN Technology Partners</p>
+                  <p className="text-sm text-ink-muted">{founder.role}, {siteConfig.name}</p>
                 </div>
               </div>
             )}

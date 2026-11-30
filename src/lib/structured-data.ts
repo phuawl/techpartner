@@ -24,11 +24,11 @@ export function organizationSchema() {
       name,
     })),
     knowsAbout: [
-      "ASEAN market entry for technology companies",
+      "Asia-Pacific market entry for technology companies",
       "Enterprise software sales",
       "Fractional sales leadership",
       "Channel partner development",
-      "Technology commercialisation in Southeast Asia",
+      "Technology commercialisation in Asia-Pacific",
     ],
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
     ...(sameAs.length ? { sameAs } : {}),
@@ -69,7 +69,7 @@ export function serviceSchema({ name, description, path }: { name: string; descr
     url: absoluteUrl(path),
     serviceType: name,
     provider: { "@id": orgId },
-    areaServed: { "@type": "Place", name: "Southeast Asia" },
+    areaServed: { "@type": "Place", name: "Asia-Pacific" },
   };
 }
 

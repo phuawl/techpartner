@@ -1,12 +1,12 @@
 import { renderOgImage, ogSize } from "@/lib/og-image";
 
-export const alt = "ASEAN Technology Partners — build your ASEAN revenue engine before building your ASEAN office";
+export const alt = "Asia Technology Partners — build your Asia-Pacific revenue engine before building your regional office";
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
   return renderOgImage({
-    eyebrow: "Enterprise technology · Southeast Asia",
-    title: "Build your ASEAN revenue engine. Before building your ASEAN office.",
+    eyebrow: "Enterprise technology · Asia-Pacific",
+    title: "Build your Asia-Pacific revenue engine. Before building your regional office.",
   });
 }

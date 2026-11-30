@@ -64,7 +64,7 @@ function plainTextEmail(data: ContactInput, submittedAt: string) {
     `Website:            ${s.website}`,
     `Job title:          ${s.jobTitle}`,
     `Enquirer type:      ${s.enquirerType}`,
-    `ASEAN presence:     ${s.presence}`,
+    `APAC presence:      ${s.presence}`,
     `Technology:         ${s.technology}`,
     "",
     "Message:",

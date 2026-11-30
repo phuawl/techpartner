@@ -1,25 +1,25 @@
 import type { Faq } from "./services";
 
 /**
- * ASEAN Market Launch Programme — a productised, time-boxed entry offer that
+ * APAC Market Launch Programme — a productised, time-boxed entry offer that
  * complements the three core services. The 90-day structure is illustrative;
  * scope and commercial terms are agreed with each vendor.
  */
 export const launchProgramme = {
-  slug: "asean-market-launch-programme",
-  href: "/services/asean-market-launch-programme",
-  name: "ASEAN Market Launch Programme",
+  slug: "apac-market-launch-programme",
+  href: "/services/apac-market-launch-programme",
+  name: "APAC Market Launch Programme",
   shortName: "90-day Launch Programme",
-  headline: "Ninety days to find out what Southeast Asia is worth to your business.",
+  headline: "Ninety days to find out what Asia-Pacific is worth to your business.",
   summary:
     "A structured 90-day engagement for commercially proven technology vendors: onboard, prioritise, engage real enterprise buyers and partners, and finish with evidence for your next investment decision.",
-  metaTitle: "ASEAN Market Launch Programme: 90 Days to Test and Build Pipeline",
+  metaTitle: "APAC Market Launch Programme: 90 Days to Test and Build Pipeline",
   metaDescription:
-    "A structured 90-day ASEAN market launch programme for enterprise technology vendors: territory planning, target-account outreach, opportunity qualification, partner engagement and an evidence-based investment recommendation.",
+    "A structured 90-day Asia-Pacific market launch programme for enterprise technology vendors, run from Singapore: territory planning, target-account outreach, opportunity qualification, partner engagement and an evidence-based investment recommendation.",
 
   forWhom: [
     "A commercially proven product with reference customers in your home market",
-    "No dedicated sales coverage in Southeast Asia, or coverage that is spread too thinly",
+    "No dedicated sales coverage in Singapore and Southeast Asia, or an Asia-Pacific team that is spread too thinly",
     "A leadership team that wants evidence before committing to hires, partners or an entity",
   ],
 
@@ -99,13 +99,13 @@ export const launchProgramme = {
   afterward: [
     {
       title: "Continue",
-      body: "Move into Fractional ASEAN Sales Leadership to keep progressing the pipeline you have built.",
-      href: "/services/fractional-asean-sales-leadership",
+      body: "Move into Fractional APAC Sales Leadership to keep progressing the pipeline you have built.",
+      href: "/services/fractional-apac-sales-leadership",
     },
     {
       title: "Extend through partners",
-      body: "Add ASEAN Channel Development to recruit the partners buyers expect to work with.",
-      href: "/services/asean-channel-development",
+      body: "Add Asia-Pacific Channel Development to recruit the partners buyers expect to work with.",
+      href: "/services/asia-pacific-channel-development",
     },
     {
       title: "Pause or stop",
@@ -129,7 +129,7 @@ export const launchProgramme = {
     {
       question: "How many markets can the programme cover?",
       answer:
-        "Most vendors focus on one or two markets — often Singapore plus one other — so that outreach is deep enough to be meaningful. Covering more markets in 90 days reduces depth in each.",
+        "Most vendors focus on one or two markets — typically Singapore plus one other, or a defined set of named accounts — so that outreach is deep enough to be meaningful. Covering more markets in 90 days reduces depth in each, and our initial operational focus is Singapore and Southeast Asia. Other Asia-Pacific markets are considered case by case, direct or partner-led.",
     },
     {
       question: "How is this different from Market Validation?",

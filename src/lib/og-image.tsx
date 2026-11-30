@@ -1,4 +1,8 @@
 import { ImageResponse } from "next/og";
+import { siteConfig } from "@/config/site";
+
+const [brandFirst, ...brandRestWords] = siteConfig.name.split(" ");
+const brandRest = brandRestWords.join(" ");
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -42,8 +46,8 @@ export function renderOgImage({ eyebrow, title }: { eyebrow: string; title: stri
             <circle cx={HUB.x} cy={HUB.y} r="3.8" fill="#38beb6" />
           </svg>
           <div style={{ display: "flex", fontSize: 30, letterSpacing: -0.3 }}>
-            <span style={{ fontWeight: 800 }}>ASEAN</span>
-            <span style={{ marginLeft: 10, color: "rgba(255,255,255,0.85)" }}>Technology Partners</span>
+            <span style={{ fontWeight: 800 }}>{brandFirst}</span>
+            <span style={{ marginLeft: 10, color: "rgba(255,255,255,0.85)" }}>{brandRest}</span>
           </div>
         </div>
 
@@ -85,7 +89,7 @@ export function renderOgImage({ eyebrow, title }: { eyebrow: string; title: stri
           }}
         >
           <span>Singapore-based · Founder-led · Full-cycle enterprise sales</span>
-          <span style={{ color: "#38beb6" }}>Your technology. Southeast Asia. New growth.</span>
+          <span style={{ color: "#38beb6" }}>{siteConfig.tagline}</span>
         </div>
       </div>
     ),

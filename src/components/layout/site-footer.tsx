@@ -43,7 +43,7 @@ export async function SiteFooter() {
       <Container className="relative">
         <div className="grid gap-12 border-b border-white/10 py-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-block rounded-sm" aria-label="ASEAN Technology Partners — home">
+            <Link href="/" className="inline-block rounded-sm" aria-label={`${siteConfig.name} — home`}>
               <Logo />
             </Link>
             <p className="mt-6 max-w-sm text-lg leading-snug font-semibold text-white">{siteConfig.tagline}</p>
@@ -109,8 +109,8 @@ export async function SiteFooter() {
             <FooterColumn
               title="Markets"
               links={[
-                ...markets.map((m) => ({ label: m.name, href: `/asean-markets#${m.slug}` })),
-                { label: "How we prioritise", href: "/asean-markets#prioritisation" },
+                ...markets.map((m) => ({ label: m.name, href: `/asia-pacific-markets#${m.slug}` })),
+                { label: "How we prioritise", href: "/asia-pacific-markets#prioritisation" },
               ]}
             />
             <FooterColumn

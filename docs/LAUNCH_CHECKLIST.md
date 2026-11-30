@@ -12,6 +12,7 @@ Status of the site against launch requirements, and the facts and credentials th
 | 4 | **Add a public contact email** (`NEXT_PUBLIC_CONTACT_EMAIL`) on the company domain, and the company LinkedIn page if one exists. Without an email, visitors have no fallback if the form fails. | Vercel env vars | Not set |
 | 5 | **Review the privacy policy** against actual data handling (email provider, CRM, analytics) and confirm who acts as data protection contact. Update `LAST_UPDATED`. | `src/app/privacy/page.tsx` | Template text — needs review |
 | 6 | **Confirm the founder facts below** (section 3). | `src/content/founder.ts` | Awaiting confirmation |
+| 7 | **Approve the company name.** The site uses "Asia Technology Partners" provisionally. Check availability (ACRA name search, domain, trademark) before launch; the name changes in one place (`siteConfig.name`). Old ASEAN-branded URLs redirect permanently to the new ones. | `src/config/site.ts` | Pending approval |
 
 ## 2. Recommended before launch
 
@@ -33,6 +34,7 @@ The site states only what was supplied in the briefs. Please confirm each, or te
 | Previous employers: AspenTech, Autonomy, CallidusCloud, Oracle, Sitecore, SUSE | Home, About | Shown alphabetically as text only, with a disclaimer that they are not clients or partners. Add roles and periods in `founder.ts` to turn the list into a dated timeline |
 | Career order: education → A*STAR → enterprise sales | About (career path) | Assumed from the brief; confirm |
 | Experience of "long, multi-stakeholder cycles with technical evaluations and formal procurement" | About | General description of enterprise sales at these vendors; confirm it is accurate |
+| Geographic coverage: initial focus Singapore, Malaysia, Indonesia, Thailand, Vietnam, Philippines; selective Australia, New Zealand, India, Hong Kong, Taiwan; Japan and South Korea as potential partner-led markets | Home, Markets, FAQs, hero map | Described as target markets only; the site states no offices, staff, relationships or implementation partners outside Singapore. Confirm that the founder is willing to take selective opportunities in the five selective markets |
 | "Singapore-based" / "Based in Singapore" | Hero, footer, contact, structured data | The site deliberately does **not** claim registration, a registered office or a UEN. Add `NEXT_PUBLIC_LEGAL_NAME` and `NEXT_PUBLIC_UEN` only after incorporation |
 | "We deliberately take on a limited number of engagements" and "do not represent directly competing products" | Why Us, service FAQs | Business policy statements — confirm you will operate this way |
 | "We reply within two business days" | Contact page | Configurable via `NEXT_PUBLIC_RESPONSE_TIME` |
@@ -55,7 +57,7 @@ Claims that are **not** made anywhere on the site: client names, testimonials, c
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Production domain, e.g. `https://aseantechpartners.com` |
+| `NEXT_PUBLIC_SITE_URL` | Production domain, e.g. `https://asiatechpartners.com` |
 | `RESEND_API_KEY` | Resend API key (Sending access) |
 | `CONTACT_FROM_EMAIL` | Sender on a Resend-verified domain, e.g. `Website <website@yourdomain.com>` |
 | `CONTACT_TO_EMAIL` | Inbox that receives enquiries |

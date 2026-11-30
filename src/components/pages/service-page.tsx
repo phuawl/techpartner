@@ -192,7 +192,7 @@ export function ServicePageView({ slug }: { slug: ServiceSlug }) {
                       In-house regional hire
                     </th>
                     <th scope="col" className="bg-teal-50 p-5 font-bold text-midnight">
-                      Fractional ASEAN sales leadership
+                      Fractional APAC sales leadership
                     </th>
                   </tr>
                 </thead>
@@ -212,10 +212,10 @@ export function ServicePageView({ slug }: { slug: ServiceSlug }) {
             <p className="mt-5 text-sm text-ink-muted">
               Read more:{" "}
               <Link
-                href="/insights/asean-sales-director-vs-fractional-sales-partner"
+                href="/insights/apac-sales-director-vs-fractional-sales-partner"
                 className="font-semibold text-teal-ink underline underline-offset-4"
               >
-                Hiring an ASEAN sales director versus engaging a fractional sales partner
+                Hiring an Asia-Pacific sales director versus engaging a fractional sales partner
               </Link>
             </p>
           </Container>

@@ -110,7 +110,7 @@ export default function LaunchProgrammePage() {
       <FaqSection faqs={lp.faqs} title="Questions about the programme" />
 
       <CtaBand
-        title="Ready to test the ASEAN opportunity?"
+        title="Ready to test the Asia-Pacific opportunity?"
         body="Start with an introductory call. We will discuss your product, your priority markets and whether a 90-day programme is the right first step."
       />
       <JsonLd data={serviceSchema({ name: lp.name, description: lp.metaDescription, path: lp.href })} />

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { employerDisclaimer, founder, hasCareerPeriods } from "@/content/founder";
 import { LogoMark } from "@/components/layout/logo";
 import { Container, Eyebrow, MarkerList, Section } from "@/components/ui/primitives";
@@ -41,7 +42,7 @@ export function FounderProfile() {
               {(founder.name || founder.linkedin) && (
                 <figcaption className="mt-4">
                   {founder.name && <span className="block text-lg font-bold text-midnight">{founder.name}</span>}
-                  <span className="block text-ink-muted">{founder.role}, ASEAN Technology Partners</span>
+                  <span className="block text-ink-muted">{founder.role}, {siteConfig.name}</span>
                   {founder.linkedin && (
                     <a
                       href={founder.linkedin}
@@ -112,7 +113,7 @@ export function FounderProfile() {
                   <p className="mt-4 text-sm text-ink-muted">Listed alphabetically.</p>
                 )}
               </li>
-              <CareerStep label="Today" title="ASEAN Technology Partners" detail={`${founder.role}, Singapore`} last />
+              <CareerStep label="Today" title={siteConfig.name} detail={`${founder.role}, Singapore`} last />
             </ol>
             <p className="mt-6 rounded-md bg-canvas p-4 text-sm leading-relaxed text-ink-muted">{employerDisclaimer}</p>
 

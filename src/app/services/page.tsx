@@ -15,9 +15,9 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Services: ASEAN Market Entry, Outsourced Sales & Channel Development",
+  title: "Services: Asia-Pacific Market Entry, Outsourced Sales & Channel Development",
   description:
-    "Three engagements for enterprise technology vendors expanding into Southeast Asia: ASEAN market validation, fractional ASEAN sales leadership and ASEAN channel development.",
+    "Three engagements for enterprise technology vendors expanding across Asia-Pacific: market validation, fractional APAC sales leadership and channel development, starting from Singapore.",
   path: "/services",
 });
 
@@ -29,23 +29,23 @@ const launch = { label: launchProgramme.shortName, href: launchProgramme.href };
 
 const paths = [
   {
-    situation: "Considering Southeast Asia for the first time",
-    route: [launch, short("fractional-asean-sales-leadership")],
+    situation: "Considering Asia-Pacific for the first time",
+    route: [launch, short("fractional-apac-sales-leadership")],
     note: "Test the market for 90 days, then keep building where the evidence justifies it.",
   },
   {
     situation: "Need evidence before committing any selling effort",
-    route: [short("asean-market-validation"), launch],
+    route: [short("asia-pacific-market-validation"), launch],
     note: "Research and buyer conversations first; active selling once the opportunity is clear.",
   },
   {
     situation: "Regional interest or customers, but no dedicated coverage",
-    route: [short("fractional-asean-sales-leadership")],
+    route: [short("fractional-apac-sales-leadership")],
     note: "Go straight to execution, with a territory plan built during onboarding.",
   },
   {
     situation: "A distributor or partners in place, but little pipeline",
-    route: [short("asean-channel-development"), short("fractional-asean-sales-leadership")],
+    route: [short("asia-pacific-channel-development"), short("fractional-apac-sales-leadership")],
     note: "Reactivate partners while building direct demand to share with them.",
   },
 ];
@@ -70,7 +70,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="An outsourced ASEAN sales organisation for enterprise technology."
+        title="A specialist outsourced Asia-Pacific sales organisation for enterprise technology."
         intro={
           <p>
             We help international technology vendors move from market exploration to customer acquisition, pipeline

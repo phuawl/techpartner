@@ -8,9 +8,9 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About: Founder-Led Enterprise Technology Sales in Southeast Asia",
+  title: "About: Founder-Led Enterprise Technology Sales in Asia-Pacific",
   description:
-    "ASEAN Technology Partners is a founder-led, Singapore-based enterprise technology sales organisation. Meet the founder: NUS Electrical Engineering, former A*STAR software engineer and around 14 years in enterprise technology sales.",
+    "Asia Technology Partners is a founder-led, Singapore-based enterprise technology sales organisation. Meet the founder: NUS Electrical Engineering, former A*STAR software engineer and around 14 years in enterprise technology sales.",
   path: "/about",
 });
 
@@ -63,7 +63,7 @@ export default function AboutPage() {
             />
             <div className="space-y-5 text-lg leading-relaxed text-ink-muted lg:col-span-7">
               <p>
-                ASEAN Technology Partners is a newly established company. The experience described above belongs to
+                Asia Technology Partners is a newly established company. The experience described above belongs to
                 the founder as an individual. We do not present it as the company&apos;s history, and we do not
                 publish client names, testimonials or results we have not earned.
               </p>
@@ -73,7 +73,7 @@ export default function AboutPage() {
                 implementation partners.
               </p>
               <p>
-                Our long-term ambition is larger: to build a leading Southeast Asian enterprise technology
+                Our long-term ambition is larger: to build a leading Asia-Pacific enterprise technology
                 commercialisation company. We will add capabilities only when they are commercially justified and when
                 we can deliver them well.
               </p>
@@ -106,7 +106,7 @@ export default function AboutPage() {
             />
             <div className="space-y-5 text-lg leading-relaxed text-ink-muted lg:col-span-7">
               <p>
-                Southeast Asia&apos;s enterprises are investing in the same infrastructure, security and AI
+                Asia-Pacific enterprises are investing in the same infrastructure, security and AI
                 technologies as their peers elsewhere. Between them and international vendors sits a gap that is easy
                 to underestimate: distance, time zones, unfamiliar buying processes and partner ecosystems that reward
                 incumbents.

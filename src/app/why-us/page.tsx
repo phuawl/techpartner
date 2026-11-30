@@ -10,9 +10,9 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Why Us: Outsourced ASEAN Sales with Technical Depth",
+  title: "Why Us: Outsourced Asia-Pacific Sales with Technical Depth",
   description:
-    "Why enterprise technology vendors work with ASEAN Technology Partners: technology-specialist representation, enterprise sales expertise, founder-led accountability and channel strategy that complements direct sales.",
+    "Why enterprise technology vendors work with Asia Technology Partners: technology-specialist representation, enterprise sales expertise, founder-led accountability and channel strategy that complements direct sales.",
   path: "/why-us",
 });
 
@@ -33,7 +33,7 @@ export default function WhyUsPage() {
         title="A specialist sales organisation for enterprise infrastructure software."
         intro={
           <p>
-            Vendors expanding into Southeast Asia can hire, appoint a distributor, buy meetings or commission a
+            Vendors expanding into Asia-Pacific can hire, appoint a distributor, buy meetings or commission a
             strategy. We exist for the gap between them: senior, technically fluent selling that stays accountable
             for the whole sales cycle.
           </p>

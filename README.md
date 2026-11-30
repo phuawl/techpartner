@@ -1,8 +1,8 @@
-# ASEAN Technology Partners — corporate website
+# Asia Technology Partners — corporate website
 
-The corporate website for **ASEAN Technology Partners**, a Singapore-based, founder-led outsourced enterprise technology sales organisation for international infrastructure, security, data and AI software companies entering or growing across Southeast Asia.
+The corporate website for **Asia Technology Partners** (company name subject to final approval; change `siteConfig.name` in `src/config/site.ts`), a Singapore-based, founder-led enterprise technology sales organisation for international infrastructure, security, data and AI software companies entering or growing across Asia-Pacific. Initial operational focus is Singapore and Southeast Asia.
 
-> Headline: *Build your ASEAN revenue engine. Before building your ASEAN office.*
+> Headline: *Build your Asia-Pacific revenue engine. Before building your regional office.*
 > Tagline: *Your technology. Southeast Asia. New growth.*
 
 **Before going live, work through [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md)** — it lists the remaining blockers, the founder facts that need confirming and the credentials required.
@@ -54,7 +54,7 @@ src/
   app/                     Routes (App Router)
     page.tsx               Home
     services/              Overview, the 90-day launch programme and one folder per core service
-    technology-focus/  asean-markets/  why-us/  about/  partners/
+    technology-focus/  asia-pacific-markets/  why-us/  about/  partners/
     insights/              Index + [slug] article pages
     contact/  privacy/
     api/contact/route.ts   Contact form endpoint
@@ -86,12 +86,12 @@ Almost all copy lives in typed data files, so most edits do not touch components
 | Company name, tagline, positioning, location | `src/config/site.ts` |
 | Founder profile: education, A*STAR, previous employers (roles and periods optional), verified achievements | `src/content/founder.ts` |
 | Founder name, photo, LinkedIn | environment variables (see below) or `src/content/founder.ts` |
-| ASEAN Market Launch Programme (90-day phases, deliverables, milestones, FAQs) | `src/content/launch-programme.ts` |
-| Insights topics (ASEAN Technology Intelligence taxonomy) | `src/content/insight-topics.ts` |
+| APAC Market Launch Programme (90-day phases, deliverables, milestones, FAQs) | `src/content/launch-programme.ts` |
+| Insights topics (Asia-Pacific Technology Intelligence taxonomy) | `src/content/insight-topics.ts` |
 | Navigation and primary CTA | `src/content/navigation.ts` |
 | Service pages (scope, deliverables, phases, FAQs) | `src/content/services.ts` |
 | Technology categories | `src/content/technology.ts` |
-| Market profiles and prioritisation criteria | `src/content/markets.ts` |
+| Market tiers, regional commercial model, market profiles and prioritisation criteria | `src/content/markets.ts` (keep tiers in sync with `scripts/generate-apac-map.mjs`) |
 | Journeys, the four advantages, boutique comparison, process, operating model, general FAQs, partner page | `src/content/company.ts` |
 | Privacy policy | `src/app/privacy/page.tsx` (update `LAST_UPDATED`) |
 
@@ -107,7 +107,7 @@ excerpt: Optional shorter teaser for cards (defaults to description).
 date: 2026-11-24
 updated: 2026-12-10
 category: Market entry
-tags: [ASEAN market entry, Go-to-market]
+tags: [Asia-Pacific market entry, Go-to-market]
 topic: commercialisation
 type: article
 order: 4

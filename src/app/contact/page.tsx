@@ -11,7 +11,7 @@ import { Container, ExternalButtonLink, Section } from "@/components/ui/primitiv
 export const metadata: Metadata = buildMetadata({
   title: "Contact: Book an Introductory Call",
   description:
-    "Book a complimentary introductory call with ASEAN Technology Partners about selling your enterprise technology in Southeast Asia — market launch, fractional sales leadership or channel development.",
+    "Book a complimentary introductory call with Asia Technology Partners about selling your enterprise technology across Asia-Pacific — market launch, fractional sales leadership or channel development.",
   path: "/contact",
 });
 
@@ -39,7 +39,7 @@ export default function ContactPage() {
         intro={
           <p>
             A complimentary 30-minute conversation about your technology, your regional ambitions and the commercial
-            opportunity in Southeast Asia. No obligation — if we are not the right fit, we will say so.
+            opportunity in Asia-Pacific. No obligation — if we are not the right fit, we will say so.
           </p>
         }
         crumbs={[{ name: "Contact", path: "/contact" }]}

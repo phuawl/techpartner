@@ -1,16 +1,16 @@
 ---
 title: Why appointing a distributor is not enough to build enterprise software revenue
-description: Why many distributor agreements in Southeast Asia produce little enterprise software revenue, what distributors are genuinely good at, and how vendors can build a channel that generates pipeline.
+description: Why many distributor agreements in Asia-Pacific produce little enterprise software revenue, what distributors are genuinely good at, and how vendors can build a channel that generates pipeline.
 excerpt: Signing a distributor is the easy part. Persuading a partner with a large portfolio to create demand for your product is the real work.
 date: 2026-11-29
 topic: partner-ecosystem
 type: article
 category: Channel strategy
-tags: [Channel development, Distributors, Southeast Asia channel]
+tags: [Channel development, Distributors, Asia-Pacific channel]
 order: 3
 ---
 
-A familiar pattern plays out across Southeast Asia. A software vendor signs a distributor covering several countries, announces the partnership, runs a round of enablement sessions — and twelve months later has very little to show for it. The vendor concludes that the distributor underperformed. The distributor concludes that the vendor did not invest in the market.
+A familiar pattern plays out across Asia-Pacific. A software vendor signs a distributor covering several countries, announces the partnership, runs a round of enablement sessions — and twelve months later has very little to show for it. The vendor concludes that the distributor underperformed. The distributor concludes that the vendor did not invest in the market.
 
 Both may be partly right. But the underlying problem is usually structural: the vendor expected a distribution agreement to do something distribution is not designed to do — create enterprise demand for a specialist product.
 
@@ -115,4 +115,4 @@ Where you already have a distributor in place, replacing it is not always the an
 
 Distributors are valuable for reach, contracting and fulfilment. But enterprise software revenue depends on demand creation, specialist selling and active partner management — and those rarely come bundled with a distribution agreement. Vendors who build direct demand and manage a small number of committed partners closely tend to get far more from the channel than those who sign broadly and wait.
 
-Our [ASEAN Channel Development](/services/asean-channel-development) service is designed to build that kind of channel, alongside direct pipeline development. If you are reviewing your current partner model in the region, we offer a complimentary [introductory call](/contact).
+Our [Asia-Pacific Channel Development](/services/asia-pacific-channel-development) service is designed to build that kind of channel, alongside direct pipeline development. If you are reviewing your current partner model in the region, we offer a complimentary [introductory call](/contact).

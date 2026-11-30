@@ -14,7 +14,7 @@ export const contactOptions = {
     { value: "other", label: "Other" },
   ],
   presence: [
-    { value: "none", label: "No presence in Southeast Asia yet" },
+    { value: "none", label: "No presence in Asia-Pacific yet" },
     { value: "inbound", label: "Inbound interest, but no dedicated coverage" },
     { value: "customers", label: "Some regional customers, limited sales coverage" },
     { value: "partners", label: "Distributor or partners in place, results below expectations" },

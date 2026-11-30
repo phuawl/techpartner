@@ -2,10 +2,10 @@ import type { IconName } from "@/components/ui/icon";
 import type { Faq, ServiceSlug } from "./services";
 
 export const mission =
-  "Help innovative global enterprise technology companies establish and accelerate sustainable revenue growth across Southeast Asia.";
+  "Help innovative global enterprise technology companies establish and accelerate sustainable revenue growth across Asia-Pacific, starting from Singapore and Southeast Asia.";
 
 export const vision =
-  "Become a leading Southeast Asian enterprise technology commercialisation company that connects innovative global technologies with the region's enterprises.";
+  "Become a leading Asia-Pacific enterprise technology commercialisation company that connects innovative global technologies with the region's enterprises — growing deliberately, one market and one capability at a time.";
 
 export const journeys: {
   step: string;
@@ -17,9 +17,9 @@ export const journeys: {
 }[] = [
   {
     step: "01",
-    title: "Enter Southeast Asia",
+    title: "Enter Asia-Pacific",
     description: "Validate demand and establish an initial market-entry strategy.",
-    service: "asean-market-validation",
+    service: "asia-pacific-market-validation",
     cta: "Market Validation",
     icon: "compass",
   },
@@ -27,7 +27,7 @@ export const journeys: {
     step: "02",
     title: "Build your pipeline",
     description: "Identify and engage relevant enterprise customers.",
-    service: "fractional-asean-sales-leadership",
+    service: "fractional-apac-sales-leadership",
     cta: "Fractional Sales Leadership",
     icon: "crosshair",
   },
@@ -35,7 +35,7 @@ export const journeys: {
     step: "03",
     title: "Accelerate your revenue",
     description: "Strengthen regional sales coverage and progress opportunities.",
-    service: "fractional-asean-sales-leadership",
+    service: "fractional-apac-sales-leadership",
     cta: "Fractional Sales Leadership",
     icon: "trending",
   },
@@ -43,7 +43,7 @@ export const journeys: {
     step: "04",
     title: "Develop your channel",
     description: "Identify, recruit and activate commercial partners.",
-    service: "asean-channel-development",
+    service: "asia-pacific-channel-development",
     cta: "Channel Development",
     icon: "network",
   },
@@ -71,7 +71,7 @@ export const processStages: {
     number: "03",
     name: "Develop",
     description: "Build a focused go-to-market strategy and target pipeline.",
-    deliverables: ["ASEAN go-to-market plan", "Prioritised target-account list", "Regionally adapted messaging"],
+    deliverables: ["Regional go-to-market plan", "Prioritised target-account list", "Regionally adapted messaging"],
   },
   {
     number: "04",
@@ -211,7 +211,7 @@ export const alternativesComparison = {
     "Hiring a regional sales director",
     "Appointing a distributor only",
     "Appointment-setting agency",
-    "ASEAN Technology Partners",
+    "Asia Technology Partners",
   ],
   rows: [
     {
@@ -261,11 +261,11 @@ export const operatingModel = {
       detail: "Product, pricing, technical validation, implementation and support",
     },
     atp: {
-      title: "ASEAN Technology Partners",
+      title: "Asia Technology Partners",
       detail: "Regional strategy, demand generation, opportunity management and partner development",
     },
     customers: {
-      title: "ASEAN enterprise customers",
+      title: "Asia-Pacific enterprise customers",
       detail: "CIOs, CTOs, CISOs, platform and engineering leaders, procurement",
     },
     partners: {
@@ -311,12 +311,12 @@ export const generalFaqs: Faq[] = [
   {
     question: "What types of technology companies do you work with?",
     answer:
-      "International enterprise technology vendors with a commercially validated product, established customers in their home markets and ambitions in Southeast Asia — typically in AI infrastructure, cybersecurity and DevSecOps, cloud-native infrastructure, DevOps and platform engineering, observability, data infrastructure and cloud cost optimisation. We are set up for vendors headquartered in the United States, Europe, Israel, Australia and other markets. Product maturity and regional ambition matter more than headquarters location.",
+      "International enterprise technology vendors with a commercially validated product, established customers in their home markets and ambitions in Asia-Pacific — typically in AI infrastructure, cybersecurity and DevSecOps, cloud-native infrastructure, DevOps and platform engineering, observability, data infrastructure and cloud cost optimisation. We are set up for vendors headquartered in the United States, Europe, Israel, Australia and other markets. Product maturity and regional ambition matter more than headquarters location.",
   },
   {
-    question: "Can you help companies that already have an Asia presence?",
+    question: "Can you help companies that already have an Asia-Pacific presence?",
     answer:
-      "Yes. Many vendors have an Asia–Pacific team based in Australia, Japan or India, or a few customers in Southeast Asia, but little active coverage of the region itself. We can add dedicated Southeast Asia coverage, follow up inbound demand, develop existing accounts and work with your current distributors or resellers.",
+      "Yes. Many vendors have a team in Sydney, Tokyo or Bengaluru, or a few customers in the region, but little dedicated coverage of Singapore and Southeast Asia. We can add that coverage, follow up inbound demand, develop existing accounts and work with your current distributors or resellers.",
   },
   {
     question: "Do we need to establish a Singapore office first?",
@@ -339,9 +339,9 @@ export const generalFaqs: Faq[] = [
       "No. Technical validation, solution architecture, deployment, implementation and ongoing support remain with your team or your appointed technical partners. We coordinate these resources during the sales cycle and can help you identify capable regional implementation partners.",
   },
   {
-    question: "Which Southeast Asian markets do you focus on?",
+    question: "Which markets do you cover?",
     answer:
-      "Our initial priority markets are Singapore, Malaysia, Indonesia, Thailand, Vietnam and the Philippines. We are based in Singapore and engage across these markets as each engagement requires; we do not maintain offices in each country. Which markets to prioritise first depends on your product, customer profile, commercial maturity and objectives.",
+      "We are based in Singapore, and our initial operational focus is Singapore and Southeast Asia: Malaysia, Indonesia, Thailand, Vietnam and the Philippines. We take on selective opportunities in Australia, New Zealand, India, Hong Kong and Taiwan, case by case. Japan and South Korea are potential partner-led markets rather than current coverage. We do not maintain offices or staff outside Singapore.",
   },
   {
     question: "How are engagements structured?",
@@ -351,7 +351,7 @@ export const generalFaqs: Faq[] = [
   {
     question: "How do we get started?",
     answer:
-      "Book a complimentary introductory call. We will talk through your product, current traction and regional ambitions, and give you a candid view of whether and how we can help. Many vendors then start with the 90-day ASEAN Market Launch Programme; others go straight to one of the core services.",
+      "Book a complimentary introductory call. We will talk through your product, current traction and regional ambitions, and give you a candid view of whether and how we can help. Many vendors then start with the 90-day APAC Market Launch Programme; others go straight to one of the core services.",
   },
 ];
 

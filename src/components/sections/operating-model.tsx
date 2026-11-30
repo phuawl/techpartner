@@ -78,9 +78,9 @@ function DesktopDiagram() {
     >
       <title id="opmodel-svg-title">Operating model diagram</title>
       <desc id="opmodel-svg-desc">
-        The international technology vendor provides product, pricing and approvals to ASEAN Technology Partners, which
-        returns pipeline, forecasts and market feedback. ASEAN Technology Partners leads demand generation and
-        opportunity management with ASEAN enterprise customers, and recruits and activates regional partners, who
+        The international technology vendor provides product, pricing and approvals to Asia Technology Partners, which
+        returns pipeline, forecasts and market feedback. Asia Technology Partners leads demand generation and
+        opportunity management with Asia-Pacific enterprise customers, and recruits and activates regional partners, who
         provide local procurement and delivery to customers. Technical validation, demonstrations, proofs of concept and
         implementation remain with the vendor or its appointed technical partners.
       </desc>
@@ -127,7 +127,7 @@ function DesktopDiagram() {
         x={470}
         y={180}
         tag="REGIONAL EXTENSION"
-        title={["ASEAN Technology", "Partners"]}
+        title={["Asia Technology", "Partners"]}
         detail={["Strategy, demand generation,", "opportunities and partners"]}
         emphasis
       />
@@ -135,7 +135,7 @@ function DesktopDiagram() {
         x={910}
         y={30}
         tag="BUYERS"
-        title={["ASEAN enterprise", "customers"]}
+        title={["Asia-Pacific enterprise", "customers"]}
         detail={["CIOs, CTOs, CISOs, platform", "leaders and procurement"]}
       />
       <DiagramBox

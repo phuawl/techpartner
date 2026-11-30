@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { preload } from "react-dom";
-import { MAP_AXIS, MAP_HEIGHT, MAP_HUBS, MAP_WIDTH } from "./sea-map-data";
+import { MAP_AXIS, MAP_HEIGHT, MAP_MARKETS, MAP_WIDTH, type MapMarket } from "./apac-map-data";
 
 type Point = { x: number; y: number };
 
@@ -19,59 +19,108 @@ function arc(from: Point, to: Point, bend = 0.22) {
   }
   const cx = mx + nx * len * bend;
   const cy = my + ny * len * bend;
-  return { d: `M${from.x},${from.y} Q${cx.toFixed(1)},${cy.toFixed(1)} ${to.x},${to.y}`, length: Math.round(len * 1.12) };
+  return { d: `M${from.x},${from.y} Q${cx.toFixed(1)},${cy.toFixed(1)} ${to.x},${to.y}`, length: Math.round(len * 1.15) };
 }
 
-const LABELS: Record<string, { dx: number; dy: number; anchor: "start" | "middle" | "end"; name: string }> = {
-  SG: { dx: 16, dy: 30, anchor: "start", name: "Singapore" },
-  MY: { dx: -16, dy: -10, anchor: "end", name: "Malaysia" },
-  ID: { dx: 0, dy: 34, anchor: "middle", name: "Indonesia" },
-  TH: { dx: -16, dy: -8, anchor: "end", name: "Thailand" },
-  VN: { dx: 18, dy: 6, anchor: "start", name: "Vietnam" },
-  PH: { dx: 18, dy: 6, anchor: "start", name: "Philippines" },
+type LabelPos = { dx: number; dy: number; anchor: "start" | "middle" | "end" };
+const LABELS: Record<string, LabelPos> = {
+  SG: { dx: 16, dy: 34, anchor: "start" },
+  MY: { dx: -14, dy: -10, anchor: "end" },
+  ID: { dx: 2, dy: 32, anchor: "middle" },
+  TH: { dx: -14, dy: -6, anchor: "end" },
+  VN: { dx: 16, dy: 5, anchor: "start" },
+  PH: { dx: 14, dy: 5, anchor: "start" },
+  AU: { dx: 0, dy: -18, anchor: "middle" },
+  NZ: { dx: 0, dy: -18, anchor: "end" },
+  IN: { dx: 0, dy: -16, anchor: "middle" },
+  HK: { dx: -12, dy: -8, anchor: "end" },
+  TW: { dx: 12, dy: 5, anchor: "start" },
+  JP: { dx: 0, dy: -16, anchor: "middle" },
+  KR: { dx: -10, dy: -4, anchor: "end" },
 };
 
-/** Where international vendors come from — drawn as routes into the Singapore hub. */
+/** Which markets carry a text label on the hero (kept small for legibility on phones). */
+const LABELLED = new Set(["SG", "MY", "ID", "TH", "VN", "PH", "AU", "IN", "HK", "JP"]);
+
 const ORIGINS = [
-  { label: "Europe · Israel", from: { x: -10, y: 70 }, text: { x: 20, y: 52 }, anchor: "start" as const },
-  { label: "North America", from: { x: 1010, y: 320 }, text: { x: 980, y: 302 }, anchor: "end" as const },
-  { label: "Australia · NZ", from: { x: 940, y: 760 }, text: { x: 980, y: 722 }, anchor: "end" as const },
+  { label: "EUROPE · ISRAEL", from: { x: -10, y: 60 }, text: { x: 18, y: 44 }, anchor: "start" as const },
+  { label: "NORTH AMERICA", from: { x: 1010, y: 430 }, text: { x: 982, y: 414 }, anchor: "end" as const },
 ];
 
+type Kind = "focus" | "selective" | "partner";
+
 /**
- * Hero visual: an accurate Southeast Asia base map (Natural Earth data) with
- * routes from international markets into a Singapore hub and out to the five
- * other priority markets. Purely decorative; the text alternative is provided
- * by the surrounding copy.
+ * Hero visual: an Asia-Pacific base map (Natural Earth data) with a Singapore
+ * hub, solid routes to the initial-focus markets, faint dashed routes to
+ * selective markets and no routes to partner-led future markets. Decorative;
+ * the surrounding copy provides the text alternative.
  */
 export function HeroNetworkMap({ className }: { className?: string }) {
   // The base map is the largest above-the-fold element on mobile: fetch it early.
-  preload("/geo/sea-base-dark.svg", { as: "image", fetchPriority: "high" });
-  const hub = MAP_HUBS.find((h) => h.code === "SG")!;
-  const spokes = MAP_HUBS.filter((h) => h.code !== "SG");
+  preload("/geo/apac-base-dark.svg", { as: "image", fetchPriority: "high" });
+  const hub = MAP_MARKETS.find((m) => m.code === "SG")!;
+  const focus = MAP_MARKETS.filter((m) => m.tier === "focus" && m.code !== "SG");
+  const selective = MAP_MARKETS.filter((m) => m.tier === "selective");
+  const partner = MAP_MARKETS.filter((m) => m.tier === "partner");
+
+  const marker = (m: MapMarket, kind: Kind) => {
+    const l = LABELS[m.code];
+    return (
+      <g key={m.code}>
+        {kind === "focus" && (
+          <circle cx={m.x} cy={m.y} r="9" fill="#0b192b" stroke="#38beb6" strokeOpacity="0.6" strokeWidth="1.2" />
+        )}
+        {kind === "selective" && (
+          <circle cx={m.x} cy={m.y} r="6.5" fill="#0b192b" stroke="#38beb6" strokeOpacity="0.55" strokeWidth="1" />
+        )}
+        {kind === "partner" && (
+          <circle
+            cx={m.x}
+            cy={m.y}
+            r="6"
+            fill="#0b192b"
+            stroke="#ffffff"
+            strokeOpacity="0.45"
+            strokeWidth="1"
+            strokeDasharray="2 2"
+          />
+        )}
+        <circle cx={m.x} cy={m.y} r={kind === "focus" ? 3.6 : 2.6} fill={kind === "partner" ? "#a9b8c7" : "#ffffff"} />
+        {LABELLED.has(m.code) && (
+          <text
+            x={m.x + l.dx}
+            y={m.y + l.dy}
+            textAnchor={l.anchor}
+            className="font-sans"
+            fontSize={kind === "focus" ? 17 : 15}
+            fontWeight={kind === "focus" ? 600 : 500}
+            fill={kind === "focus" ? "#ffffff" : kind === "selective" ? "#d4dde6" : "#a9b8c7"}
+          >
+            {m.name}
+          </text>
+        )}
+      </g>
+    );
+  };
 
   return (
     <svg
       viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
       className={className}
       role="img"
-      aria-label="Map of Southeast Asia showing routes from Europe, Israel, North America and Australia into Singapore, and from Singapore to Malaysia, Indonesia, Thailand, Vietnam and the Philippines."
+      aria-label="Map of Asia-Pacific centred on Singapore. Singapore and five Southeast Asian markets are the initial operational focus; Australia, New Zealand, India, Hong Kong and Taiwan are selective opportunities; Japan and South Korea are potential partner-led markets."
     >
       <defs>
         <radialGradient id="hero-hub-glow">
           <stop offset="0%" stopColor="#38beb6" stopOpacity="0.45" />
           <stop offset="100%" stopColor="#38beb6" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="hero-inbound" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.55" />
-        </linearGradient>
       </defs>
 
-      <image href="/geo/sea-base-dark.svg" width={MAP_WIDTH} height={MAP_HEIGHT} />
+      <image href="/geo/apac-base-dark.svg" width={MAP_WIDTH} height={MAP_HEIGHT} />
 
       {/* Axis annotations */}
-      <g className="font-mono" fill="#ffffff" fillOpacity="0.32" fontSize="13" letterSpacing="1.5">
+      <g className="font-mono" fill="#ffffff" fillOpacity="0.3" fontSize="13" letterSpacing="1.5">
         <line
           x1="0"
           x2={MAP_WIDTH}
@@ -84,26 +133,24 @@ export function HeroNetworkMap({ className }: { className?: string }) {
         <text x={MAP_WIDTH - 12} y={MAP_AXIS.equatorY - 8} textAnchor="end">
           0° EQUATOR
         </text>
-        {MAP_AXIS.meridians
-          .filter((m) => m.lon % 10 === 0)
-          .map((m) => (
-            <text key={m.lon} x={m.x + 6} y={MAP_HEIGHT - 12}>
-              {m.lon}°E
-            </text>
-          ))}
+        {MAP_AXIS.meridians.map((m) => (
+          <text key={m.lon} x={m.x + 6} y={MAP_HEIGHT - 12}>
+            {m.lon}°E
+          </text>
+        ))}
       </g>
 
       {/* Inbound routes from vendor home markets */}
       <g fill="none" strokeLinecap="round">
         {ORIGINS.map((o, i) => {
-          const a = arc(o.from, hub, 0.18);
+          const a = arc(o.from, hub, 0.16);
           return (
             <g key={o.label}>
-              <path d={a.d} stroke="#ffffff" strokeOpacity="0.14" strokeWidth="1.2" />
+              <path d={a.d} stroke="#ffffff" strokeOpacity="0.12" strokeWidth="1.2" />
               <path
                 d={a.d}
                 stroke="#ffffff"
-                strokeOpacity="0.55"
+                strokeOpacity="0.5"
                 strokeWidth="1.4"
                 className="route-flow"
                 style={{ animationDelay: `${i * 0.6}s` }}
@@ -112,57 +159,48 @@ export function HeroNetworkMap({ className }: { className?: string }) {
           );
         })}
       </g>
-      <g className="font-mono" fontSize="14" letterSpacing="1.8" fill="#ffffff" fillOpacity="0.6">
+      <g className="font-mono" fontSize="14" letterSpacing="1.8" fill="#ffffff" fillOpacity="0.55">
         {ORIGINS.map((o) => (
           <text key={o.label} x={o.text.x} y={o.text.y} textAnchor={o.anchor}>
-            {o.label.toUpperCase()}
+            {o.label}
           </text>
         ))}
       </g>
 
-      {/* Regional routes from the Singapore hub */}
+      {/* Selective routes: faint, dashed */}
       <g fill="none" strokeLinecap="round">
-        {spokes.map((s, i) => {
-          const a = arc(hub, s, s.code === "MY" ? 0.5 : 0.2);
+        {selective.map((s) => {
+          const a = arc(hub, s, s.code === "NZ" ? 0.1 : 0.2);
           return (
-            <g key={s.code}>
-              <path
-                d={a.d}
-                stroke="#38beb6"
-                strokeOpacity="0.85"
-                strokeWidth="1.6"
-                className="route-draw"
-                style={{ "--len": a.length, animationDelay: `${0.3 + i * 0.12}s` } as CSSProperties}
-              />
-            </g>
+            <path key={s.code} d={a.d} stroke="#38beb6" strokeOpacity="0.38" strokeWidth="1.2" strokeDasharray="4 6" />
           );
         })}
       </g>
 
-      {/* Market nodes */}
-      {spokes.map((s) => {
-        const l = LABELS[s.code];
-        return (
-          <g key={s.code}>
-            <circle cx={s.x} cy={s.y} r="9" fill="#0b192b" stroke="#38beb6" strokeOpacity="0.6" strokeWidth="1.2" />
-            <circle cx={s.x} cy={s.y} r="3.6" fill="#ffffff" />
-            <text
-              x={s.x + l.dx}
-              y={s.y + l.dy}
-              textAnchor={l.anchor}
-              className="font-sans"
-              fontSize="17"
-              fontWeight="600"
-              fill="#ffffff"
-            >
-              {l.name}
-            </text>
-          </g>
-        );
-      })}
+      {/* Initial-focus routes: solid, drawn in */}
+      <g fill="none" strokeLinecap="round">
+        {focus.map((s, i) => {
+          const a = arc(hub, s, s.code === "MY" ? 0.5 : 0.2);
+          return (
+            <path
+              key={s.code}
+              d={a.d}
+              stroke="#38beb6"
+              strokeOpacity="0.9"
+              strokeWidth="1.7"
+              className="route-draw"
+              style={{ "--len": a.length, animationDelay: `${0.3 + i * 0.12}s` } as CSSProperties}
+            />
+          );
+        })}
+      </g>
+
+      {partner.map((m) => marker(m, "partner"))}
+      {selective.map((m) => marker(m, "selective"))}
+      {focus.map((m) => marker(m, "focus"))}
 
       {/* Singapore hub */}
-      <circle cx={hub.x} cy={hub.y} r="60" fill="url(#hero-hub-glow)" />
+      <circle cx={hub.x} cy={hub.y} r="64" fill="url(#hero-hub-glow)" />
       <circle cx={hub.x} cy={hub.y} r="8" fill="#38beb6" className="node-pulse" />
       <circle cx={hub.x} cy={hub.y} r="12" fill="#0b192b" stroke="#38beb6" strokeWidth="2" />
       <circle cx={hub.x} cy={hub.y} r="5.5" fill="#38beb6" />
@@ -170,7 +208,7 @@ export function HeroNetworkMap({ className }: { className?: string }) {
         x={hub.x + LABELS.SG.dx}
         y={hub.y + LABELS.SG.dy}
         className="font-sans"
-        fontSize="18"
+        fontSize="19"
         fontWeight="700"
         fill="#38beb6"
       >
@@ -185,7 +223,7 @@ export function HeroNetworkMap({ className }: { className?: string }) {
         fill="#ffffff"
         fillOpacity="0.55"
       >
-        HQ · 1.35°N 103.82°E
+        BASE · 1.35°N 103.82°E
       </text>
     </svg>
   );

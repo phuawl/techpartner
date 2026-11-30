@@ -1,10 +1,38 @@
 /**
- * Initial priority markets. These are target markets — not locations where
- * the company maintains offices or dedicated personnel. Descriptions are
- * general commercial observations, not statistical claims.
+ * Asia-Pacific market coverage, in three tiers. These are target markets —
+ * not places where the company maintains offices, staff, established
+ * commercial relationships or implementation partners. The company operates
+ * from Singapore. Descriptions are general commercial observations, not
+ * statistical claims. Keep tiers in sync with scripts/generate-apac-map.mjs.
  */
+export type MarketTier = "focus" | "selective" | "partner";
+
+export const tiers: Record<MarketTier, { name: string; short: string; description: string; model: string }> = {
+  focus: {
+    name: "Initial operational focus",
+    short: "Initial focus",
+    description: "Singapore and five Southeast Asian markets, where we engage directly and most of our time is spent.",
+    model: "Direct engagement from Singapore, with regional partners where buyers expect them.",
+  },
+  selective: {
+    name: "Selective opportunities",
+    short: "Selective",
+    description:
+      "Markets we take on case by case — usually where a client's target accounts, existing customers or partners make it worthwhile.",
+    model: "Account-specific direct engagement or partner-led development, agreed per engagement.",
+  },
+  partner: {
+    name: "Potential partner-led expansion",
+    short: "Partner-led, future",
+    description:
+      "Large, sophisticated markets where language, business practice and established partner ecosystems make a partner-led route the realistic one.",
+    model: "Not currently covered. A possible future route, through partners rather than direct selling.",
+  },
+};
+
 export type Market = {
   code: "SG" | "MY" | "ID" | "TH" | "VN" | "PH";
+  tier: "focus";
   slug: string;
   name: string;
   hub: string;
@@ -17,12 +45,13 @@ export type Market = {
 export const markets: Market[] = [
   {
     code: "SG",
+    tier: "focus",
     slug: "singapore",
     name: "Singapore",
     hub: "Singapore",
-    role: "Regional hub and our home base",
+    role: "Our base and the regional hub",
     summary:
-      "Many multinational companies run Asia–Pacific or Southeast Asia operations from Singapore, so regional buying decisions and budgets are often influenced here. A technically sophisticated market and, for many vendors, the natural first step.",
+      "Many multinational companies run Asia-Pacific or Southeast Asia operations from Singapore, so regional buying decisions and budgets are often influenced here. A technically sophisticated market and, for many vendors, the natural first step.",
     buyers: [
       "Banks, insurers and other financial institutions",
       "Government and government-linked organisations",
@@ -38,6 +67,7 @@ export const markets: Market[] = [
   },
   {
     code: "MY",
+    tier: "focus",
     slug: "malaysia",
     name: "Malaysia",
     hub: "Kuala Lumpur",
@@ -59,6 +89,7 @@ export const markets: Market[] = [
   },
   {
     code: "ID",
+    tier: "focus",
     slug: "indonesia",
     name: "Indonesia",
     hub: "Jakarta",
@@ -80,6 +111,7 @@ export const markets: Market[] = [
   },
   {
     code: "TH",
+    tier: "focus",
     slug: "thailand",
     name: "Thailand",
     hub: "Bangkok",
@@ -101,6 +133,7 @@ export const markets: Market[] = [
   },
   {
     code: "VN",
+    tier: "focus",
     slug: "vietnam",
     name: "Vietnam",
     hub: "Ho Chi Minh City",
@@ -122,6 +155,7 @@ export const markets: Market[] = [
   },
   {
     code: "PH",
+    tier: "focus",
     slug: "philippines",
     name: "Philippines",
     hub: "Manila",
@@ -140,6 +174,99 @@ export const markets: Market[] = [
       "Large conglomerates are influential buyers across several industries.",
       "Island geography can affect delivery and support models, making partner capability important.",
     ],
+  },
+];
+
+/** Selective-opportunity markets: shorter profiles. */
+export type SelectiveMarket = {
+  code: "AU" | "NZ" | "IN" | "HK" | "TW";
+  tier: "selective";
+  slug: string;
+  name: string;
+  hub: string;
+  summary: string;
+  whenItFits: string;
+};
+
+export const selectiveMarkets: SelectiveMarket[] = [
+  {
+    code: "AU",
+    tier: "selective",
+    slug: "australia",
+    name: "Australia",
+    hub: "Sydney and Melbourne",
+    summary:
+      "A mature enterprise market with sophisticated security, cloud and data buyers and a strong integrator ecosystem. Many vendors already cover it from a local Asia-Pacific team.",
+    whenItFits:
+      "Where a vendor's Australian team needs support on specific regional accounts, or where Singapore-based coverage complements an existing ANZ presence.",
+  },
+  {
+    code: "NZ",
+    tier: "selective",
+    slug: "new-zealand",
+    name: "New Zealand",
+    hub: "Auckland and Wellington",
+    summary:
+      "A smaller, well-connected enterprise and public-sector market, frequently addressed alongside Australia through trans-Tasman partners.",
+    whenItFits: "Usually partner-led, as part of a wider ANZ plan rather than a standalone direct effort.",
+  },
+  {
+    code: "IN",
+    tier: "selective",
+    slug: "india",
+    name: "India",
+    hub: "Mumbai and Bengaluru",
+    summary:
+      "A large, diverse market with major banks, IT services firms, digital-native companies and global capability centres of multinational enterprises. Price expectations and buying processes vary widely.",
+    whenItFits:
+      "Where target accounts are clearly defined — for example global capability centres of existing customers — or through partners with established Indian coverage.",
+  },
+  {
+    code: "HK",
+    tier: "selective",
+    slug: "hong-kong",
+    name: "Hong Kong",
+    hub: "Hong Kong",
+    summary:
+      "An international financial centre with banks, insurers, asset managers and regional headquarters, where sector regulation shapes technology risk requirements.",
+    whenItFits:
+      "For financial-services and regional-headquarters accounts, often in coordination with a vendor's wider Greater China approach.",
+  },
+  {
+    code: "TW",
+    tier: "selective",
+    slug: "taiwan",
+    name: "Taiwan",
+    hub: "Taipei and Hsinchu",
+    summary:
+      "An advanced manufacturing and semiconductor economy with demand for security, data and infrastructure software. Mandarin-language engagement and local partners are typically important.",
+    whenItFits: "Mostly partner-led, or direct for specific manufacturing and technology accounts.",
+  },
+];
+
+/** Potential partner-led expansion markets — not currently covered. */
+export const partnerLedMarkets = [
+  { code: "JP", name: "Japan" },
+  { code: "KR", name: "South Korea" },
+] as const;
+
+/** How the Singapore-based regional model works. */
+export const commercialModel = [
+  {
+    title: "Singapore base",
+    body: "The founder operates from Singapore — a hub where many multinational companies run regional operations and where regional buying decisions are often influenced. There are no offices or staff elsewhere.",
+  },
+  {
+    title: "Direct market development",
+    body: "Where target accounts are concentrated and deal sizes justify it, we engage enterprise buyers directly: outreach, meetings, opportunity management and negotiation, travelling where needed.",
+  },
+  {
+    title: "Partner-led market development",
+    body: "Where buyers expect to purchase locally, or language, regulation and procurement favour local firms, we recruit and work through resellers, distributors and system integrators.",
+  },
+  {
+    title: "Chosen per vendor",
+    body: "The mix depends on your technology, target customers and commercial objectives. Most engagements start with Singapore and one or two other markets, then extend as evidence builds.",
   },
 ];
 

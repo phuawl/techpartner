@@ -1,5 +1,5 @@
 {
-  "name": "asean-technology-partners",
+  "name": "asia-technology-partners",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run build",
-    "generate:map": "node scripts/generate-sea-map.mjs"
+    "generate:map": "node scripts/generate-apac-map.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",
@@ -36,7 +36,7 @@
     "typescript": "^5",
     "world-atlas": "^2.0.2"
   },
-  "description": "Corporate website for ASEAN Technology Partners (Next.js, TypeScript, Tailwind CSS)",
+  "description": "Corporate website for Asia Technology Partners (Next.js, TypeScript, Tailwind CSS)",
   "engines": {
     "node": ">=20.9.0"
   }

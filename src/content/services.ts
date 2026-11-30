@@ -1,9 +1,9 @@
 import type { IconName } from "@/components/ui/icon";
 
 export type ServiceSlug =
-  | "asean-market-validation"
-  | "fractional-asean-sales-leadership"
-  | "asean-channel-development";
+  | "asia-pacific-market-validation"
+  | "fractional-apac-sales-leadership"
+  | "asia-pacific-channel-development";
 
 export type Faq = { question: string; answer: string };
 
@@ -36,14 +36,14 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "asean-market-validation",
-    name: "ASEAN Market Validation",
+    slug: "asia-pacific-market-validation",
+    name: "Asia-Pacific Market Validation",
     shortName: "Market Validation",
     flagship: false,
     icon: "telescope",
     headline: "Validate the opportunity before committing to the market.",
     summary:
-      "An evidence-led assessment of whether — and where — your product can build a commercially viable business in Southeast Asia, before you commit headcount or budget.",
+      "An evidence-led assessment of whether — and where — your product can build a commercially viable business in Asia-Pacific, and which market to enter first, before you commit headcount or budget.",
     outcome:
       "A clear go / no-go view, prioritised markets and accounts, and a go-to-market recommendation grounded in real buyer feedback.",
     highlights: [
@@ -51,15 +51,15 @@ export const services: Service[] = [
       "Named target accounts and channel ecosystem map",
       "Direct feedback from buyers and potential partners",
     ],
-    metaTitle: "ASEAN Market Validation for Technology Companies",
+    metaTitle: "Asia-Pacific Market Validation for Enterprise Technology Companies",
     metaDescription:
-      "Validate Southeast Asian demand for your enterprise software before committing resources. Market assessment, ICP refinement, target accounts, channel mapping and a recommended ASEAN go-to-market strategy.",
+      "Validate Asia-Pacific demand for your enterprise software before committing resources: market prioritisation, ICP refinement, target accounts, channel mapping and a recommended go-to-market plan, starting with Singapore and Southeast Asia.",
     intro: [
-      "Southeast Asia is often presented as a single opportunity. In practice it is a set of distinct markets with different buyers, procurement norms, partner ecosystems and price expectations. A product that sells well to regional headquarters in Singapore may face a very different conversation in Jakarta or Ho Chi Minh City.",
+      "Asia-Pacific is often presented as a single opportunity. In practice it is a collection of very different markets — buyers, languages, procurement norms, partner ecosystems and price expectations change from one to the next. A product that sells well to regional headquarters in Singapore may face a very different conversation in Jakarta, Mumbai or Sydney.",
       "Market Validation gives your leadership team a commercially grounded view of the opportunity before you commit to hiring, partner agreements or a local entity. We combine structured desk research with direct conversations with potential buyers and partners, so the conclusions reflect how the market responds to your proposition — not only what published reports say about the region.",
     ],
     forYouIf: [
-      "You are considering Southeast Asia but have not decided whether it deserves budget in the next planning cycle.",
+      "You are considering Asia-Pacific but have not decided which market deserves budget first.",
       "You receive occasional inbound interest from the region and want to know whether it reflects a real pattern of demand.",
       "Your board or leadership team wants evidence before approving regional hiring.",
       "You need to decide which one or two markets to prioritise first.",
@@ -102,7 +102,7 @@ export const services: Service[] = [
           "Structured discovery conversations with a sample of target buyers and potential partners to test the problem, the proposition, pricing expectations and the buying process.",
       },
       {
-        title: "Recommended ASEAN go-to-market strategy",
+        title: "Recommended go-to-market strategy",
         description:
           "A practical recommendation: whether to proceed, which markets to prioritise, direct versus partner-led motion, sequencing, and the resources needed for a credible first twelve months.",
       },
@@ -113,7 +113,7 @@ export const services: Service[] = [
       "Prioritised target-account list for priority markets",
       "Competitive landscape and channel ecosystem maps",
       "Summary of buyer and partner feedback, anonymised where requested",
-      "Recommended twelve-month ASEAN go-to-market plan with resourcing options",
+      "Recommended twelve-month go-to-market plan, with market sequencing and resourcing options",
       "Leadership read-out session",
     ],
     phases: [
@@ -156,7 +156,7 @@ export const services: Service[] = [
       "A clear recommendation with stated confidence and assumptions",
     ],
     engagementModel:
-      "Typically a fixed-scope project, scoped by the number of markets and the depth of buyer research. Many vendors use it as the first phase of a Fractional ASEAN Sales Leadership engagement.",
+      "Typically a fixed-scope project, scoped by the number of markets and the depth of buyer research. Many vendors use it as the first phase of a Fractional APAC Sales Leadership engagement.",
     faqs: [
       {
         question: "Is this just a market research report?",
@@ -174,17 +174,17 @@ export const services: Service[] = [
           "Yes. Most vendors assess two to four candidate markets and then prioritise one or two for initial execution. Scope and duration scale with the number of markets.",
       },
     ],
-    related: ["fractional-asean-sales-leadership", "asean-channel-development"],
+    related: ["fractional-apac-sales-leadership", "asia-pacific-channel-development"],
   },
   {
-    slug: "fractional-asean-sales-leadership",
-    name: "Fractional ASEAN Sales Leadership",
+    slug: "fractional-apac-sales-leadership",
+    name: "Fractional APAC Sales Leadership",
     shortName: "Fractional Sales Leadership",
     flagship: true,
     icon: "target",
-    headline: "A senior ASEAN sales leader on your team, without the fixed cost of a regional hire.",
+    headline: "A senior Asia-Pacific sales leader on your team, without the fixed cost of a regional hire.",
     summary:
-      "Founder-led regional sales leadership that operates as an extension of your commercial team — building pipeline, engaging enterprise buyers and managing opportunities through to close.",
+      "Founder-led, Singapore-based sales leadership that operates as an extension of your commercial team — building pipeline, engaging enterprise buyers and managing opportunities through to close.",
     outcome:
       "Active, qualified enterprise pipeline and a working regional sales motion, without the fixed cost and lead time of a permanent regional team.",
     highlights: [
@@ -192,20 +192,20 @@ export const services: Service[] = [
       "Opportunity management through negotiation",
       "Pipeline and forecasts in your CRM",
     ],
-    metaTitle: "Fractional ASEAN Sales Director for Enterprise Software",
+    metaTitle: "Fractional APAC Sales Director for Enterprise Software",
     metaDescription:
-      "Outsourced, founder-led ASEAN sales leadership for enterprise technology vendors. Build Southeast Asian pipeline, engage enterprise buyers and manage opportunities to close — before hiring a permanent regional team.",
+      "Outsourced, founder-led Asia-Pacific sales leadership for enterprise technology vendors, based in Singapore. Build pipeline, engage enterprise buyers and manage opportunities to close — before hiring a permanent regional team.",
     intro: [
       "Hiring a senior regional sales leader is a significant commitment. Recruitment takes time, the cost is fixed from day one, and the new hire must learn your product while building pipeline from nothing. If the market or the hire does not work out, the setback is measured in quarters.",
-      "Fractional ASEAN Sales Leadership gives you an experienced, technically fluent enterprise seller working your territory as part of your commercial organisation. We represent your product to regional buyers, build and qualify pipeline, coordinate your technical team for demonstrations and proofs of concept, and manage opportunities through negotiation — reporting into your sales leadership with the discipline you expect from your own team.",
+      "Fractional APAC Sales Leadership gives you an experienced, technically fluent enterprise seller working your territory as part of your commercial organisation. We represent your product to regional buyers, build and qualify pipeline, coordinate your technical team for demonstrations and proofs of concept, and manage opportunities through negotiation — reporting into your sales leadership with the discipline you expect from your own team.",
       "It is designed to prove or disprove the regional opportunity with real pipeline, and to give you a sound basis for deciding when, where and whom to hire permanently.",
     ],
     forYouIf: [
-      "You have no dedicated sales coverage in Southeast Asia, or coverage stretched across too many territories.",
+      "You have no dedicated sales coverage in Singapore and Southeast Asia, or an Asia-Pacific team stretched across too many territories.",
       "Inbound enquiries from the region are not followed up with the speed or depth they deserve.",
       "You have a handful of regional customers but no one actively building on them.",
       "You want evidence of regional pipeline before committing to a permanent hire or a local entity.",
-      "Your Asia–Pacific leadership is based elsewhere and needs commercial coverage on the ground in Singapore.",
+      "Your Asia-Pacific leadership is based in Sydney, Tokyo or Bengaluru and needs commercial coverage on the ground in Singapore.",
     ],
     scope: [
       {
@@ -327,11 +327,11 @@ export const services: Service[] = [
           "That is a successful outcome. We can help define the role, support recruitment and transition accounts and open opportunities to your new hire in an orderly way.",
       },
     ],
-    related: ["asean-market-validation", "asean-channel-development"],
+    related: ["asia-pacific-market-validation", "asia-pacific-channel-development"],
   },
   {
-    slug: "asean-channel-development",
-    name: "ASEAN Channel Development",
+    slug: "asia-pacific-channel-development",
+    name: "Asia-Pacific Channel Development",
     shortName: "Channel Development",
     flagship: false,
     icon: "network",
@@ -345,11 +345,11 @@ export const services: Service[] = [
       "Partner qualification before signature",
       "Joint account plans and pipeline tracking",
     ],
-    metaTitle: "ASEAN Channel Development for Technology Vendors",
+    metaTitle: "Asia-Pacific Channel Development for Technology Vendors",
     metaDescription:
-      "Southeast Asia channel development for enterprise technology vendors: channel strategy, distributor and reseller identification, system integrator engagement, partner recruitment and joint pipeline development.",
+      "Asia-Pacific channel development for enterprise technology vendors: channel strategy, distributor and reseller identification, system integrator engagement, partner recruitment and joint pipeline development, starting with Southeast Asia.",
     intro: [
-      "In Southeast Asia, many enterprise buyers purchase through local partners, and many deployments depend on regional system integrators. A credible partner ecosystem is often essential. But signing a distributor or reseller is the easy part. The hard part is persuading partners to prioritise your product among the many others in their portfolio.",
+      "Across much of Asia-Pacific, enterprise buyers purchase through local partners, and many deployments depend on regional system integrators — and in some markets a partner-led route is the only realistic one. A credible partner ecosystem is often essential. But signing a distributor or reseller is the easy part. The hard part is persuading partners to prioritise your product among the many others in their portfolio.",
       "We help you design a channel model that complements direct enterprise selling, recruit partners with real customer relationships and relevant capability, and work alongside them on joint pipeline until the partnership is producing opportunities. Where you already have partners, we assess and reactivate those relationships before adding new ones.",
     ],
     forYouIf: [
@@ -447,7 +447,7 @@ export const services: Service[] = [
       "Partner engagement and activity levels",
     ],
     engagementModel:
-      "Typically a defined channel strategy and recruitment phase, followed by an ongoing partner management retainer. Often combined with Fractional ASEAN Sales Leadership so that direct and partner pipeline are managed together.",
+      "Typically a defined channel strategy and recruitment phase, followed by an ongoing partner management retainer. Often combined with Fractional APAC Sales Leadership so that direct and partner pipeline are managed together.",
     faqs: [
       {
         question: "Can you work with our existing distributor?",
@@ -465,7 +465,7 @@ export const services: Service[] = [
           "Usually fewer than vendors expect. A small number of committed, enabled partners with joint account plans tends to outperform a long list of passive agreements. The right number depends on market coverage and delivery requirements.",
       },
     ],
-    related: ["fractional-asean-sales-leadership", "asean-market-validation"],
+    related: ["fractional-apac-sales-leadership", "asia-pacific-market-validation"],
   },
 ];
 
@@ -497,7 +497,7 @@ export const hireVsFractional = [
   {
     dimension: "Regional knowledge",
     hire: "Depends on the individual hired",
-    fractional: "Singapore-based and Southeast Asia-focused from day one",
+    fractional: "Singapore-based, with Southeast Asia knowledge from day one",
   },
   {
     dimension: "Technical fluency",

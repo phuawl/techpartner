@@ -1,5 +1,5 @@
 /**
- * ASEAN Technology Intelligence — the editorial taxonomy for Insights.
+ * Asia-Pacific Technology Intelligence — the editorial taxonomy for Insights.
  *
  * Articles reference a topic with `topic: <id>` in their front matter. Topics
  * with no published content are shown as "in development", never with
@@ -26,7 +26,7 @@ export const insightTopics: InsightTopic[] = [
   },
   {
     id: "ai-infrastructure",
-    name: "ASEAN AI infrastructure market",
+    name: "Asia-Pacific AI infrastructure market",
     description: "Moving AI from pilots to production: platforms, cost, governance and data residency.",
   },
   {
@@ -42,7 +42,7 @@ export const insightTopics: InsightTopic[] = [
   {
     id: "country-intelligence",
     name: "Country-level market intelligence",
-    description: "Commercial perspectives on individual Southeast Asian markets.",
+    description: "Commercial perspectives on individual Asia-Pacific markets, starting with Southeast Asia.",
   },
 ];
 

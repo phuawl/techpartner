@@ -35,7 +35,7 @@ const fieldLabels: Record<ContactField, string> = {
   website: "Company website",
   jobTitle: "Job title",
   enquirerType: "I am a",
-  presence: "Current presence in Southeast Asia",
+  presence: "Current presence in Asia-Pacific",
   technology: "Technology category",
 };
 
@@ -276,7 +276,7 @@ export function ContactForm({
           required
           aria-required="true"
           maxLength={MESSAGE_MAX}
-          placeholder="Your product, current traction and what you would like to achieve in Southeast Asia."
+          placeholder="Your product, current traction and what you would like to achieve in Asia-Pacific."
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? id("message-error") : undefined}
           value={values.message}

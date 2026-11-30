@@ -8,9 +8,9 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Insights: ASEAN Technology Intelligence",
+  title: "Insights: Asia-Pacific Technology Intelligence",
   description:
-    "Practical perspectives for enterprise technology vendors on Southeast Asian market entry, regional sales leadership, partner ecosystems and enterprise technology buying in ASEAN.",
+    "Practical perspectives for enterprise technology vendors on Asia-Pacific market entry, regional sales leadership, partner ecosystems and enterprise technology buying, from a Singapore base.",
   path: "/insights",
 });
 
@@ -23,10 +23,10 @@ export default function InsightsPage() {
     <>
       <PageHero
         eyebrow="Insights"
-        title="ASEAN Technology Intelligence."
+        title="Asia-Pacific Technology Intelligence."
         intro={
           <p>
-            Practical perspectives for international enterprise technology vendors on selling into Southeast Asia.
+            Practical perspectives for international enterprise technology vendors on selling into Asia-Pacific.
             Our articles set out strategic observations from enterprise sales practice. We do not publish invented
             statistics, interviews or research findings.
           </p>

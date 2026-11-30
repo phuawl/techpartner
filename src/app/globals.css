@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   ASEAN Technology Partners — design tokens
+   Design tokens
    ────────────────────────────────────────────────────────────── */
 @theme {
   --color-midnight: #0b192b;
@@ -347,7 +347,14 @@
 .geo-map:has([data-market="ID"]:is(:hover, :focus-visible)) [data-node="ID"] .geo-node-halo,
 .geo-map:has([data-market="TH"]:is(:hover, :focus-visible)) [data-node="TH"] .geo-node-halo,
 .geo-map:has([data-market="VN"]:is(:hover, :focus-visible)) [data-node="VN"] .geo-node-halo,
-.geo-map:has([data-market="PH"]:is(:hover, :focus-visible)) [data-node="PH"] .geo-node-halo {
+.geo-map:has([data-market="PH"]:is(:hover, :focus-visible)) [data-node="PH"] .geo-node-halo,
+.geo-map:has([data-market="AU"]:is(:hover, :focus-visible)) [data-node="AU"] .geo-node-halo,
+.geo-map:has([data-market="NZ"]:is(:hover, :focus-visible)) [data-node="NZ"] .geo-node-halo,
+.geo-map:has([data-market="IN"]:is(:hover, :focus-visible)) [data-node="IN"] .geo-node-halo,
+.geo-map:has([data-market="HK"]:is(:hover, :focus-visible)) [data-node="HK"] .geo-node-halo,
+.geo-map:has([data-market="TW"]:is(:hover, :focus-visible)) [data-node="TW"] .geo-node-halo,
+.geo-map:has([data-market="JP"]:is(:hover, :focus-visible)) [data-node="JP"] .geo-node-halo,
+.geo-map:has([data-market="KR"]:is(:hover, :focus-visible)) [data-node="KR"] .geo-node-halo {
   fill-opacity: 0.35;
 }
 .geo-map:has([data-market="SG"]:is(:hover, :focus-visible)) [data-node="SG"] .geo-node-dot,
@@ -355,6 +362,13 @@
 .geo-map:has([data-market="ID"]:is(:hover, :focus-visible)) [data-node="ID"] .geo-node-dot,
 .geo-map:has([data-market="TH"]:is(:hover, :focus-visible)) [data-node="TH"] .geo-node-dot,
 .geo-map:has([data-market="VN"]:is(:hover, :focus-visible)) [data-node="VN"] .geo-node-dot,
-.geo-map:has([data-market="PH"]:is(:hover, :focus-visible)) [data-node="PH"] .geo-node-dot {
+.geo-map:has([data-market="PH"]:is(:hover, :focus-visible)) [data-node="PH"] .geo-node-dot,
+.geo-map:has([data-market="AU"]:is(:hover, :focus-visible)) [data-node="AU"] .geo-node-dot,
+.geo-map:has([data-market="NZ"]:is(:hover, :focus-visible)) [data-node="NZ"] .geo-node-dot,
+.geo-map:has([data-market="IN"]:is(:hover, :focus-visible)) [data-node="IN"] .geo-node-dot,
+.geo-map:has([data-market="HK"]:is(:hover, :focus-visible)) [data-node="HK"] .geo-node-dot,
+.geo-map:has([data-market="TW"]:is(:hover, :focus-visible)) [data-node="TW"] .geo-node-dot,
+.geo-map:has([data-market="JP"]:is(:hover, :focus-visible)) [data-node="JP"] .geo-node-dot,
+.geo-map:has([data-market="KR"]:is(:hover, :focus-visible)) [data-node="KR"] .geo-node-dot {
   fill: var(--color-teal-ink);
 }

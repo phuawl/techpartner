@@ -11,7 +11,7 @@ import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/co
 export const metadata: Metadata = buildMetadata({
   title: "Technology Focus: AI Infrastructure, Cybersecurity, Cloud-Native & Data",
   description:
-    "We specialise in ASEAN commercial development for AI infrastructure and LLMOps, cybersecurity and DevSecOps, cloud-native infrastructure, DevOps, observability, data infrastructure and cloud cost optimisation vendors.",
+    "We specialise in Asia-Pacific commercial development for AI infrastructure and LLMOps, cybersecurity and DevSecOps, cloud-native infrastructure, DevOps, observability, data infrastructure and cloud cost optimisation vendors.",
   path: "/technology-focus",
 });
 

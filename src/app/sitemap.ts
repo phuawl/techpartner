@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1 },
     { path: "/services", priority: 0.9 },
     { path: "/technology-focus", priority: 0.8 },
-    { path: "/asean-markets", priority: 0.8 },
+    { path: "/asia-pacific-markets", priority: 0.8 },
     { path: "/why-us", priority: 0.7 },
     { path: "/insights", priority: 0.7 },
     { path: "/about", priority: 0.7 },

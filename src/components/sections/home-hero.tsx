@@ -16,21 +16,21 @@ export function HomeHero() {
 
       <Container className="relative">
         <div className="grid items-center gap-y-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-12 lg:gap-x-10 lg:pt-24 lg:pb-24">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <p className="label-mono animate-rise flex items-center gap-3 text-teal">
               <span aria-hidden="true" className="h-px w-6 bg-teal" />
-              Enterprise technology · Southeast Asia
+              Enterprise technology · Asia-Pacific
             </p>
             <h1
               id="hero-title"
-              className="animate-rise mt-7 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.035em] [animation-delay:80ms] sm:text-[3.4rem] xl:text-[3.9rem]"
+              className="animate-rise mt-7 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.035em] [animation-delay:80ms] sm:text-[3.4rem] xl:text-[3.6rem]"
             >
-              Build your ASEAN revenue engine.{" "}
-              <span className="text-teal">Before building your ASEAN office.</span>
+              Build your Asia‑Pacific revenue engine.{" "}
+              <span className="text-teal">Before building your regional office.</span>
             </h1>
             <p className="animate-rise mt-7 max-w-2xl text-lg leading-relaxed text-mist [animation-delay:160ms] sm:text-xl">
-              We help global cybersecurity, cloud infrastructure, DevOps and AI software companies win enterprise
-              customers and build sales channels across Southeast Asia.
+              We help global cybersecurity, cloud infrastructure, DevOps and AI software companies enter new
+              markets, win enterprise customers and build sales channels across Asia-Pacific.
             </p>
             <ul
               aria-label="At a glance"
@@ -53,8 +53,25 @@ export function HomeHero() {
             </div>
           </div>
 
-          <div className="relative lg:col-span-5 lg:-mr-6">
+          <div className="relative lg:col-span-6 lg:-mr-6">
             <HeroNetworkMap className="h-auto w-full" />
+            <ul
+              aria-label="Map legend"
+              className="mt-3 grid gap-x-5 gap-y-2 font-mono text-[0.6875rem] tracking-[0.1em] text-white/70 uppercase sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3"
+            >
+              <li className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-[1.5px] border-teal bg-midnight" />
+                Initial focus
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="size-3 shrink-0 rounded-full border border-teal/50 bg-midnight" />
+                Selective
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="size-3 shrink-0 rounded-full border border-dashed border-white/50 bg-midnight" />
+                Partner-led, future
+              </li>
+            </ul>
           </div>
         </div>
       </Container>

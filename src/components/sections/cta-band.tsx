@@ -18,7 +18,7 @@ const partnerPoints = [
 ];
 
 export function CtaBand({
-  title = "Ready to build your Southeast Asian business?",
+  title = "Ready to build your Asia-Pacific business?",
   body = "Tell us about your technology and regional ambitions. We will give you a candid view of the opportunity — and whether we are the right partner to pursue it.",
   primary = primaryCta,
   secondary = enquiryCta,

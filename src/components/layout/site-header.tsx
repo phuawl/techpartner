@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { mainNav, primaryCta, type NavItem } from "@/content/navigation";
 import { buttonClasses } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
@@ -34,7 +35,7 @@ export function SiteHeader() {
         className="absolute inset-0 -z-10 bg-midnight/95 backdrop-blur supports-[backdrop-filter]:bg-midnight/85"
       />
       <div className="mx-auto flex h-[72px] w-full max-w-[1320px] items-center justify-between gap-5 px-5 sm:px-8 xl:px-6">
-        <Link href="/" className="rounded-sm" aria-label="ASEAN Technology Partners — home">
+        <Link href="/" className="rounded-sm" aria-label={`${siteConfig.name} — home`}>
           <Logo />
         </Link>
 

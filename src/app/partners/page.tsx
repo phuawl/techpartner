@@ -9,7 +9,7 @@ import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/co
 export const metadata: Metadata = buildMetadata({
   title: "For Regional Technology Partners: Resellers, Distributors & System Integrators",
   description:
-    "ASEAN Technology Partners works with Southeast Asian resellers, distributors, system integrators, MSPs and specialist consultancies as commercial and implementation partners for international enterprise technology vendors.",
+    "Asia Technology Partners works with Asia-Pacific resellers, distributors, system integrators, MSPs and specialist consultancies as commercial and implementation partners for international enterprise technology vendors.",
   path: "/partners",
 });
 
@@ -36,7 +36,7 @@ export default function PartnersPage() {
         title="Partners in delivery, not competitors for the deal."
         intro={
           <p>
-            Many Southeast Asian enterprises buy and deploy technology through local partners. We see resellers,
+            Many Asia-Pacific enterprises buy and deploy technology through local partners. We see resellers,
             distributors, system integrators and service providers as essential to every vendor we work with — and we
             aim to bring them real opportunities, not just new line cards.
           </p>
@@ -102,7 +102,7 @@ export default function PartnersPage() {
       </Section>
 
       <CtaBand
-        title="Building a specialist practice in Southeast Asia?"
+        title="Building a specialist practice in Asia-Pacific?"
         body="Tell us about your customers, capabilities and the categories you focus on. We will be in touch when there is a relevant vendor opportunity."
         primary={{ label: "Register your interest", href: "/contact#enquiry" }}
         secondary={null}

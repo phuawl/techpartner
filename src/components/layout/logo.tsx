@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 /**
@@ -36,6 +37,9 @@ export function LogoMark({ dark = true, className }: { dark?: boolean; className
   );
 }
 
+const [brandFirst, ...brandRestWords] = siteConfig.name.split(" ");
+const brandRest = brandRestWords.join(" ");
+
 export function Logo({ dark = true, className }: { dark?: boolean; className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
@@ -46,8 +50,8 @@ export function Logo({ dark = true, className }: { dark?: boolean; className?: s
           dark ? "text-white" : "text-midnight",
         )}
       >
-        <span className="font-extrabold tracking-[0.02em]">ASEAN</span>{" "}
-        <span className={cn("font-medium", dark ? "text-white/85" : "text-ink")}>Technology Partners</span>
+        <span className="font-extrabold tracking-[0.02em]">{brandFirst}</span>{" "}
+        <span className={cn("font-medium", dark ? "text-white/85" : "text-ink")}>{brandRest}</span>
       </span>
     </span>
   );

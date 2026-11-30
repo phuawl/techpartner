@@ -13,7 +13,7 @@ export function JourneysSection() {
         <SectionHeading
           id="journeys-title"
           eyebrow="Your starting point"
-          title="Where are you in your ASEAN growth journey?"
+          title="Where are you in your Asia-Pacific growth journey?"
         />
         <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {journeys.map((j) => (

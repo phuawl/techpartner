@@ -5,7 +5,7 @@ import { env } from "@/config/site";
  *
  * Everything here describes the founder's INDIVIDUAL professional experience.
  * It is not the company's track record, and previous employers are not
- * clients or partners of ASEAN Technology Partners. Employer names are shown
+ * clients or partners of Asia Technology Partners. Employer names are shown
  * as text only — do not add employer logos without permission.
  *
  * Only add facts the founder has confirmed. Optional fields left as null are
@@ -70,7 +70,7 @@ export function founderDisplayName() {
 }
 
 export const employerDisclaimer =
-  "Previous employers are listed to describe the founder's individual experience. They are not clients, partners or references of ASEAN Technology Partners.";
+  "Previous employers are listed to describe the founder's individual experience. They are not clients, partners or references of Asia Technology Partners.";
 
 export function hasCareerPeriods() {
   return founder.salesCareer.every((c) => Boolean(c.period));

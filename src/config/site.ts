@@ -43,14 +43,20 @@ const site = resolveSiteUrl();
 export const indexingAllowed = site.explicit && env("NEXT_PUBLIC_ALLOW_INDEXING") !== "false";
 
 export const siteConfig = {
-  name: "ASEAN Technology Partners",
-  shortName: "ASEAN Tech Partners",
-  /** Original brand tagline, used in the footer, final call to action and social images. */
-  tagline: "Your technology. Southeast Asia. New growth.",
+  /**
+   * Company name — subject to final approval. Change it here (and the short
+   * name) and it updates across the site, metadata, structured data and
+   * social images. The logo sets the first word in bold.
+   */
+  name: "Asia Technology Partners",
+  shortName: "Asia Tech Partners",
+  /** Brand tagline, used in the footer, final call to action and social images. */
+  tagline: "Your technology. Asia-Pacific. New growth.",
   /** Primary positioning line, used in metadata and structured data. */
-  positioning: "The specialist outsourced ASEAN sales organisation for enterprise infrastructure software.",
+  positioning:
+    "A Singapore-based, specialist enterprise technology sales organisation for international infrastructure software vendors expanding across Asia-Pacific.",
   description:
-    "ASEAN Technology Partners is a Singapore-based, founder-led enterprise technology sales organisation. We help global cybersecurity, cloud infrastructure, DevOps and AI software companies win enterprise customers and build sales channels across Southeast Asia.",
+    "Asia Technology Partners is a Singapore-based, founder-led enterprise technology commercialisation partner. We help global cybersecurity, cloud infrastructure, DevOps and AI software companies enter new markets, win enterprise customers and build sales channels across Asia-Pacific, starting with Southeast Asia.",
   url: site.url,
   locale: "en_SG",
 

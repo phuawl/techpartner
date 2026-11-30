@@ -1,9 +1,9 @@
 import { getService } from "@/content/services";
 import { ogSize, renderOgImage } from "@/lib/og-image";
 
-const service = getService("asean-channel-development")!;
+const service = getService("asia-pacific-channel-development")!;
 
-export const alt = `${service.name} — ASEAN Technology Partners`;
+export const alt = `${service.name} — Asia Technology Partners`;
 export const size = ogSize;
 export const contentType = "image/png";
 

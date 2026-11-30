@@ -63,6 +63,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  /** Permanent redirects from the previous ASEAN-branded URLs. */
+  async redirects() {
+    return [
+      { source: "/asean-markets", destination: "/asia-pacific-markets", permanent: true },
+      { source: "/services/asean-market-validation", destination: "/services/asia-pacific-market-validation", permanent: true },
+      { source: "/services/fractional-asean-sales-leadership", destination: "/services/fractional-apac-sales-leadership", permanent: true },
+      { source: "/services/asean-channel-development", destination: "/services/asia-pacific-channel-development", permanent: true },
+      { source: "/services/asean-market-launch-programme", destination: "/services/apac-market-launch-programme", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
