@@ -59,7 +59,7 @@ export default function TechnologyFocusPage() {
               id="principles-title"
               eyebrow="Why specialisation matters"
               title="Complex products need technically fluent representation."
-              intro="Our founder's background in electrical engineering and software engineering shapes how we sell: with an understanding of how the product works, who uses it and what it replaces."
+              intro="Our leadership's engineering and software background shapes how we sell: with an understanding of how the product works, who uses it and what it replaces."
               className="lg:col-span-5"
             />
             <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:col-span-7">

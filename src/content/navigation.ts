@@ -34,7 +34,7 @@ export const mainNav: NavItem[] = [
       {
         label: "Fractional APAC Sales Leadership",
         href: "/services/fractional-apac-sales-leadership",
-        description: "Founder-led regional selling as an extension of your team.",
+        description: "Dedicated regional sales leadership as an extension of your team.",
       },
       {
         label: "Asia-Pacific Channel Development",

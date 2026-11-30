@@ -21,7 +21,7 @@ export function AdvantagesSection({ detailed = false }: { detailed?: boolean }) 
             className="lg:col-span-7"
           />
           <p className="text-lg leading-relaxed text-mist lg:col-span-5">
-            A boutique model trades breadth for depth: one senior seller, one category of software and responsibility
+            A boutique model trades breadth for depth: dedicated senior sales leadership, one category of software and responsibility
             for the whole sales cycle.
           </p>
         </div>

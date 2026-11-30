@@ -184,7 +184,7 @@ export const services: Service[] = [
     icon: "target",
     headline: "A senior Asia-Pacific sales leader on your team, without the fixed cost of a regional hire.",
     summary:
-      "Founder-led, Singapore-based sales leadership that operates as an extension of your commercial team — building pipeline, engaging enterprise buyers and managing opportunities through to close.",
+      "Dedicated, Singapore-based sales leadership that operates as an extension of your commercial team — building pipeline, engaging enterprise buyers and managing opportunities through to close.",
     outcome:
       "Active, qualified enterprise pipeline and a working regional sales motion, without the fixed cost and lead time of a permanent regional team.",
     highlights: [
@@ -194,7 +194,7 @@ export const services: Service[] = [
     ],
     metaTitle: "Fractional APAC Sales Director for Enterprise Software",
     metaDescription:
-      "Outsourced, founder-led Asia-Pacific sales leadership for enterprise technology vendors, based in Singapore. Build pipeline, engage enterprise buyers and manage opportunities to close — before hiring a permanent regional team.",
+      "Outsourced Asia-Pacific sales leadership for enterprise technology vendors, based in Singapore. Build pipeline, engage enterprise buyers and manage opportunities to close — before hiring a permanent regional team.",
     intro: [
       "Hiring a senior regional sales leader is a significant commitment. Recruitment takes time, the cost is fixed from day one, and the new hire must learn your product while building pipeline from nothing. If the market or the hire does not work out, the setback is measured in quarters.",
       "Fractional APAC Sales Leadership gives you an experienced, technically fluent enterprise seller working your territory as part of your commercial organisation. We represent your product to regional buyers, build and qualify pipeline, coordinate your technical team for demonstrations and proofs of concept, and manage opportunities through negotiation — reporting into your sales leadership with the discipline you expect from your own team.",
@@ -309,7 +309,7 @@ export const services: Service[] = [
       {
         question: "How much time do you dedicate to our business?",
         answer:
-          "Time commitment is agreed in the scope of each engagement and reflected in the activity plan. Because the business is founder-led, we deliberately take on a limited number of engagements at a time and do not represent directly competing products.",
+          "Time commitment is agreed in the scope of each engagement and reflected in the activity plan. Because every engagement receives senior attention, we deliberately take on a limited number of engagements at a time and do not represent directly competing products.",
       },
       {
         question: "Do you work in our CRM and follow our sales process?",

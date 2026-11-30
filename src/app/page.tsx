@@ -3,7 +3,6 @@ import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/metadata";
 import { getAllArticles } from "@/lib/insights";
 import { HomeHero } from "@/components/sections/home-hero";
-import { FounderBand } from "@/components/sections/founder-band";
 import { JourneysSection } from "@/components/sections/journeys";
 import { ServicesRowsSection } from "@/components/sections/services-rows";
 import { TechnologyGridSection } from "@/components/sections/technology-grid";
@@ -16,7 +15,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 export const metadata: Metadata = buildMetadata({
   title: `${siteConfig.name} | Outsourced Asia-Pacific Enterprise Software Sales`,
   description:
-    "Singapore-based, founder-led outsourced sales for enterprise technology vendors across Asia-Pacific, starting with Southeast Asia. We help cybersecurity, cloud infrastructure, DevOps and AI software companies win enterprise customers and build channels.",
+    "Singapore-based, specialist outsourced sales for enterprise technology vendors across Asia-Pacific, starting with Southeast Asia. We help cybersecurity, cloud infrastructure, DevOps and AI software companies win enterprise customers and build channels.",
   path: "/",
   absoluteTitle: true,
   hasOwnImage: true,
@@ -32,7 +31,6 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <FounderBand />
       <JourneysSection />
       <ServicesRowsSection />
       <TechnologyGridSection />

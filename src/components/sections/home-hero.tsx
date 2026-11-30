@@ -1,9 +1,17 @@
 import { primaryCta } from "@/content/navigation";
+import { Icon, type IconName } from "@/components/ui/icon";
 import { launchProgramme } from "@/content/launch-programme";
 import { HeroNetworkMap } from "@/components/geo/hero-network-map";
 import { ButtonLink, Container } from "@/components/ui/primitives";
 
-const proofPoints = ["Singapore-based", "Founder-led", "Full-cycle enterprise sales"];
+const proofPoints = ["Singapore-based", "Senior-level sales leadership", "Full-cycle enterprise sales"];
+
+const strip: { icon: IconName; title: string; detail: string }[] = [
+  { icon: "pin", title: "Singapore-based", detail: "Regional commercial focus across Asia-Pacific" },
+  { icon: "clock", title: "~14 years of experience", detail: "Enterprise technology sales, at leadership level" },
+  { icon: "cpu", title: "Technology specialists", detail: "Deep infrastructure software focus, with an engineering background" },
+  { icon: "layers", title: "Full-cycle sales", detail: "From market validation to pipeline, partners and revenue" },
+];
 
 export function HomeHero() {
   return (
@@ -75,6 +83,24 @@ export function HomeHero() {
           </div>
         </div>
       </Container>
+
+      {/* Institutional credentials strip */}
+      <div className="relative border-t border-white/10 bg-midnight-950/60">
+        <Container>
+          <h2 className="sr-only">Company at a glance</h2>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
+            {strip.map((c, i) => (
+              <li key={c.title} className={`flex items-start gap-4 border-b border-white/10 py-6 last:border-b-0 lg:border-b-0 lg:px-6 ${i === 0 ? "lg:pl-0" : ""}`}>
+                <Icon name={c.icon} className="mt-0.5 size-5 shrink-0 text-teal" />
+                <div>
+                  <p className="font-semibold text-white">{c.title}</p>
+                  <p className="mt-1 text-sm leading-snug text-mist">{c.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </div>
     </section>
   );
 }

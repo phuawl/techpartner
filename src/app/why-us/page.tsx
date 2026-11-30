@@ -12,7 +12,7 @@ import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/co
 export const metadata: Metadata = buildMetadata({
   title: "Why Us: Outsourced Asia-Pacific Sales with Technical Depth",
   description:
-    "Why enterprise technology vendors work with Asia Technology Partners: technology-specialist representation, enterprise sales expertise, founder-led accountability and channel strategy that complements direct sales.",
+    "Why enterprise technology vendors work with Asia Technology Partners: technology-specialist representation, enterprise sales expertise, direct commercial accountability and channel strategy that complements direct sales.",
   path: "/why-us",
 });
 

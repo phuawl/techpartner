@@ -88,7 +88,7 @@ export function renderOgImage({ eyebrow, title }: { eyebrow: string; title: stri
             color: "#a9b8c7",
           }}
         >
-          <span>Singapore-based · Founder-led · Full-cycle enterprise sales</span>
+          <span>Singapore-based · Specialist · Full-cycle enterprise sales</span>
           <span style={{ color: "#38beb6" }}>{siteConfig.tagline}</span>
         </div>
       </div>

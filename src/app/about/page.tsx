@@ -1,36 +1,40 @@
 import type { Metadata } from "next";
 import { mission, vision } from "@/content/company";
 import { primaryCta } from "@/content/navigation";
+import { launchProgramme } from "@/content/launch-programme";
+import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/page-hero";
-import { FounderProfile } from "@/components/sections/founder";
+import { LeadershipSection } from "@/components/sections/leadership";
 import { CtaBand } from "@/components/sections/cta-band";
-import { ButtonLink, Container, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
+import { ButtonLink, Container, MarkerList, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About: Founder-Led Enterprise Technology Sales in Asia-Pacific",
+  title: "About: Enterprise Technology Commercialisation in Asia-Pacific",
   description:
-    "Asia Technology Partners is a founder-led, Singapore-based enterprise technology sales organisation. Meet the founder: NUS Electrical Engineering, former A*STAR software engineer and around 14 years in enterprise technology sales.",
+    "Asia Technology Partners is a Singapore-based enterprise technology commercialisation company. We help global infrastructure software vendors enter new markets, win enterprise customers and build channels across Asia-Pacific.",
   path: "/about",
 });
 
-const principles = [
-  {
-    title: "Accountable for revenue, not activity",
-    body: "We measure progress by real opportunities and partnerships, and report on it transparently every week.",
-  },
-  {
-    title: "Candid from the first conversation",
-    body: "If a market, a segment or a product is not ready, we say so — even when it means not taking on an engagement.",
-  },
-  {
-    title: "Technically informed, commercially focused",
-    body: "We understand the technology well enough to represent it accurately, and keep the focus on the commercial outcome.",
-  },
-  {
-    title: "Built to complement, not replace",
-    body: "We work alongside your sales, technical and channel teams and your regional partners, never around them.",
-  },
+const methodology = [
+  { title: "Structured engagement", body: "A defined sequence — discover, validate, develop, execute, scale — with a review point at each stage." },
+  { title: "Market and technology intelligence", body: "Account research, competitive analysis and buyer feedback, captured and reported rather than left in anyone's head." },
+  { title: "Direct commercial accountability", body: "Agreed measures, weekly reporting and a single accountable lead for every engagement." },
+  { title: "Direct and partner-led reach", body: "Enterprise selling and partner development managed together, chosen per vendor and per market." },
+];
+
+const today = [
+  "Asia-Pacific market validation",
+  "Fractional sales leadership for enterprise technology vendors",
+  "Channel development with regional partners",
+  "A structured 90-day market launch programme",
+];
+
+const overTime = [
+  "Regional representation as the team grows",
+  "Technology partnerships and distribution",
+  "Solutions and technical advisory",
+  "Market intelligence products",
 ];
 
 export default function AboutPage() {
@@ -38,49 +42,18 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="A founder-led enterprise technology sales organisation, based in Singapore."
+        title="An enterprise technology commercialisation company, based in Singapore."
         intro={
           <p>
-            We help international infrastructure, security, data and AI software companies build revenue in Southeast
-            Asia — from validating the opportunity to closing business and developing regional partners.
+            {siteConfig.name} helps international infrastructure, security, data and AI software companies build
+            revenue across Asia-Pacific — from validating the opportunity to winning enterprise customers and
+            developing regional partners.
           </p>
         }
         crumbs={[{ name: "About", path: "/about" }]}
       >
         <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
       </PageHero>
-
-      <FounderProfile />
-
-      <Section tone="canvas" labelledBy="transparency-title">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12">
-            <SectionHeading
-              id="transparency-title"
-              eyebrow="Transparency"
-              title="Individual experience, not a corporate track record."
-              className="lg:col-span-5"
-            />
-            <div className="space-y-5 text-lg leading-relaxed text-ink-muted lg:col-span-7">
-              <p>
-                Asia Technology Partners is a newly established company. The experience described above belongs to
-                the founder as an individual. We do not present it as the company&apos;s history, and we do not
-                publish client names, testimonials or results we have not earned.
-              </p>
-              <p>
-                Today we provide commercial representation, revenue development and channel development. Technical
-                architecture, deployment, implementation and support remain with each vendor or its appointed
-                implementation partners.
-              </p>
-              <p>
-                Our long-term ambition is larger: to build a leading Asia-Pacific enterprise technology
-                commercialisation company. We will add capabilities only when they are commercially justified and when
-                we can deliver them well.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </Section>
 
       <Section tone="white" labelledBy="mission-title">
         <Container>
@@ -106,36 +79,102 @@ export default function AboutPage() {
             />
             <div className="space-y-5 text-lg leading-relaxed text-ink-muted lg:col-span-7">
               <p>
-                Asia-Pacific enterprises are investing in the same infrastructure, security and AI
-                technologies as their peers elsewhere. Between them and international vendors sits a gap that is easy
-                to underestimate: distance, time zones, unfamiliar buying processes and partner ecosystems that reward
-                incumbents.
+                Asia-Pacific enterprises are investing in the same infrastructure, security and AI technologies as
+                their peers elsewhere. Between them and international vendors sits a gap that is easy to underestimate:
+                distance, time zones, unfamiliar buying processes and partner ecosystems that reward incumbents.
               </p>
               <p>
                 Vendors usually try to bridge it with a distributor, a single regional hire or a strategy project. Each
-                can work; each leaves a gap of its own. We exist to fill it — with senior, technically fluent selling
-                that stays accountable for building revenue.
+                can work; each leaves a gap of its own. We exist to fill it with technically fluent, accountable selling
+                that is built around a repeatable commercial method.
               </p>
             </div>
           </div>
         </Container>
       </Section>
 
-      <Section tone="canvas" labelledBy="principles-title">
+      {/* Method */}
+      <Section tone="canvas" labelledBy="method-title">
         <Container>
-          <SectionHeading id="principles-title" eyebrow="Principles" title="How we work." />
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <SectionHeading
+              id="method-title"
+              eyebrow="How we operate"
+              title="A commercial method, not a personality."
+              className="lg:col-span-7"
+            />
+            <p className="text-lg leading-relaxed text-ink-muted lg:col-span-5">
+              Our value comes from the way engagements are structured and run, so results do not depend on any one
+              individual&apos;s contacts or memory.
+            </p>
+          </div>
           <ol className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {principles.map((p, i) => (
-              <li key={p.title} className="border-t-2 border-line-strong pt-6">
+            {methodology.map((m, i) => (
+              <li key={m.title} className="border-t-2 border-line-strong pt-6">
                 <span className="label-mono text-teal-ink">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-4 text-lg font-bold text-midnight">{p.title}</h3>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{p.body}</p>
+                <h3 className="mt-4 text-lg font-bold text-midnight">{m.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{m.body}</p>
               </li>
             ))}
           </ol>
-          <TextLink href="/partners" className="mt-12">
-            Information for regional technology partners
-          </TextLink>
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+            <TextLink href={launchProgramme.href}>The {launchProgramme.name}</TextLink>
+            <TextLink href="/services">All services</TextLink>
+            <TextLink href="/insights">Technology intelligence</TextLink>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Today vs over time */}
+      <Section tone="white" labelledBy="direction-title">
+        <Container>
+          <SectionHeading
+            id="direction-title"
+            eyebrow="Today and over time"
+            title="Focused today. Built to grow."
+            intro="We are clear about what we do now and what we hope to build. Nothing in the second column is a current offering."
+          />
+          <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
+            <div className="bg-white p-8">
+              <p className="label-mono text-teal-ink">What we do today</p>
+              <MarkerList items={today} className="mt-6 text-ink" />
+              <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-ink-muted">
+                Technical architecture, deployment, implementation and support remain with each vendor or its appointed
+                implementation partners.
+              </p>
+            </div>
+            <div className="bg-canvas p-8">
+              <p className="label-mono text-ink-muted">Ambition — not currently offered</p>
+              <MarkerList items={overTime} className="mt-6 text-ink-muted" />
+              <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-ink-muted">
+                We will add capabilities only when they are commercially justified and we can deliver them well.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <LeadershipSection />
+
+      <Section tone="canvas" labelledBy="history-title" className="!py-16">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-12">
+            <SectionHeading
+              id="history-title"
+              eyebrow="Transparency"
+              title="Leadership experience is not corporate history."
+              className="lg:col-span-5"
+            />
+            <p className="text-lg leading-relaxed text-ink-muted lg:col-span-7">
+              {siteConfig.name} is a newly established company. We do not present the leadership&apos;s earlier
+              experience as the company&apos;s operating history, and we do not publish client names, testimonials or
+              results we have not earned. Case studies and research will appear on our{" "}
+              <TextLink href="/insights" className="inline-flex">
+                Insights page
+              </TextLink>{" "}
+              as genuine, approved material becomes available.
+            </p>
+          </div>
         </Container>
       </Section>
 

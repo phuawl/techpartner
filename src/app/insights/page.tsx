@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { insightTopics } from "@/content/insight-topics";
+import { evidenceKinds, publishedEvidence, type EvidenceKind } from "@/content/evidence";
+import { formatDate } from "@/lib/insights";
 import { getAllArticles } from "@/lib/insights";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/page-hero";
@@ -46,6 +49,44 @@ export default function InsightsPage() {
               </li>
             ))}
           </ul>
+        </Container>
+      </Section>
+
+      <Section tone="white" labelledBy="evidence-title" className="!pb-0">
+        <Container>
+          <SectionHeading
+            id="evidence-title"
+            eyebrow="Evidence"
+            title="Case studies, research and sample deliverables."
+            intro="We publish these only when they are genuine and, for case studies, approved in writing by the client. Nothing here is illustrative."
+          />
+          <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
+            {(Object.keys(evidenceKinds) as EvidenceKind[]).map((kind) => {
+              const items = publishedEvidence(kind);
+              return (
+                <div key={kind} className="bg-white p-7">
+                  <h3 className="text-lg font-bold text-midnight">{evidenceKinds[kind].plural}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{evidenceKinds[kind].description}</p>
+                  {items.length > 0 ? (
+                    <ul className="mt-5 space-y-3 border-t border-line pt-5">
+                      {items.map((e) => (
+                        <li key={e.slug}>
+                          <Link href={e.href} className="font-semibold text-teal-ink hover:underline">
+                            {e.title}
+                          </Link>
+                          <p className="text-sm text-ink-muted">{formatDate(e.date)}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="label-mono mt-5 border-t border-line pt-5 text-ink-muted">
+                      None published yet
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </Container>
       </Section>
 

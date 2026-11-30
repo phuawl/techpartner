@@ -1,11 +1,11 @@
 # Asia Technology Partners — corporate website
 
-The corporate website for **Asia Technology Partners** (company name subject to final approval; change `siteConfig.name` in `src/config/site.ts`), a Singapore-based, founder-led enterprise technology sales organisation for international infrastructure, security, data and AI software companies entering or growing across Asia-Pacific. Initial operational focus is Singapore and Southeast Asia.
+The corporate website for **Asia Technology Partners** (company name subject to final approval; change `siteConfig.name` in `src/config/site.ts`), a Singapore-based enterprise technology commercialisation company for international infrastructure, security, data and AI software companies entering or growing across Asia-Pacific. Initial operational focus is Singapore and Southeast Asia.
 
 > Headline: *Build your Asia-Pacific revenue engine. Before building your regional office.*
 > Tagline: *Your technology. Southeast Asia. New growth.*
 
-**Before going live, work through [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md)** — it lists the remaining blockers, the founder facts that need confirming and the credentials required.
+**Before going live, work through [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md)** — it lists the remaining blockers, the leadership facts that need confirming and the credentials required.
 
 Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS 4** and **Lucide** icons. Every page is statically prerendered; the only server code is the contact-form API route.
 
@@ -59,10 +59,10 @@ src/
     contact/  privacy/
     api/contact/route.ts   Contact form endpoint
     sitemap.ts  robots.ts  opengraph-image.tsx  icon.svg  apple-icon.tsx
-  config/site.ts           Company details, founder profile, contact & integrations
+  config/site.ts           Company details, contact & integrations
   content/                 All page copy as typed data
     navigation.ts  services.ts  launch-programme.ts  technology.ts  markets.ts
-    company.ts  founder.ts  insight-topics.ts
+    company.ts  leadership.ts  evidence.ts  insight-topics.ts
   components/
     layout/                Header (dropdown + mobile menu), footer, logo, analytics
     sections/              Reusable page sections (hero, services, FAQ, CTA, …)
@@ -84,8 +84,9 @@ Almost all copy lives in typed data files, so most edits do not touch components
 | To change… | Edit |
 | --- | --- |
 | Company name, tagline, positioning, location | `src/config/site.ts` |
-| Founder profile: education, A*STAR, previous employers (roles and periods optional), verified achievements | `src/content/founder.ts` |
-| Founder name, photo, LinkedIn | environment variables (see below) or `src/content/founder.ts` |
+| Leadership experience: education, A*STAR, previous employers (roles and periods optional), verified achievements; future team members and country representatives | `src/content/leadership.ts` |
+| Case studies, research reports, sample deliverables (empty until genuine) | `src/content/evidence.ts` |
+| Leadership name, title, LinkedIn | environment variables (see below) or `src/content/leadership.ts` |
 | APAC Market Launch Programme (90-day phases, deliverables, milestones, FAQs) | `src/content/launch-programme.ts` |
 | Insights topics (Asia-Pacific Technology Intelligence taxonomy) | `src/content/insight-topics.ts` |
 | Navigation and primary CTA | `src/content/navigation.ts` |
@@ -124,7 +125,7 @@ Articles are rendered at build time with `marked`, get their own Open Graph imag
 **Editorial guardrails** used throughout the initial content — please keep them:
 
 - No invented statistics, testimonials, client names, partnerships, awards or office locations.
-- The founder's prior experience is described as individual experience, not the company's track record.
+- Leadership experience is described as individual experience, not the company's operating history or track record. The company is the primary identity; leadership appears on the About page only, and no photograph is required.
 - Technology categories are areas of *focus*, not products represented or services implemented.
 - Markets are *target markets*, not locations with offices or staff.
 - Commercial outcomes are never guaranteed; deliverables and reporting are.
@@ -142,17 +143,13 @@ All configuration is via environment variables — see [`.env.example`](.env.exa
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical tags, sitemap, Open Graph and JSON-LD. **Set to the custom domain in production.** If unset, the Vercel production hostname is used and the whole site is `noindex` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `false` keeps the site `noindex` even when `NEXT_PUBLIC_SITE_URL` is set (staging domains) |
 | `NEXT_PUBLIC_CONTACT_EMAIL`, `_PHONE`, `NEXT_PUBLIC_LINKEDIN_URL` | Public contact channels (footer, contact page, privacy page, structured data) |
-| `NEXT_PUBLIC_FOUNDER_NAME`, `_ROLE`, `_PHOTO`, `_LINKEDIN_URL` | Founder section. With no photo, a credentials panel is shown instead |
+| `NEXT_PUBLIC_LEADERSHIP_NAME`, `_TITLE`, `_LINKEDIN_URL` | Optional details in the About page leadership section |
 | `NEXT_PUBLIC_LEGAL_NAME`, `NEXT_PUBLIC_UEN` | Footer legal line, once the company is registered |
 | `NEXT_PUBLIC_SCHEDULING_URL`, `_LABEL` | Calendly / Cal.com / HubSpot Meetings link |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Email delivery for the contact form |
 | `CONTACT_WEBHOOK_URL`, `CONTACT_WEBHOOK_SECRET` | Webhook delivery for CRM / automation |
 | `CONTACT_DELIVERY_VERIFIED` | `true` once a real test enquiry has been received; removes the pre-launch notice |
 | `NEXT_PUBLIC_ANALYTICS_PROVIDER` + provider settings | Plausible or GA4 |
-
-### Founder photo
-
-Place a portrait (around 800×960) at `public/images/founder.jpg` and set `NEXT_PUBLIC_FOUNDER_PHOTO=/images/founder.jpg`.
 
 ### Contact form delivery
 
@@ -249,15 +246,18 @@ Before going live, complete [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.m
 
 ## Extending the site
 
-The architecture is intended to grow into a broader regional technology business without a redesign:
+The site is built around the company, not any individual, so it can grow without rebranding. Each of these is a content change or a new route; none requires changing the brand or navigation model.
 
-| Future module | Suggested approach |
+| Future need | How to add it |
 | --- | --- |
-| Technology vendor pages / authorised partner pages | `src/content/vendors.ts` + `src/app/vendors/[slug]/page.tsx`; add a "Vendors" item to `mainNav` |
-| Enterprise technology solutions / discovery | `src/app/solutions/` grouped by the existing technology category IDs |
-| Regional partner directory | Extend `partnerTypes` into a data file and add `src/app/partners/directory/` |
-| Case studies, market reports, webinars and events | New Markdown collections alongside `content/insights/`, reusing the loader pattern in `src/lib/insights.ts` |
-| Newsletter | A `NewsletterSignup` section plus `src/app/api/newsletter/route.ts`, gated by `NEXT_PUBLIC_NEWSLETTER_ENABLED` |
-| Customer and partner portals, proprietary products | Separate route groups (for example `src/app/(portal)/`) with their own layouts and authentication |
+| Case studies, research reports, sample deliverables | Add real, approved entries to `src/content/evidence.ts`. They list automatically on Insights. For a dedicated case-study page, add `src/app/case-studies/[slug]/` using the loader pattern in `src/lib/insights.ts`. Never add illustrative entries |
+| Employees | Append real people to `team` in `src/content/leadership.ts`; they appear on the About page |
+| Country-level representatives | Append to `regionalRepresentatives` in `src/content/leadership.ts`; add a market page under `src/app/asia-pacific-markets/` if warranted |
+| Technology partnerships and vendor pages | `src/content/vendors.ts` + `src/app/vendors/[slug]/page.tsx`; add a "Technology partners" item to `mainNav`. Publish only once agreements exist |
+| Distribution and authorised reselling | A `/distribution` section with its own layout and a navigation entry; move "Technology partnerships and distribution" from the About page "Ambition" column to "What we do today" only when offered |
+| Solutions and technical advisory | `src/app/solutions/` grouped by the existing technology category IDs |
+| Proprietary software and market intelligence products | Separate route group (for example `src/app/(products)/`) with its own layout; reuse the Insights topic taxonomy |
+| Newsletter, webinars and events | `NewsletterSignup` section plus `src/app/api/newsletter/route.ts`, gated by `NEXT_PUBLIC_NEWSLETTER_ENABLED` |
+| Customer and partner portals | Separate route groups with their own layouts and authentication |
 
-Navigation items support one level of children, so new sections can be added to `src/content/navigation.ts` as dropdowns. Keep new capabilities off the public site until they are genuinely offered.
+Navigation items support one level of children, so new sections can be added to `src/content/navigation.ts` as dropdowns. Keep new capabilities off the public site, or in the "Ambition — not currently offered" list, until they are genuinely offered.

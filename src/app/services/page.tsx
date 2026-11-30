@@ -74,7 +74,7 @@ export default function ServicesPage() {
         intro={
           <p>
             We help international technology vendors move from market exploration to customer acquisition, pipeline
-            development, closed business and a sustainable regional presence — with founder-led accountability at every
+            development, closed business and a sustainable regional presence — with direct commercial accountability at every
             stage.
           </p>
         }

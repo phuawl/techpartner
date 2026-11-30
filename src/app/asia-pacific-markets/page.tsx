@@ -48,7 +48,7 @@ export default function MarketsPage() {
               id="model-title"
               eyebrow="Regional commercial model"
               title="Direct and partner-led development, chosen per vendor."
-              intro="A single founder-led base in Singapore, with the method of reaching each market set by your technology, your target customers and your commercial objectives."
+              intro="A single Singapore base, with the method of reaching each market set by your technology, your target customers and your commercial objectives."
               className="lg:col-span-5"
             />
             <ol className="lg:col-span-7">

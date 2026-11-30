@@ -5,7 +5,7 @@ export const mission =
   "Help innovative global enterprise technology companies establish and accelerate sustainable revenue growth across Asia-Pacific, starting from Singapore and Southeast Asia.";
 
 export const vision =
-  "Become a leading Asia-Pacific enterprise technology commercialisation company that connects innovative global technologies with the region's enterprises — growing deliberately, one market and one capability at a time.";
+  "Become a leading Asia-Pacific enterprise technology commercialisation, distribution and solutions company that connects innovative global technologies with the region's enterprises — growing deliberately, one market and one capability at a time.";
 
 export const journeys: {
   step: string;
@@ -109,19 +109,6 @@ export const advantages: { icon: IconName; title: string; summary: string; detai
     ],
   },
   {
-    icon: "user",
-    title: "Senior, founder-led commercial execution",
-    summary:
-      "An engineer with around 14 years in enterprise technology sales runs every engagement personally. There is no hand-off to junior staff.",
-    detail:
-      "The person who scopes your engagement is the person who represents your product. Because the business is founder-led, we take on a deliberately limited number of engagements and do not represent directly competing products at the same time.",
-    points: [
-      "One accountable, senior point of contact",
-      "Deliberately limited concurrent engagements",
-      "No directly competing products represented",
-    ],
-  },
-  {
     icon: "target",
     title: "Full-cycle enterprise sales ownership",
     summary:
@@ -147,6 +134,19 @@ export const advantages: { icon: IconName; title: string; summary: string; detai
       "Rules of engagement that protect partners and direct deals",
     ],
   },
+  {
+    icon: "user",
+    title: "Senior-level commercial execution and direct accountability",
+    summary:
+      "Engagements are led by senior sales leadership with an engineering background and around 14 years in enterprise technology sales, directly accountable for pipeline and reporting.",
+    detail:
+      "Each engagement has dedicated regional sales leadership with direct commercial accountability: one senior point of contact for your sales leaders, weekly reporting against agreed measures and ownership of the opportunity plan. We limit concurrent engagements so each receives senior attention, and we do not represent directly competing products at the same time.",
+    points: [
+      "Dedicated regional sales leadership, accountable for agreed measures",
+      "Technical expertise to qualify opportunities and support evaluations",
+      "Deliberately limited concurrent engagements",
+    ],
+  },
 ];
 
 /** Typical-model comparison used on the Why Us page. No named firms. */
@@ -159,7 +159,7 @@ export const boutiqueComparison = {
     },
     {
       dimension: "Who does the work",
-      values: ["Usually a team of consultants, business developers or SDRs", "The founder, personally"],
+      values: ["Usually a team of consultants, business developers or SDRs", "Dedicated senior sales leadership, directly accountable"],
     },
     {
       dimension: "Scope",

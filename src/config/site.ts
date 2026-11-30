@@ -2,8 +2,8 @@
  * Central company and site configuration.
  *
  * Company details, contact channels and integration switches live here or in
- * environment variables (see `.env.example`). The founder profile lives in
- * `src/content/founder.ts`. Values that are `null` are never rendered, so
+ * environment variables (see `.env.example`). Leadership details live in
+ * `src/content/leadership.ts`. Values that are `null` are never rendered, so
  * nothing is shown as a placeholder.
  */
 
@@ -56,7 +56,7 @@ export const siteConfig = {
   positioning:
     "A Singapore-based, specialist enterprise technology sales organisation for international infrastructure software vendors expanding across Asia-Pacific.",
   description:
-    "Asia Technology Partners is a Singapore-based, founder-led enterprise technology commercialisation partner. We help global cybersecurity, cloud infrastructure, DevOps and AI software companies enter new markets, win enterprise customers and build sales channels across Asia-Pacific, starting with Southeast Asia.",
+    "Asia Technology Partners is a Singapore-based, enterprise technology commercialisation partner. We help global cybersecurity, cloud infrastructure, DevOps and AI software companies enter new markets, win enterprise customers and build sales channels across Asia-Pacific, starting with Southeast Asia.",
   url: site.url,
   locale: "en_SG",
 
