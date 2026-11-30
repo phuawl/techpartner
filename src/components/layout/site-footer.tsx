@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { primaryCta } from "@/content/navigation";
 import { services, serviceHref } from "@/content/services";
 import { launchProgramme } from "@/content/launch-programme";
-import { technologyCategories, technologyHref } from "@/content/technology";
+import { technologyPillars, technologyHref } from "@/content/technology";
 import { markets } from "@/content/markets";
 import { Container } from "@/components/ui/primitives";
 import { Logo } from "./logo";
@@ -104,7 +104,7 @@ export async function SiteFooter() {
             />
             <FooterColumn
               title="Technology focus"
-              links={technologyCategories.map((c) => ({ label: c.name, href: technologyHref(c.id) }))}
+              links={technologyPillars.map((c) => ({ label: c.name, href: technologyHref(c.id) }))}
             />
             <FooterColumn
               title="Markets"

@@ -22,22 +22,32 @@ export const insightTopics: InsightTopic[] = [
   {
     id: "buying-behaviour",
     name: "Enterprise technology buying behaviour",
-    description: "How regional enterprises evaluate, procure and adopt infrastructure software.",
+    description: "How regional enterprises evaluate, procure and adopt enterprise technology.",
   },
   {
-    id: "ai-infrastructure",
-    name: "Asia-Pacific AI infrastructure market",
-    description: "Moving AI from pilots to production: platforms, cost, governance and data residency.",
+    id: "ai-automation",
+    name: "AI and automation",
+    description: "Moving AI from pilots to production: platforms, applications, governance, cost and data residency.",
   },
   {
-    id: "cybersecurity",
-    name: "Cybersecurity software market",
+    id: "cybersecurity-digital-trust",
+    name: "Cybersecurity and digital trust",
     description: "Security priorities, regulatory drivers and partner models across the region.",
   },
   {
-    id: "cloud-native-devops",
-    name: "Cloud-native and DevOps adoption",
-    description: "Kubernetes, platform engineering and software delivery practices in regional enterprises.",
+    id: "cloud-it-operations",
+    name: "Cloud infrastructure and IT operations",
+    description: "Cloud-native, platform engineering, observability and IT operations adoption in regional enterprises.",
+  },
+  {
+    id: "data-enterprise-applications",
+    name: "Data and enterprise applications",
+    description: "Data platforms, content, customer experience and revenue software in regional enterprises.",
+  },
+  {
+    id: "industrial-engineering",
+    name: "Industrial and engineering technology",
+    description: "Industrial, engineering and energy software adoption across Asia-Pacific.",
   },
   {
     id: "country-intelligence",

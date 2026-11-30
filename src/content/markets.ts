@@ -239,7 +239,7 @@ export const selectiveMarkets: SelectiveMarket[] = [
     name: "Taiwan",
     hub: "Taipei and Hsinchu",
     summary:
-      "An advanced manufacturing and semiconductor economy with demand for security, data and infrastructure software. Mandarin-language engagement and local partners are typically important.",
+      "An advanced manufacturing and semiconductor economy with demand for security, data, industrial and infrastructure software. Mandarin-language engagement and local partners are typically important.",
     whenItFits: "Mostly partner-led, or direct for specific manufacturing and technology accounts.",
   },
 ];

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { partnerTypes } from "@/content/company";
-import { technologyCategories } from "@/content/technology";
+import { technologyPillars } from "@/content/technology";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/page-hero";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const offer = [
-  "Opportunities to work with international infrastructure, security, data and AI vendors as our engagements create a need for regional partners",
+  "Opportunities to work with international enterprise technology vendors as our engagements create a need for regional partners",
   "Joint pipeline development, with direct demand generation shared with partners rather than competing with them",
   "Coordination of vendor-led sales and technical enablement",
   "Clear rules of engagement agreed with each vendor, including deal registration",
@@ -92,7 +92,7 @@ export default function PartnersPage() {
             intro="If your practice is active in any of these areas, we would like to hear from you."
           />
           <ul className="mt-10 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
-            {technologyCategories.map((c) => (
+            {technologyPillars.map((c) => (
               <li key={c.id} className="border-t border-line pt-3 font-semibold text-midnight">
                 {c.name}
               </li>

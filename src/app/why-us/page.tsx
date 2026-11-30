@@ -12,7 +12,7 @@ import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/co
 export const metadata: Metadata = buildMetadata({
   title: "Technology Expertise & Commercial Execution",
   description:
-    "Infrastructure software specialisation, direct commercial execution, market intelligence and measurable deliverables across Asia-Pacific.",
+    "Enterprise technology specialisation, direct commercial execution, market intelligence and measurable deliverables across Asia-Pacific.",
   path: "/why-us",
 });
 
@@ -30,7 +30,7 @@ export default function WhyUsPage() {
         title="Technology expertise, commercial execution and regional growth."
         intro={
           <p>
-            Asia Technology Partners combines infrastructure software specialisation with direct enterprise selling,
+            Asia Technology Partners combines enterprise technology specialisation with direct enterprise selling,
             channel development and market intelligence — so vendors can establish, grow and scale across
             Asia-Pacific with a single accountable partner.
           </p>

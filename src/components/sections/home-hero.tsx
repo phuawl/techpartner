@@ -9,7 +9,7 @@ const proofPoints = ["Singapore-based", "Senior-level sales leadership", "Full-c
 const strip: { icon: IconName; title: string; detail: string }[] = [
   { icon: "pin", title: "Singapore-based", detail: "Regional commercial focus across Asia-Pacific" },
   { icon: "clock", title: "~14 years in enterprise sales", detail: "Individual enterprise technology sales experience, with an engineering background" },
-  { icon: "cpu", title: "Technology specialists", detail: "Deep infrastructure software focus, with an engineering background" },
+  { icon: "cpu", title: "Technology specialists", detail: "Differentiated enterprise technology, with an engineering background" },
   { icon: "layers", title: "Full-cycle sales", detail: "From market validation to pipeline, partners and revenue" },
 ];
 
@@ -37,7 +37,7 @@ export function HomeHero() {
               <span className="text-teal">Before building your regional office.</span>
             </h1>
             <p className="animate-rise mt-7 max-w-2xl text-lg leading-relaxed text-mist [animation-delay:160ms] sm:text-xl">
-              We help global cybersecurity, cloud infrastructure, DevOps and AI software companies enter new
+              We help global AI, cybersecurity, cloud, data and industrial technology companies enter new
               markets, win enterprise customers and build sales channels across Asia-Pacific.
             </p>
             <ul

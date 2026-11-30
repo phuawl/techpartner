@@ -2,7 +2,7 @@
  * Contact form options derived from site content, plus server-side input
  * normalisation. Options are passed to the client form as props.
  */
-import { technologyCategories } from "@/content/technology";
+import { technologyPillars } from "@/content/technology";
 import { MESSAGE_MAX, type ContactInput } from "./contact";
 
 export type Option = { value: string; label: string };
@@ -21,7 +21,7 @@ export const contactOptions = {
     { value: "team", label: "Established regional team, seeking additional capacity" },
   ],
   technology: [
-    ...technologyCategories.map((c) => ({ value: c.id, label: c.name })),
+    ...technologyPillars.map((c) => ({ value: c.id, label: c.name })),
     { value: "other", label: "Other enterprise technology" },
   ],
 } satisfies Record<string, Option[]>;

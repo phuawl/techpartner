@@ -90,8 +90,8 @@ export const processStages: {
 /** Who the company is positioned to serve. Used on the homepage and Services page. */
 export const idealVendors = {
   profile: [
-    "Commercially proven infrastructure, security, data or AI software, with reference customers in your home market",
-    "A product sold to technical and business buyers through considered, multi-stakeholder evaluations",
+    "Commercially proven, differentiated enterprise software or technology, with reference customers in your home market",
+    "Sophisticated products sold to technical and business buyers through complex, multi-stakeholder sales cycles",
     "Headquartered in the United States, Europe, Israel, Australia or elsewhere",
     "Ambition to grow in Asia-Pacific, with solutions engineering available to support evaluations",
   ],
@@ -123,13 +123,13 @@ export const processNote =
 export const advantages: { icon: IconName; title: string; summary: string; detail: string; points: string[] }[] = [
   {
     icon: "layers",
-    title: "Deep specialisation in enterprise infrastructure software",
+    title: "Deep specialisation in differentiated enterprise technology",
     summary:
-      "We work only with infrastructure, security, data and AI software, so conversations with architects, platform teams and CISOs start from real understanding.",
+      "We focus on technically sophisticated enterprise technology — products with technical buyers and complex sales cycles — so conversations start from real understanding.",
     detail:
-      "Concentrating on adjacent categories — AI infrastructure, cybersecurity, cloud-native, DevOps, observability, data and cost optimisation — means market knowledge, buyer relationships and partner insight compound across engagements instead of starting from zero each time.",
+      "Concentrating on five related areas of focus — AI and automation, cybersecurity, cloud and IT operations, data and enterprise applications, and industrial and engineering technology — means market knowledge, buyer insight and partner understanding compound across engagements instead of starting from zero each time.",
     points: [
-      "Seven focus categories, from AI infrastructure to FinOps",
+      "Five areas of commercial focus, each with its own buyer and partner landscape",
       "Technical qualification before your engineers are involved",
       "Business value translated for executives and procurement",
     ],
@@ -260,7 +260,7 @@ export const generalFaqs: Faq[] = [
   {
     question: "What types of technology companies do you work with?",
     answer:
-      "International enterprise technology vendors with a commercially validated product, established customers in their home markets and ambitions in Asia-Pacific — typically in AI infrastructure, cybersecurity and DevSecOps, cloud-native infrastructure, DevOps and platform engineering, observability, data infrastructure and cloud cost optimisation. We are set up for vendors headquartered in the United States, Europe, Israel, Australia and other markets. Product maturity and regional ambition matter more than headquarters location.",
+      "International enterprise technology vendors with a commercially proven, differentiated product, established customers in their home markets and ambitions in Asia-Pacific. Our five areas of commercial focus are AI and automation, cybersecurity and digital trust, cloud infrastructure and IT operations, data and enterprise applications, and industrial and engineering technology. We work with vendors headquartered in the United States, Europe, Israel, Australia and other markets. Product maturity and regional ambition matter more than headquarters location.",
   },
   {
     question: "Can you help companies that already have an Asia-Pacific presence?",
@@ -307,7 +307,7 @@ export const generalFaqs: Faq[] = [
 /** Content for the regional partners page. */
 export const partnerTypes = [
   { title: "Software resellers", description: "Value-added resellers with enterprise customer relationships." },
-  { title: "Technology distributors", description: "Distributors building portfolios in infrastructure, security and data." },
+  { title: "Technology distributors", description: "Distributors building portfolios in security, cloud, data and AI." },
   { title: "System integrators", description: "Integrators whose projects create demand for specialist software." },
   { title: "Managed service providers", description: "MSPs that operate infrastructure, security or platforms for customers." },
   { title: "Cloud consulting companies", description: "Consultancies advising on cloud migration, architecture and cost." },

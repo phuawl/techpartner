@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { technologyCategories } from "@/content/technology";
+import { Info } from "lucide-react";
+import { technologyPillars, technologyPositioning } from "@/content/technology";
 import { primaryCta } from "@/content/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/page-hero";
@@ -9,9 +10,9 @@ import { Icon } from "@/components/ui/icon";
 import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI, Security, Cloud & Data Focus",
+  title: "Five Areas of Technology Focus",
   description:
-    "Asia-Pacific commercial development for AI infrastructure, cybersecurity, cloud-native, DevOps, observability, data and FinOps software vendors.",
+    "Differentiated enterprise technology we commercialise in Asia-Pacific: AI and automation, security, cloud and IT operations, data and applications, industrial.",
   path: "/technology-focus",
 });
 
@@ -22,14 +23,14 @@ const principles = [
   },
   {
     title: "Hold credible conversations with technical buyers",
-    body: "Platform teams, architects and security leaders expect a seller who understands their environment. Technical fluency earns the second meeting.",
+    body: "Architects, platform teams, security leaders and engineers expect a seller who understands their environment. Technical fluency earns the second meeting.",
   },
   {
     title: "Translate capability into business value",
-    body: "Infrastructure decisions are approved by executives and procurement. The business case — risk, cost, speed, resilience — has to be made in their terms.",
+    body: "Enterprise technology decisions are approved by executives and procurement. The business case — risk, cost, speed, resilience — has to be made in their terms.",
   },
   {
-    title: "Never overpromise",
+    title: "Represent the product accurately",
     body: "Knowing where a product does not fit is as important as knowing where it does. Accurate representation protects your reputation in a region where references travel.",
   },
 ];
@@ -39,12 +40,12 @@ export default function TechnologyFocusPage() {
     <>
       <PageHero
         eyebrow="Technology focus"
-        title="Specialists in the software that runs modern enterprises."
+        title="Differentiated enterprise technology, commercialised with technical depth."
         intro={
           <p>
-            We focus on infrastructure, security, data and AI software — categories where the buyer is often an
-            engineer, an architect or a CISO as well as an executive, and where representing the product well requires
-            genuine technical understanding.
+            We focus on technically sophisticated enterprise software and technology solutions: products with technical
+            buyers, multi-stakeholder evaluations and complex sales cycles. Five areas of commercial focus cover where
+            we are positioned to help vendors establish and grow in Asia-Pacific.
           </p>
         }
         crumbs={[{ name: "Technology Focus", path: "/technology-focus" }]}
@@ -52,40 +53,47 @@ export default function TechnologyFocusPage() {
         <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
       </PageHero>
 
-      <Section tone="white" labelledBy="principles-title">
+      <Section tone="white" labelledBy="criteria-title">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
             <SectionHeading
-              id="principles-title"
-              eyebrow="Why specialisation matters"
-              title="Complex products need technically fluent representation."
-              intro="Our leadership's engineering and software background shapes how we sell: with an understanding of how the product works, who uses it and what it replaces."
+              id="criteria-title"
+              eyebrow="What we look for"
+              title="Specialised, not limited to one category."
+              intro={technologyPositioning.statement}
               className="lg:col-span-5"
             />
-            <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:col-span-7">
-              {principles.map((p, i) => (
-                <li key={p.title} className="bg-white p-7">
-                  <span className="label-mono text-teal-ink">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-4 text-lg font-bold text-midnight">{p.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{p.body}</p>
-                </li>
-              ))}
-            </ul>
+            <div className="lg:col-span-7">
+              <MarkerList items={technologyPositioning.criteria} className="text-lg text-ink" />
+              <p className="mt-8 flex gap-3 rounded-md border border-line bg-canvas p-5 text-[0.9375rem] leading-relaxed text-ink-muted">
+                <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-teal-ink" />
+                <span>{technologyPositioning.scope}</span>
+              </p>
+            </div>
           </div>
         </Container>
       </Section>
 
-      <Section tone="canvas" labelledBy="categories-title" className="!pb-12">
+      <Section tone="canvas" labelledBy="principles-title" className="!pb-12">
         <Container>
           <SectionHeading
-            id="categories-title"
-            eyebrow="Seven areas of focus"
-            title="Where we concentrate."
-            intro="These are areas of specialisation — not products we currently represent, and not implementation services we provide."
+            id="principles-title"
+            eyebrow="Why it matters"
+            title="Complex products need technically fluent representation."
+            intro="Our leadership's engineering and software background shapes how we sell: with an understanding of how the product works, who uses it and what it replaces."
           />
-          <nav aria-label="Technology categories" className="mt-10">
+          <ol className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {principles.map((p, i) => (
+              <li key={p.title} className="border-t-2 border-line-strong pt-6">
+                <span className="label-mono text-teal-ink">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 text-lg font-bold text-midnight">{p.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{p.body}</p>
+              </li>
+            ))}
+          </ol>
+          <nav aria-label="Technology areas" className="mt-14">
             <ul className="flex flex-wrap gap-x-6 gap-y-3 border-y border-line py-5">
-              {technologyCategories.map((c) => (
+              {technologyPillars.map((c) => (
                 <li key={c.id}>
                   <Link href={`#${c.id}`} className="text-[0.9375rem] font-semibold text-teal-ink hover:underline">
                     {c.name}
@@ -99,8 +107,9 @@ export default function TechnologyFocusPage() {
 
       <div className="bg-canvas pb-24">
         <Container>
+          <h2 className="sr-only">Five areas of commercial focus</h2>
           <div className="space-y-6">
-            {technologyCategories.map((c, i) => (
+            {technologyPillars.map((c, i) => (
               <article
                 key={c.id}
                 id={c.id}
@@ -115,26 +124,28 @@ export default function TechnologyFocusPage() {
                         <span className="flex size-12 items-center justify-center rounded-md border border-teal/30 bg-teal/10">
                           <Icon name={c.icon} className="size-6 text-teal" />
                         </span>
-                        <span className="label-mono text-white/50">{String(i + 1).padStart(2, "0")} / 07</span>
+                        <span className="label-mono text-white/50">
+                          {String(i + 1).padStart(2, "0")} / {String(technologyPillars.length).padStart(2, "0")}
+                        </span>
                       </div>
-                      <h2 id={`${c.id}-title`} className="mt-8 text-2xl leading-tight font-bold">
+                      <h3 id={`${c.id}-title`} className="mt-8 text-2xl leading-tight font-bold">
                         {c.name}
-                      </h2>
+                      </h3>
                       <p className="mt-4 leading-relaxed text-mist">{c.summary}</p>
                     </div>
                   </div>
                   <div className="grid gap-8 p-8 lg:col-span-8 lg:grid-cols-2">
                     <div>
-                      <h3 className="label-mono text-ink-muted">Includes</h3>
+                      <h4 className="label-mono text-ink-muted">Areas of focus</h4>
                       <MarkerList items={c.areas} className="mt-4 text-[0.9375rem] text-ink" />
                     </div>
                     <div className="space-y-6">
                       <div>
-                        <h3 className="label-mono text-ink-muted">Typical regional buyers</h3>
+                        <h4 className="label-mono text-ink-muted">Typical regional buyers</h4>
                         <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink">{c.buyers}</p>
                       </div>
                       <div>
-                        <h3 className="label-mono text-teal-ink">How we help vendors</h3>
+                        <h4 className="label-mono text-teal-ink">How we help vendors</h4>
                         <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink">{c.howWeHelp}</p>
                       </div>
                     </div>
@@ -144,14 +155,14 @@ export default function TechnologyFocusPage() {
             ))}
           </div>
           <p className="mt-8 max-w-3xl text-sm leading-relaxed text-ink-muted">
-            Buyer descriptions are general observations about where demand for each category typically sits. They are
-            not claims about existing customer relationships.
+            Buyer descriptions are general observations about where demand for each area typically sits. They are not
+            claims about existing customer relationships.
           </p>
         </Container>
       </div>
 
       <CtaBand
-        title="Building in one of these categories?"
+        title="Building in one of these areas?"
         body="Tell us about your product and your regional ambitions, and we will explain where we see the opportunity and how we can help."
       />
     </>

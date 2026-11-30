@@ -12,7 +12,7 @@ import { ButtonLink, Container, MarkerList, Section, SectionHeading, TextLink } 
 export const metadata: Metadata = buildMetadata({
   title: "About Us: Technology Commercialisation",
   description:
-    "A Singapore-based enterprise technology commercialisation company helping global infrastructure software vendors enter and grow across Asia-Pacific.",
+    "A Singapore-based enterprise technology commercialisation company helping global technology vendors enter and grow across Asia-Pacific.",
   path: "/about",
 });
 
@@ -45,7 +45,7 @@ export default function AboutPage() {
         title="An enterprise technology commercialisation company, based in Singapore."
         intro={
           <p>
-            {siteConfig.name} helps international infrastructure, security, data and AI software companies build
+            {siteConfig.name} helps international enterprise technology companies build
             revenue across Asia-Pacific — from validating the opportunity to winning enterprise customers and
             developing regional partners.
           </p>
@@ -79,7 +79,7 @@ export default function AboutPage() {
             />
             <div className="space-y-5 text-lg leading-relaxed text-ink-muted lg:col-span-7">
               <p>
-                Asia-Pacific enterprises are investing in the same infrastructure, security and AI technologies as
+                Asia-Pacific enterprises are investing in the same advanced technologies as
                 their peers elsewhere. Between them and international vendors sits a gap that is easy to underestimate:
                 distance, time zones, unfamiliar buying processes and partner ecosystems that reward incumbents.
               </p>

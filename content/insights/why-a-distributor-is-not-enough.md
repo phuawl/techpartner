@@ -42,7 +42,7 @@ Distribution economics are generally built around fulfilling and scaling demand 
 
 ### Enterprise software needs specialist selling
 
-Infrastructure, security and data platforms are typically bought through multi-stakeholder processes involving architects, engineering teams, security reviews, proofs of concept and procurement. That kind of selling requires product knowledge, technical credibility and persistence over long cycles. Unless the distributor or its resellers have people dedicated to your product, it rarely happens on its own.
+Sophisticated enterprise platforms are typically bought through multi-stakeholder processes involving architects, engineering teams, security reviews, proofs of concept and procurement. That kind of selling requires product knowledge, technical credibility and persistence over long cycles. Unless the distributor or its resellers have people dedicated to your product, it rarely happens on its own.
 
 ### A few training sessions do not create confidence
 

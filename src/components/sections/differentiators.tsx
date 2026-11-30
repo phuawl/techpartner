@@ -20,7 +20,7 @@ export function AdvantagesSection({ detailed = false }: { detailed?: boolean }) 
             className="lg:col-span-7"
           />
           <p className="text-lg leading-relaxed text-mist lg:col-span-5">
-            Four capabilities, applied to one category of software: infrastructure, security, data and AI.
+            Four capabilities, applied to differentiated enterprise technology across five areas of focus.
           </p>
         </div>
 

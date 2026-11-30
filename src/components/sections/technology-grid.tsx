@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { technologyCategories, technologyHref } from "@/content/technology";
+import { technologyPillars, technologyHref } from "@/content/technology";
 import { Icon } from "@/components/ui/icon";
 import { Container, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
 
-/** Homepage technology focus: a statement column beside an open, ruled list. */
+/** Homepage technology focus: a statement column beside five concise pillars. */
 export function TechnologyGridSection() {
   return (
     <Section tone="dark" labelledBy="technology-title" className="overflow-hidden">
@@ -18,28 +18,28 @@ export function TechnologyGridSection() {
                 dark
                 eyebrow="Technology focus"
                 title="Built for companies shaping the future of enterprise technology."
-                intro="Infrastructure software is evaluated by engineers and approved by executives. Representing it well means understanding technical buyers, qualifying fit early and translating capability into business value."
+                intro="We focus on commercially proven, differentiated enterprise technology: sophisticated products, technical buyers and complex sales cycles that reward specialist commercial execution."
               />
               <TextLink href="/technology-focus" dark className="mt-8">
-                How we help in each category
+                Technology areas in detail
               </TextLink>
               <p className="mt-8 text-sm text-white/50">
-                Areas of specialisation — not products we currently represent.
+                Areas of commercial focus — not vendor relationships or authorised product portfolios.
               </p>
             </div>
           </div>
           <ul className="divide-y divide-white/10 border-y border-white/10 lg:col-span-7">
-            {technologyCategories.map((c) => (
-              <li key={c.id}>
+            {technologyPillars.map((p) => (
+              <li key={p.id}>
                 <Link
-                  href={technologyHref(c.id)}
+                  href={technologyHref(p.id)}
                   className="group grid grid-cols-[auto_1fr_auto] items-start gap-5 py-5 transition-colors"
                 >
-                  <Icon name={c.icon} className="mt-1 size-5 text-teal" />
+                  <Icon name={p.icon} className="mt-1 size-5 text-teal" />
                   <span>
-                    <span className="block text-lg font-semibold text-white group-hover:text-teal-300">{c.name}</span>
+                    <span className="block text-lg font-semibold text-white group-hover:text-teal-300">{p.name}</span>
                     <span className="mt-1.5 hidden font-mono text-xs leading-relaxed tracking-wide text-white/50 sm:block">
-                      {c.areas.join(" · ")}
+                      {p.areas.slice(0, 4).join(" · ")} · …
                     </span>
                   </span>
                   <ArrowUpRight
