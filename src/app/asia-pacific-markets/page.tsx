@@ -18,7 +18,7 @@ import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/co
 export const metadata: Metadata = buildMetadata({
   title: "Asia-Pacific Markets: A Singapore-Based Regional Commercial Model",
   description:
-    "How a Singapore-based enterprise technology sales organisation develops Asia-Pacific markets for international vendors: Southeast Asia as the initial focus, selective opportunities in Australia, New Zealand, India, Hong Kong and Taiwan, and partner-led routes for Japan and South Korea.",
+    "A Singapore-based regional model: Southeast Asia as the initial focus, selective opportunities across Asia-Pacific and partner-led routes for Japan and South Korea.",
   path: "/asia-pacific-markets",
 });
 

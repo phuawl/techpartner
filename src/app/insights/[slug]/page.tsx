@@ -135,7 +135,7 @@ async function ArticleView({ params }: { params: Promise<{ slug: string }> }) {
                 <p className="label-mono text-teal-ink">Complimentary · 30 minutes</p>
                 <p className="mt-3 text-lg font-bold text-midnight">Book an introductory call</p>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
-                  A candid conversation about your product, your regional ambitions and whether we can help.
+                  A conversation about your product, your regional ambitions and whether we can help.
                 </p>
                 <ButtonLink href={primaryCta.href} variant="dark" className="mt-6 w-full">
                   Get in touch

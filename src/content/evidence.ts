@@ -19,6 +19,7 @@
  */
 
 export type EvidenceKind =
+  | "research-report"
   | "case-study"
   | "engagement-report"
   | "market-opportunity-report"
@@ -39,11 +40,23 @@ export type EvidenceItem = {
   clientApproved?: boolean;
   /** Required for samples built on fictional or anonymised data. */
   illustrative?: boolean;
+  /**
+   * Optional downloadable file under /public (for example
+   * "/evidence/apac-security-buying-2027.pdf"). The build fails if the file
+   * does not exist, so a dead download link can never be published.
+   */
+  download?: { path: string; format: string };
 };
 
 export const evidence: EvidenceItem[] = [];
 
 export const evidenceKinds: Record<EvidenceKind, { plural: string; singular: string; description: string; requiresApproval: boolean }> = {
+  "research-report": {
+    plural: "Research reports",
+    singular: "Research report",
+    description: "Original Asia-Pacific technology market research, available to download.",
+    requiresApproval: false,
+  },
   "case-study": {
     plural: "Case studies",
     singular: "Case study",

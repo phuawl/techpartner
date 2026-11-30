@@ -62,7 +62,7 @@ A fractional sales partner is an experienced enterprise seller who works your te
 - **No entity requirement.** You can build pipeline before deciding whether a local entity is necessary.
 - **Evidence for the next decision.** After a few quarters, you have real pipeline data on which to base a hiring case — including a far clearer picture of what the permanent role should look like.
 
-## The limitations, honestly stated
+## Limitations to consider
 
 A fractional model is not right for everyone, and it has trade-offs:
 

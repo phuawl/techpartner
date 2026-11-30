@@ -43,11 +43,11 @@ export function LeadershipSection() {
             <SectionHeading
               id="leadership-title"
               eyebrow="Leadership"
-              title="Technical and commercial experience at the top of the company."
+              title="Engineering and enterprise sales experience."
               intro={
                 <p>
-                  Our leadership combines an engineering background with around 14 years in enterprise technology
-                  sales across infrastructure, open-source and industrial software.
+                  Our leadership brings an engineering background and approximately 14 years of individual enterprise
+                  technology sales experience across infrastructure, open-source and industrial software.
                 </p>
               }
             />

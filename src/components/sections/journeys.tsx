@@ -8,7 +8,7 @@ import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 /** Customer challenges: four starting points, laid out as an open row rather than boxed cards. */
 export function JourneysSection() {
   return (
-    <Section tone="canvas" labelledBy="journeys-title" className="!py-20 sm:!py-24">
+    <Section tone="white" labelledBy="journeys-title" className="!py-20 sm:!py-24">
       <Container>
         <SectionHeading
           id="journeys-title"

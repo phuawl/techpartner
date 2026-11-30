@@ -19,7 +19,7 @@ const discussion = [
   "Your product, positioning and current traction",
   "Your regional ambitions, timeline and constraints",
   "Which markets and segments look most promising",
-  "Whether — and how — we can help, stated candidly",
+  "Whether, and how, we can help",
 ];
 
 export default function ContactPage() {
@@ -39,7 +39,7 @@ export default function ContactPage() {
         intro={
           <p>
             A complimentary 30-minute conversation about your technology, your regional ambitions and the commercial
-            opportunity in Asia-Pacific. No obligation — if we are not the right fit, we will say so.
+            opportunity in Asia-Pacific. No obligation.
           </p>
         }
         crumbs={[{ name: "Contact", path: "/contact" }]}

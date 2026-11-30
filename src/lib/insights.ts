@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { Marked } from "marked";
 
@@ -87,6 +87,10 @@ function loadAll(): Article[] {
     const slug = file.replace(/\.md$/, "");
     const str = (k: string) => (typeof data[k] === "string" ? (data[k] as string) : "");
     if (!str("title") || !str("date")) throw new Error(`Insight ${file} needs a title and date`);
+    // A linked download must exist, so a dead link can never be published.
+    if (str("resource") && !existsSync(join(process.cwd(), "public", str("resource")))) {
+      throw new Error(`Insight ${file} links to a missing download: public${str("resource")}`);
+    }
     return {
       slug,
       title: str("title"),

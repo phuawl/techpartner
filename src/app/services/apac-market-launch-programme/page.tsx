@@ -67,8 +67,8 @@ export default function LaunchProgrammePage() {
           <SectionHeading
             id="structure-title"
             eyebrow="Illustrative 90-day structure"
-            title="Three phases, three review points."
-            intro="Each phase ends with a review, so you can adjust markets, accounts or messaging based on what the market is actually saying."
+            title="Three phases, three named deliverables."
+            intro="Each phase ends with a named deliverable and a review, so you can adjust markets, accounts or messaging based on what the market is saying."
           />
           <div className="mt-14">
             <LaunchTimeline detailed />

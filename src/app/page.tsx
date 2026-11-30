@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { getAllArticles } from "@/lib/insights";
 import { HomeHero } from "@/components/sections/home-hero";
 import { JourneysSection } from "@/components/sections/journeys";
+import { IdealVendorsSection } from "@/components/sections/ideal-vendors";
 import { ServicesRowsSection } from "@/components/sections/services-rows";
 import { TechnologyGridSection } from "@/components/sections/technology-grid";
 import { LaunchProgrammeSection } from "@/components/sections/launch-programme";
@@ -15,7 +16,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 export const metadata: Metadata = buildMetadata({
   title: `${siteConfig.name} | Enterprise Technology Commercialisation in Asia-Pacific`,
   description:
-    "Singapore-based enterprise technology commercialisation company. Market validation, outsourced enterprise sales and channel development for global infrastructure software vendors in Asia-Pacific.",
+    "Singapore-based enterprise technology commercialisation: market validation, sales leadership and channel development for software vendors across Asia-Pacific.",
   path: "/",
   absoluteTitle: true,
   hasOwnImage: true,
@@ -32,6 +33,7 @@ export default function HomePage() {
     <>
       <HomeHero />
       <JourneysSection />
+      <IdealVendorsSection tone="canvas" />
       <ServicesRowsSection />
       <TechnologyGridSection />
       <LaunchProgrammeSection />

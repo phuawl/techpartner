@@ -156,28 +156,6 @@ export default function AboutPage() {
 
       <LeadershipSection />
 
-      <Section tone="canvas" labelledBy="history-title" className="!py-16">
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-12">
-            <SectionHeading
-              id="history-title"
-              eyebrow="Leadership and company"
-              title="Individual experience, clearly attributed."
-              className="lg:col-span-5"
-            />
-            <p className="text-lg leading-relaxed text-ink-muted lg:col-span-7">
-              The experience described above belongs to our leadership as individuals; it is not {siteConfig.name}&apos;s
-              operating history. We publish client work, testimonials and research only when they are genuine and
-              approved. Case studies and research appear on our{" "}
-              <TextLink href="/insights" className="inline-flex">
-                Insights page
-              </TextLink>{" "}
-              as they become available.
-            </p>
-          </div>
-        </Container>
-      </Section>
-
       <CtaBand />
     </>
   );

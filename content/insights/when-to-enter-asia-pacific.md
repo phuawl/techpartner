@@ -52,7 +52,7 @@ Alongside internal readiness, there are external signals that suggest the timing
 
 ## Signals that suggest waiting
 
-It is equally important to recognise when the right decision is "not yet". In our experience, the following situations rarely improve by adding a new region:
+It is equally important to recognise when the right decision is "not yet". The following situations rarely improve by adding a new region:
 
 - You are still searching for product–market fit in your home market.
 - The product needs extensive on-site professional services and you have no implementation partner capacity in the region.
@@ -66,7 +66,7 @@ Waiting is not failure. Six months spent tightening your sales motion at home ca
 
 Asia-Pacific is not a single commercial market, and neither is Southeast Asia within it. Languages, legal systems, procurement norms, currencies, partner ecosystems and price expectations vary significantly from country to country. A plan that treats the whole region as one territory usually ends up thinly spread across all of it.
 
-Most vendors are better served by prioritising one or two markets first. Singapore is a common starting point: it is our home base, many multinational companies run regional operations from it, English is the language of business, and its enterprises tend to be early adopters of sophisticated infrastructure software. But Singapore alone may not be enough to support a regional business, and a strategy that never leaves Singapore can cap the opportunity. Our own initial focus is Singapore and Southeast Asia; other Asia-Pacific markets such as Australia, India or Hong Kong tend to call for a different approach, often partner-led. The second and third markets should be chosen deliberately — based on where your ideal customers actually are, where partners exist, and where the regulatory and language requirements match what you can support.
+Vendors are generally better served by prioritising one or two markets first. Singapore is a common starting point: it is our home base, many multinational companies run regional operations from it, English is the language of business, and its enterprises tend to be early adopters of sophisticated infrastructure software. But Singapore alone may not be enough to support a regional business, and a strategy that never leaves Singapore can cap the opportunity. Our own initial focus is Singapore and Southeast Asia; other Asia-Pacific markets such as Australia, India or Hong Kong tend to call for a different approach, often partner-led. The second and third markets should be chosen deliberately — based on where your ideal customers actually are, where partners exist, and where the regulatory and language requirements match what you can support.
 
 ## A staged entry reduces the cost of being wrong
 
@@ -101,4 +101,4 @@ If you can answer most of these with confidence, the timing may well be right. I
 
 The best time to enter Asia-Pacific is when your sales motion is repeatable, your product can be sold and supported at a distance, and you are prepared to learn market by market rather than all at once. The size of the region matters — but readiness, sequencing and patience matter more.
 
-If you are weighing up the region and would like a candid second opinion, we offer a complimentary [introductory call](/contact).
+If you are weighing up the region and would like a second opinion, we offer a complimentary [introductory call](/contact).

@@ -1,4 +1,3 @@
-import { siteConfig } from "@/config/site";
 import { advantages } from "@/content/company";
 import { Icon } from "@/components/ui/icon";
 import { Container, MarkerList, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
@@ -16,8 +15,8 @@ export function AdvantagesSection({ detailed = false }: { detailed?: boolean }) 
           <SectionHeading
             id="why-title"
             dark
-            eyebrow={`Why ${siteConfig.name}`}
-            title="Why technology vendors choose Asia Technology Partners."
+            eyebrow="Why us"
+            title="Why work with Asia Technology Partners?"
             className="lg:col-span-7"
           />
           <p className="text-lg leading-relaxed text-mist lg:col-span-5">

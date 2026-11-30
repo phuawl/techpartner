@@ -85,7 +85,7 @@ Almost all copy lives in typed data files, so most edits do not touch components
 | --- | --- |
 | Company name, tagline, positioning, location | `src/config/site.ts` |
 | Leadership experience: education, A*STAR, previous employers (roles and periods optional), verified achievements; future team members and country representatives | `src/content/leadership.ts` |
-| Credibility assets: case studies, engagement reports, sample market reports, target-account strategies, pipeline dashboards, channel frameworks (empty until genuine) | `src/content/evidence.ts`; reusable components in `src/components/credibility/` |
+| Credibility assets: downloadable research reports, case studies, engagement reports, sample market reports, target-account strategies, pipeline dashboards, channel frameworks (empty until genuine) | `src/content/evidence.ts`; reusable components in `src/components/credibility/` |
 | Leadership name, title, LinkedIn | environment variables (see below) or `src/content/leadership.ts` |
 | APAC Market Launch Programme (90-day phases, deliverables, milestones, FAQs) | `src/content/launch-programme.ts` |
 | Insights topics (Asia-Pacific Technology Intelligence taxonomy) | `src/content/insight-topics.ts` |
@@ -250,7 +250,7 @@ The site is built around the company, not any individual, so it can grow without
 
 | Future need | How to add it |
 | --- | --- |
-| Case studies, engagement reports and samples | Add entries to `src/content/evidence.ts`. Case studies and engagement reports need `clientApproved: true`; samples must set `illustrative: true` and always display "Illustrative sample — not client data". Sections render only when items exist (Insights; sample kinds also on the launch programme page). `PipelineDashboard` in `src/components/credibility/evidence.tsx` renders sample or approved pipeline data. Never invent client data |
+| Case studies, engagement reports and samples | Add entries to `src/content/evidence.ts`. Case studies and engagement reports need `clientApproved: true`; samples must set `illustrative: true` and always display "Illustrative sample — not client data". Sections render only when items exist (Insights; sample kinds also on the launch programme page). `PipelineDashboard` in `src/components/credibility/evidence.tsx` renders sample or approved pipeline data. Add `download: { path: "/evidence/report.pdf", format: "PDF" }` for a downloadable file and put it in `public/evidence/`; the build fails if the file is missing, so a dead link can never ship. Never invent client data |
 | Employees | Append real people to `team` in `src/content/leadership.ts`; they appear on the About page |
 | Country-level representatives | Append to `regionalRepresentatives` in `src/content/leadership.ts`; add a market page under `src/app/asia-pacific-markets/` if warranted |
 | Technology partnerships and vendor pages | `src/content/vendors.ts` + `src/app/vendors/[slug]/page.tsx`; add a "Technology partners" item to `mainNav`. Publish only once agreements exist |

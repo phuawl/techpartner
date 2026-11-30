@@ -156,7 +156,7 @@ export const services: Service[] = [
       "A clear recommendation with stated confidence and assumptions",
     ],
     engagementModel:
-      "Typically a fixed-scope project, scoped by the number of markets and the depth of buyer research. Many vendors use it as the first phase of a Fractional APAC Sales Leadership engagement.",
+      "Typically a fixed-scope project, scoped by the number of markets and the depth of buyer research. It works well as the first phase of a Fractional APAC Sales Leadership engagement.",
     faqs: [
       {
         question: "Is this just a market research report?",
@@ -171,7 +171,7 @@ export const services: Service[] = [
       {
         question: "Can you validate more than one market at once?",
         answer:
-          "Yes. Most vendors assess two to four candidate markets and then prioritise one or two for initial execution. Scope and duration scale with the number of markets.",
+          "Yes. A typical scope assesses two to four candidate markets, then prioritises one or two for initial execution. Scope and duration scale with the number of markets.",
       },
     ],
     related: ["fractional-apac-sales-leadership", "asia-pacific-channel-development"],
@@ -398,7 +398,7 @@ export const services: Service[] = [
       {
         title: "Ongoing channel performance management",
         description:
-          "Regular partner business reviews, activity tracking and a candid assessment of which partnerships deserve more investment.",
+          "Regular partner business reviews, activity tracking and a clear assessment of which partnerships deserve more investment.",
       },
     ],
     deliverables: [
@@ -452,7 +452,7 @@ export const services: Service[] = [
       {
         question: "Can you work with our existing distributor?",
         answer:
-          "Yes. We often start by understanding why existing partners are underperforming — portfolio priorities, enablement gaps, margin structure or a lack of joint pipeline — and work to reactivate them before recruiting new partners.",
+          "Yes. We start by understanding why existing partners are underperforming — portfolio priorities, enablement gaps, margin structure or a lack of joint pipeline — and work to reactivate them before recruiting new partners.",
       },
       {
         question: "Do you resell our product?",

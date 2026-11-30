@@ -1,5 +1,7 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { evidenceKinds, publishedEvidence, type EvidenceItem, type EvidenceKind } from "@/content/evidence";
 import { formatDate } from "@/lib/insights";
 import { Container, Section, SectionHeading } from "@/components/ui/primitives";
@@ -11,6 +13,15 @@ export function IllustrativeLabel() {
       Illustrative sample — not client data
     </span>
   );
+}
+
+/** Fails the build if a published item points at a download that does not exist. */
+function assertDownloadsExist(items: EvidenceItem[]) {
+  for (const e of items) {
+    if (e.download && !existsSync(join(process.cwd(), "public", e.download.path))) {
+      throw new Error(`Evidence "${e.slug}" links to a missing download: public${e.download.path}`);
+    }
+  }
 }
 
 export function EvidenceCard({ item }: { item: EvidenceItem }) {
@@ -27,6 +38,16 @@ export function EvidenceCard({ item }: { item: EvidenceItem }) {
         <div className="mt-4">
           <IllustrativeLabel />
         </div>
+      )}
+      {item.download && (
+        <a
+          href={item.download.path}
+          download
+          className="relative z-10 mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-ink hover:underline"
+        >
+          <Download aria-hidden="true" className="size-4" />
+          Download ({item.download.format})
+        </a>
       )}
       <div className="mt-auto flex items-center justify-between pt-6 text-sm text-ink-muted">
         <time dateTime={item.date}>{formatDate(item.date)}</time>
@@ -55,6 +76,7 @@ export function EvidenceSection({
 }) {
   const items = publishedEvidence(kinds);
   if (items.length === 0) return null;
+  assertDownloadsExist(items);
   return (
     <Section tone={tone} labelledBy="evidence-title">
       <Container>

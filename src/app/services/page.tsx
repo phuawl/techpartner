@@ -9,6 +9,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/page-hero";
 import { ServicesOverviewSection } from "@/components/sections/services-overview";
 import { ProcessSection } from "@/components/sections/process";
+import { IdealVendorsSection } from "@/components/sections/ideal-vendors";
 import { LaunchProgrammeSection } from "@/components/sections/launch-programme";
 import { FaqSection } from "@/components/sections/faq";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -37,6 +38,11 @@ const paths = [
     situation: "Need evidence before committing any selling effort",
     route: [short("asia-pacific-market-validation"), launch],
     note: "Research and buyer conversations first; active selling once the opportunity is clear.",
+  },
+  {
+    situation: "Already in Asia-Pacific, but short on sales coverage or reach",
+    route: [short("fractional-apac-sales-leadership"), short("asia-pacific-channel-development")],
+    note: "Add dedicated sales coverage and demand generation, and activate channel partners alongside your existing team.",
   },
   {
     situation: "Regional interest or customers, but no dedicated coverage",
@@ -83,6 +89,8 @@ export default function ServicesPage() {
         <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
       </PageHero>
 
+      <IdealVendorsSection tone="canvas" />
+
       <LaunchProgrammeSection />
 
       <ServicesOverviewSection
@@ -96,7 +104,7 @@ export default function ServicesPage() {
             id="paths-title"
             eyebrow="Where to start"
             title="Different starting points, one commercial objective."
-            intro="You do not need all three services. Most vendors start with one and add others as the regional business develops."
+            intro="You do not need all three services. Start with one and add others as your regional business develops."
           />
           <div className="mt-12 overflow-hidden rounded-lg border border-line">
             {paths.map((p, i) => (

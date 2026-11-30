@@ -51,7 +51,7 @@ export const markets: Market[] = [
     hub: "Singapore",
     role: "Our base and the regional hub",
     summary:
-      "Many multinational companies run Asia-Pacific or Southeast Asia operations from Singapore, so regional buying decisions and budgets are often influenced here. A technically sophisticated market and, for many vendors, the natural first step.",
+      "Many multinational companies run Asia-Pacific or Southeast Asia operations from Singapore, so regional buying decisions and budgets are often influenced here. A technically sophisticated market and a natural first step into the region.",
     buyers: [
       "Banks, insurers and other financial institutions",
       "Government and government-linked organisations",
@@ -84,7 +84,7 @@ export const markets: Market[] = [
     considerations: [
       "Government-linked companies are significant enterprise buyers in several sectors.",
       "Local partners often play an important role in procurement and delivery.",
-      "Proximity to Singapore makes Malaysia a practical early second market for many vendors.",
+      "Proximity to Singapore makes Malaysia a practical early second market.",
     ],
   },
   {
@@ -196,7 +196,7 @@ export const selectiveMarkets: SelectiveMarket[] = [
     name: "Australia",
     hub: "Sydney and Melbourne",
     summary:
-      "A mature enterprise market with sophisticated security, cloud and data buyers and a strong integrator ecosystem. Many vendors already cover it from a local Asia-Pacific team.",
+      "A mature enterprise market with sophisticated security, cloud and data buyers and a strong integrator ecosystem. It is often covered by a vendor's existing local Asia-Pacific team.",
     whenItFits:
       "Where a vendor's Australian team needs support on specific regional accounts, or where Singapore-based coverage complements an existing ANZ presence.",
   },

@@ -34,11 +34,15 @@ export const launchProgramme = {
         "Competitive analysis",
         "Territory planning",
       ],
+      keyDeliverable: {
+        name: "APAC Market Opportunity Report and territory strategy",
+        summary: "A written assessment of where to focus first, and the plan for reaching those buyers.",
+      },
       deliverables: [
-        "Territory plan with priority markets and segments",
+        "Priority markets, segments and regional ideal customer profile",
         "Named target-account list with rationale",
         "Competitive landscape summary",
-        "Agreed messaging and outreach plan",
+        "Territory strategy and outreach plan",
       ],
       milestone: {
         day: "Day 30",
@@ -56,10 +60,15 @@ export const launchProgramme = {
         "Opportunity qualification",
         "Potential channel partner engagement",
       ],
+      keyDeliverable: {
+        name: "Commercial Opportunity Register and partner assessment",
+        summary: "A live record of every account and opportunity engaged, and a view of which partners could extend your reach.",
+      },
       deliverables: [
-        "Weekly activity and pipeline updates",
-        "Qualified opportunities recorded in your CRM",
-        "Partner conversation summaries",
+        "Accounts engaged, stakeholders and qualification status",
+        "Opportunities, stages and next steps, recorded in your CRM",
+        "Assessment of channel partners engaged: fit, interest and capability",
+        "Buyer feedback captured to date",
       ],
       milestone: {
         day: "Day 60",
@@ -77,10 +86,15 @@ export const launchProgramme = {
         "Pipeline review",
         "Recommendations for further investment",
       ],
+      keyDeliverable: {
+        name: "Pipeline assessment and APAC Commercial Growth Plan",
+        summary: "An evidence-based view of the pipeline, and a plan for what to do next.",
+      },
       deliverables: [
-        "Pipeline review with stages and next steps",
-        "Market feedback report: buyers, competitors, pricing and partners",
-        "Recommendation to extend, expand, adjust or stop",
+        "Pipeline assessment: stages, risks and buyer feedback",
+        "Recommended markets, resourcing and partner route",
+        "Twelve-month APAC commercial growth plan",
+        "Recommendation: extend, expand, adjust or stop",
       ],
       milestone: {
         day: "Day 90",
@@ -127,12 +141,12 @@ export const launchProgramme = {
 
   /** What we commit to: activities and deliverables. */
   weCommitTo: [
-    "A territory plan with named target accounts, delivered by day 30",
+    "APAC Market Opportunity Report and territory strategy, by day 30",
     "Outreach, discovery conversations and opportunity qualification across days 31–60",
+    "Commercial Opportunity Register and partner assessment, by day 60",
     "Weekly activity and pipeline reporting, in your CRM or a shared tracker",
-    "Three review meetings at days 30, 60 and 90",
-    "A written market feedback report and pipeline review by day 90",
-    "A clear recommendation on whether, and how, to continue",
+    "Pipeline assessment and APAC Commercial Growth Plan, by day 90",
+    "Three review meetings, at days 30, 60 and 90",
   ],
 
   /** What depends on the market: never guaranteed. */
@@ -149,12 +163,12 @@ export const launchProgramme = {
   ],
 
   day90Package: [
-    "Territory plan and target-account list",
-    "Competitive landscape summary",
+    "APAC Market Opportunity Report and territory strategy",
+    "Commercial Opportunity Register and partner assessment",
+    "Pipeline assessment and APAC Commercial Growth Plan",
     "Qualified opportunities recorded in your CRM",
-    "Partner conversation summaries",
-    "Market feedback report",
-    "Pipeline review and investment recommendation",
+    "Weekly activity and pipeline reports",
+    "Market feedback and partner conversation summaries",
   ],
 
   commitment:
@@ -172,7 +186,7 @@ export const launchProgramme = {
     {
       question: "How many markets can the programme cover?",
       answer:
-        "Most vendors focus on one or two markets — typically Singapore plus one other, or a defined set of named accounts — so that outreach is deep enough to be meaningful. Covering more markets in 90 days reduces depth in each, and our initial operational focus is Singapore and Southeast Asia. Other Asia-Pacific markets are considered case by case, direct or partner-led.",
+        "We recommend one or two markets — typically Singapore plus one other, or a defined set of named accounts — so that outreach is deep enough to be meaningful. Covering more markets in 90 days reduces depth in each, and our initial operational focus is Singapore and Southeast Asia. Other Asia-Pacific markets are considered case by case, direct or partner-led.",
     },
     {
       question: "How is this different from Market Validation?",

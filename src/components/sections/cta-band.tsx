@@ -6,7 +6,7 @@ import { ButtonLink, Container } from "@/components/ui/primitives";
 const discussionPoints = [
   "Your product, current traction and regional ambitions",
   "Which markets and segments look most promising",
-  "Whether — and how — we can help, stated candidly",
+  "Whether, and how, we can help",
 ];
 
 type Cta = { label: string; href: string };
@@ -19,7 +19,7 @@ const partnerPoints = [
 
 export function CtaBand({
   title = "Ready to build your Asia-Pacific business?",
-  body = "Tell us about your technology and regional ambitions. We will give you a candid view of the opportunity — and whether we are the right partner to pursue it.",
+  body = "Tell us about your technology and regional ambitions. We will give you a clear view of the opportunity and whether we are the right partner to pursue it.",
   primary = primaryCta,
   secondary = enquiryCta,
   aside = "vendor",
@@ -76,7 +76,7 @@ export function CtaBand({
               <p className="mt-6 border-t border-white/10 pt-5 text-sm text-mist">
                 {aside === "partner"
                   ? "There is no fee to be considered as a partner."
-                  : "No obligation. If we are not the right fit, we will say so."}
+                  : "No obligation."}
               </p>
             </div>
           </div>

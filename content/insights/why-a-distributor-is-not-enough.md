@@ -63,7 +63,7 @@ A productive channel in enterprise software typically combines several elements,
 - **Enablement through live opportunities**, not only through training sessions.
 - **Clear rules of engagement**: deal registration, pricing, territory and the circumstances in which you sell direct.
 - **Joint account plans** with named accounts, owners and next steps.
-- **A partner management cadence** — regular pipeline reviews and candid quarterly business reviews.
+- **A partner management cadence** — regular pipeline reviews and quarterly business reviews.
 
 ## Understanding partner roles
 

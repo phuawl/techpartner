@@ -30,9 +30,14 @@ export function LaunchTimeline({ detailed = false }: { detailed?: boolean }) {
           </div>
           <h3 className="mt-4 text-xl font-bold text-midnight md:mt-3">{phase.name}</h3>
           <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{phase.activities.join(" · ")}</p>
+          <div className="mt-5 rounded-md border border-teal-ink/25 bg-teal-50 p-4">
+            <p className="label-mono text-teal-ink">Deliverable · {phase.milestone.day}</p>
+            <p className="mt-2 leading-snug font-bold text-midnight">{phase.keyDeliverable.name}</p>
+            {detailed && <p className="mt-2 text-sm leading-relaxed text-ink-muted">{phase.keyDeliverable.summary}</p>}
+          </div>
           {detailed && (
             <div className="mt-6">
-              <p className="label-mono text-ink-muted">Deliverables</p>
+              <p className="label-mono text-ink-muted">Contents</p>
               <ul className="mt-3 space-y-2 text-[0.9375rem] text-ink">
                 {phase.deliverables.map((d) => (
                   <li key={d} className="flex gap-2.5">

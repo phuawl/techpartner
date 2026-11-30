@@ -87,8 +87,34 @@ export const processStages: {
   },
 ];
 
+/** Who the company is positioned to serve. Used on the homepage and Services page. */
+export const idealVendors = {
+  profile: [
+    "Commercially proven infrastructure, security, data or AI software, with reference customers in your home market",
+    "A product sold to technical and business buyers through considered, multi-stakeholder evaluations",
+    "Headquartered in the United States, Europe, Israel, Australia or elsewhere",
+    "Ambition to grow in Asia-Pacific, with solutions engineering available to support evaluations",
+  ],
+  entering: {
+    title: "Entering Asia-Pacific",
+    body: "No regional presence yet. Validate the opportunity, choose a first market and build initial pipeline.",
+    href: "/services/apac-market-launch-programme",
+    cta: "APAC Market Launch Programme",
+  },
+  present: {
+    title: "Already present in Asia-Pacific",
+    body: "A regional team, a distributor or a few customers — but a need for more coverage, demand or reach.",
+    needs: [
+      { label: "Additional sales coverage", href: "/services/fractional-apac-sales-leadership" },
+      { label: "Customer demand generation", href: "/services/fractional-apac-sales-leadership" },
+      { label: "Channel development", href: "/services/asia-pacific-channel-development" },
+      { label: "Geographic expansion", href: "/services/asia-pacific-market-validation" },
+    ],
+  },
+};
+
 export const processNote =
-  "We commit to clear activity, transparent reporting and agreed deliverables. Commercial outcomes also depend on product–market fit, pricing, competition and buyer timing — and we will be candid with you about all four.";
+  "We commit to clear activity, transparent reporting and agreed deliverables. Commercial outcomes also depend on product–market fit, pricing, competition and buyer timing — and we report on all four.";
 
 /**
  * The four competitive advantages. `summary` is used on the homepage;
@@ -138,7 +164,7 @@ export const advantages: { icon: IconName; title: string; summary: string; detai
     icon: "user",
     title: "Senior-level commercial execution and direct accountability",
     summary:
-      "Senior commercial leadership, with an engineering background and approximately 14 years of individual experience in enterprise technology sales, is directly accountable for pipeline and reporting.",
+      "Engagements are led by a senior enterprise sales professional with an engineering background and approximately 14 years of individual technology sales experience, directly accountable for pipeline and reporting.",
     detail:
       "Each engagement has dedicated regional sales leadership with direct commercial accountability: one senior point of contact for your sales leaders, weekly reporting against agreed measures and ownership of the opportunity plan. We do not represent directly competing products at the same time, so your account has our full commercial focus.",
     points: [
@@ -239,7 +265,7 @@ export const generalFaqs: Faq[] = [
   {
     question: "Can you help companies that already have an Asia-Pacific presence?",
     answer:
-      "Yes. Many vendors have a team in Sydney, Tokyo or Bengaluru, or a few customers in the region, but little dedicated coverage of Singapore and Southeast Asia. We can add that coverage, follow up inbound demand, develop existing accounts and work with your current distributors or resellers.",
+      "Yes. If you already have a team in Sydney, Tokyo or Bengaluru, a distributor, or a few customers in the region, we can add sales coverage, customer demand generation, channel development or expansion into new markets. We work alongside your existing team and partners, and start by understanding what is already in place.",
   },
   {
     question: "Do we need to establish a Singapore office first?",
@@ -274,7 +300,7 @@ export const generalFaqs: Faq[] = [
   {
     question: "How do we get started?",
     answer:
-      "Book a complimentary introductory call. We will talk through your product, current traction and regional ambitions, and give you a candid view of whether and how we can help. Many vendors then start with the 90-day APAC Market Launch Programme; others go straight to one of the core services.",
+      "Book a complimentary introductory call. We will talk through your product, current traction and regional ambitions, and give you a clear view of whether and how we can help. You can then start with the 90-day APAC Market Launch Programme or go straight to one of the core services.",
   },
 ];
 

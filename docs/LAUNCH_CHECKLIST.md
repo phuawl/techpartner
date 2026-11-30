@@ -45,7 +45,7 @@ Claims that are **not** made anywhere on the site: client names, testimonials, c
 
 ## 3b. Credibility assets
 
-`src/content/evidence.ts` is empty by design. Add genuine, approved case studies or clearly labelled samples when they exist; no section appears until then.
+`src/content/evidence.ts` is empty by design. Add genuine research reports, approved case studies or clearly labelled samples when they exist; no section appears until then. Downloads go in `public/evidence/` and the build fails if a linked file is missing. The same check applies to Insights articles with a `resource:` download.
 
 ## 4. Verified in this build
 
