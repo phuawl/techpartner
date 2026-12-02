@@ -56,7 +56,7 @@ None of these are reasons not to hire. They are reasons to make sure you are hir
 
 ## What a fractional sales partner offers
 
-A fractional sales partner is an experienced enterprise seller who works your territory for an agreed share of time, as part of your commercial organisation. Done well, the model offers:
+A fractional sales partner provides experienced enterprise sales execution in your territory, at an agreed level of commitment, as part of your commercial organisation. Done well, the model offers:
 
 - **Speed.** Selling can begin after a focused onboarding period, without a recruitment process.
 - **Existing regional context.** A partner based in the region brings market knowledge and an understanding of local buying behaviour from the first week.

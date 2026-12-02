@@ -67,11 +67,11 @@ export const team: LeadershipProfile[] = [];
 export const regionalRepresentatives: { name: string; country: string; summary: string }[] = [];
 
 export const experienceDisclaimer =
-  "Professional experience of our leadership. Previous employers are not clients, partners or references.";
+  "This is the professional background of our leadership, not the company's operating history. Previous employers are not clients, partners or references.";
 
 /** Short, truthful credibility points used across the site. */
 export const leadershipHighlights = [
   { label: "Engineering background", detail: "Electrical engineering and software engineering" },
-  { label: "Enterprise sales experience", detail: "Approximately 14 years of individual enterprise technology sales experience" },
+  { label: "Enterprise sales experience", detail: "Approximately 14 years in enterprise technology sales" },
   { label: "Software industry expertise", detail: "Infrastructure, open-source and industrial software" },
 ];

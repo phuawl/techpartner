@@ -23,7 +23,7 @@ const principles = [
   },
   {
     title: "Hold credible conversations with technical buyers",
-    body: "Architects, platform teams, security leaders and engineers expect a seller who understands their environment. Technical fluency earns the second meeting.",
+    body: "Architects, platform teams, security leaders and engineers expect conversations grounded in their environment. Technical fluency earns the second meeting.",
   },
   {
     title: "Translate capability into business value",
@@ -80,7 +80,7 @@ export default function TechnologyFocusPage() {
             id="principles-title"
             eyebrow="Why it matters"
             title="Complex products need technically fluent representation."
-            intro="Our leadership's engineering and software background shapes how we sell: with an understanding of how the product works, who uses it and what it replaces."
+            intro="We combine technical understanding with commercial expertise: how the product works, who uses it, what it replaces and why a business should buy it."
           />
           <ol className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((p, i) => (

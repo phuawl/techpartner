@@ -161,14 +161,14 @@ export const advantages: { icon: IconName; title: string; summary: string; detai
     ],
   },
   {
-    icon: "user",
-    title: "Senior-level commercial execution and direct accountability",
+    icon: "briefcase",
+    title: "Structured commercial execution and direct accountability",
     summary:
-      "Engagements are led by a senior enterprise sales professional with an engineering background and approximately 14 years of individual technology sales experience, directly accountable for pipeline and reporting.",
+      "Enterprise sales expertise and technical understanding, applied through a structured process with direct accountability for pipeline and reporting.",
     detail:
-      "Each engagement has dedicated regional sales leadership with direct commercial accountability: one senior point of contact for your sales leaders, weekly reporting against agreed measures and ownership of the opportunity plan. We do not represent directly competing products at the same time, so your account has our full commercial focus.",
+      "Each engagement follows a structured commercial process with direct accountability: a clear point of contact for your sales leaders, weekly reporting against agreed measures and ownership of the opportunity plan. We do not represent directly competing products at the same time, so your account has our full commercial focus.",
     points: [
-      "Dedicated regional sales leadership, accountable for agreed measures",
+      "Direct accountability for agreed measures and reporting",
       "Technical expertise to qualify opportunities and support evaluations",
       "Full commercial focus: no directly competing products",
     ],

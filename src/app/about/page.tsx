@@ -19,7 +19,7 @@ export const metadata: Metadata = buildMetadata({
 const methodology = [
   { title: "Structured engagement", body: "A defined sequence — discover, validate, develop, execute, scale — with a review point at each stage." },
   { title: "Market and technology intelligence", body: "Account research, competitive analysis and buyer feedback, captured and reported rather than left in anyone's head." },
-  { title: "Direct commercial accountability", body: "Agreed measures, weekly reporting and a single accountable lead for every engagement." },
+  { title: "Direct commercial accountability", body: "Agreed measures, weekly reporting and clear accountability for every engagement." },
   { title: "Direct and partner-led reach", body: "Enterprise selling and partner development managed together, chosen per vendor and per market." },
 ];
 

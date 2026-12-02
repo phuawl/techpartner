@@ -4,12 +4,12 @@ import { launchProgramme } from "@/content/launch-programme";
 import { HeroNetworkMap } from "@/components/geo/hero-network-map";
 import { ButtonLink, Container } from "@/components/ui/primitives";
 
-const proofPoints = ["Singapore-based", "Senior-level sales leadership", "Full-cycle enterprise sales"];
+const proofPoints = ["Singapore-based", "Direct commercial accountability", "Full-cycle enterprise sales"];
 
 const strip: { icon: IconName; title: string; detail: string }[] = [
   { icon: "pin", title: "Singapore-based", detail: "Regional commercial focus across Asia-Pacific" },
-  { icon: "clock", title: "~14 years in enterprise sales", detail: "Individual enterprise technology sales experience, with an engineering background" },
-  { icon: "cpu", title: "Technology specialists", detail: "Differentiated enterprise technology, with an engineering background" },
+  { icon: "briefcase", title: "Enterprise sales expertise", detail: "Complex, multi-stakeholder enterprise sales execution." },
+  { icon: "cpu", title: "Technology specialists", detail: "Combining technical understanding with commercial expertise." },
   { icon: "layers", title: "Full-cycle sales", detail: "From market validation to pipeline, partners and revenue" },
 ];
 

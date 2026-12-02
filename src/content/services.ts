@@ -182,7 +182,7 @@ export const services: Service[] = [
     shortName: "Fractional Sales Leadership",
     flagship: true,
     icon: "target",
-    headline: "A senior Asia-Pacific sales leader on your team, without the fixed cost of a regional hire.",
+    headline: "Dedicated Asia-Pacific sales leadership, without the fixed cost of a regional hire.",
     summary:
       "Dedicated, Singapore-based sales leadership that operates as an extension of your commercial team — building pipeline, engaging enterprise buyers and managing opportunities through to close.",
     outcome:
@@ -197,7 +197,7 @@ export const services: Service[] = [
       "Outsourced Asia-Pacific sales leadership for enterprise technology vendors, based in Singapore: build pipeline, engage buyers and manage deals to close.",
     intro: [
       "Hiring a senior regional sales leader is a significant commitment. Recruitment takes time, the cost is fixed from day one, and the new hire must learn your product while building pipeline from nothing. If the market or the hire does not work out, the setback is measured in quarters.",
-      "Fractional APAC Sales Leadership gives you an experienced, technically fluent enterprise seller working your territory as part of your commercial organisation. We represent your product to regional buyers, build and qualify pipeline, coordinate your technical team for demonstrations and proofs of concept, and manage opportunities through negotiation — reporting into your sales leadership with the discipline you expect from your own team.",
+      "Fractional APAC Sales Leadership gives you technically informed enterprise sales execution in your territory, as part of your commercial organisation. We represent your product to regional buyers, build and qualify pipeline, coordinate your technical team for demonstrations and proofs of concept, and manage opportunities through negotiation — reporting into your sales leadership with the discipline you expect from your own team.",
       "It is designed to prove or disprove the regional opportunity with real pipeline, and to give you a sound basis for deciding when, where and whom to hire permanently.",
     ],
     forYouIf: [
@@ -502,7 +502,7 @@ export const hireVsFractional = [
   {
     dimension: "Technical fluency",
     hire: "Often traded off against regional experience",
-    fractional: "Engineering background and an enterprise infrastructure focus",
+    fractional: "Technical understanding combined with enterprise sales expertise",
   },
   {
     dimension: "Path to scale",

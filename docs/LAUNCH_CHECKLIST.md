@@ -28,11 +28,11 @@ The site states only what was supplied in the briefs. Please confirm each, or te
 
 | Claim | Where it appears | Notes |
 | --- | --- | --- |
-| Electrical Engineering degree, National University of Singapore | Home (credentials strip), About | Wording avoids naming the degree level |
-| Former software engineer at A*STAR | Home, About | |
-| Approximately 14 years in enterprise technology sales | Home strip, About, Why Us | Always attributed to the leadership's individual experience, never to the company. The site does not state any management title or period |
+| Electrical Engineering degree, National University of Singapore | About | Wording avoids naming the degree level |
+| Former software engineer at A*STAR | About | |
+| Approximately 14 years in enterprise technology sales | About (leadership section) only | Stated as leadership background, explicitly not the company's operating history |
 | Previous employers: AspenTech, Autonomy, CallidusCloud, Oracle, Sitecore, SUSE | About | Shown alphabetically as text only, with a disclaimer that they are not clients or partners. Add roles and periods in `founder.ts` to turn the list into a dated timeline |
-| Career order: education → A*STAR → enterprise sales | About (career path) | Assumed from the brief; confirm |
+| Career order: education → A*STAR → enterprise sales | Not shown as a timeline | Assumed from the brief; confirm if a dated timeline is added |
 | Experience of "long, multi-stakeholder cycles with technical evaluations and formal procurement" | About | General description of enterprise sales at these vendors; confirm it is accurate |
 | Technology focus: five pillars (AI and automation; cybersecurity and digital trust; cloud infrastructure and IT operations; data and enterprise applications; industrial and engineering technology) | Home, Technology Focus, About, Why Us | Presented as areas of commercial focus only, with an explicit statement that no vendor relationships, authorised portfolios, implementation, engineering, hardware or managed services are offered. Confirm you are comfortable commercialising across all five |
 | Geographic coverage: initial focus Singapore, Malaysia, Indonesia, Thailand, Vietnam, Philippines; selective Australia, New Zealand, India, Hong Kong, Taiwan; Japan and South Korea as potential partner-led markets | Home, Markets, FAQs, hero map | Described as target markets only; the site states no offices, staff, relationships or implementation partners outside Singapore. Confirm that the leadership is willing to take selective opportunities in the five selective markets |
