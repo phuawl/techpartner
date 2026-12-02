@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/technology-focus", priority: 0.8 },
     { path: "/asia-pacific-markets", priority: 0.8 },
     { path: "/why-us", priority: 0.7 },
+    { path: "/resources", priority: 0.7 },
     { path: "/insights", priority: 0.7 },
     { path: "/about", priority: 0.7 },
     { path: "/partners", priority: 0.5 },

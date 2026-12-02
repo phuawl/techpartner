@@ -18,7 +18,7 @@ export const journeys: {
   {
     step: "01",
     title: "Enter Asia-Pacific",
-    description: "Validate demand and establish an initial market-entry strategy.",
+    description: "Validate demand and decide where and how to commercialise first.",
     service: "asia-pacific-market-validation",
     cta: "Market Validation",
     icon: "compass",
@@ -87,6 +87,42 @@ export const processStages: {
   },
 ];
 
+/** Why enterprise technology needs specialist commercialisation. Homepage, after "Who we serve". */
+export const specialisation: {
+  title: string;
+  intro: string;
+  capabilities: { icon: IconName; title: string; description: string }[];
+  scope: string;
+} = {
+  title: "Complex technology requires more than conventional lead generation.",
+  intro:
+    "Commercialising enterprise technology means understanding the environment it has to fit, the business outcome it is bought for, the alternatives it competes with and the way a complex purchase is actually decided.",
+  capabilities: [
+    {
+      icon: "cpu",
+      title: "Technical Commercial Understanding",
+      description: "Understanding product capabilities, technical use cases and enterprise adoption requirements.",
+    },
+    {
+      icon: "workflow",
+      title: "Complex Buying Processes",
+      description: "Engaging technical evaluators, business stakeholders and economic decision-makers.",
+    },
+    {
+      icon: "telescope",
+      title: "Demand-Led Market Development",
+      description: "Identifying genuine enterprise problems and validating commercial demand before scaling effort.",
+    },
+    {
+      icon: "target",
+      title: "Full-Cycle Commercial Execution",
+      description: "Progressing opportunities from discovery and qualification through evaluation and negotiation.",
+    },
+  ],
+  scope:
+    "Our role is commercial. Engineering implementation, systems integration and technical support remain with each vendor or its appointed technical partners.",
+};
+
 /** Who the company is positioned to serve. Used on the homepage and Services page. */
 export const idealVendors = {
   profile: [
@@ -117,89 +153,132 @@ export const processNote =
   "We commit to clear activity, transparent reporting and agreed deliverables. Commercial outcomes also depend on product–market fit, pricing, competition and buyer timing — and we report on all four.";
 
 /**
- * The four competitive advantages. `summary` is used on the homepage;
- * `detail` and `points` on the Why Us page.
+ * How the company differentiates: a method and tangible deliverables for each
+ * area. All seven appear on the Why Us page; those marked `home` also appear
+ * on the homepage, complementing the specialisation section.
  */
-export const advantages: { icon: IconName; title: string; summary: string; detail: string; points: string[] }[] = [
+export const differentiators: {
+  icon: IconName;
+  home: boolean;
+  title: string;
+  summary: string;
+  method: string[];
+  deliverables: string[];
+}[] = [
   {
     icon: "layers",
-    title: "Deep specialisation in differentiated enterprise technology",
+    home: true,
+    title: "Specialist enterprise technology commercialisation",
     summary:
-      "We focus on technically sophisticated enterprise technology — products with technical buyers and complex sales cycles — so conversations start from real understanding.",
-    detail:
-      "Concentrating on five related areas of focus — AI and automation, cybersecurity, cloud and IT operations, data and enterprise applications, and industrial and engineering technology — means market knowledge, buyer insight and partner understanding compound across engagements instead of starting from zero each time.",
-    points: [
-      "Five areas of commercial focus, each with its own buyer and partner landscape",
-      "Technical qualification before your engineers are involved",
-      "Business value translated for executives and procurement",
+      "A focus on technically complex enterprise technology across five related areas, rather than market entry for any product in any sector.",
+    method: [
+      "Review product, buyers and sales complexity for fit before engaging",
+      "Map use cases and buying centres for each target market",
+      "Represent no directly competing products at the same time",
+    ],
+    deliverables: [
+      "Product and market readiness assessment",
+      "Prioritised enterprise use cases",
+    ],
+  },
+  {
+    icon: "cpu",
+    home: false,
+    title: "Technical and commercial understanding",
+    summary:
+      "Conversations with architects, platform teams and security leaders start from the technical environment, and reach executives as a business case.",
+    method: [
+      "Learn capabilities, integration points and deployment constraints during onboarding",
+      "Test technical fit alongside commercial viability",
+      "Translate capability into business value for executives and procurement",
+    ],
+    deliverables: [
+      "Enterprise use-case analysis",
+      "A technical and commercial qualification record for each opportunity",
     ],
   },
   {
     icon: "target",
-    title: "Full-cycle enterprise sales ownership",
+    home: false,
+    title: "Complex enterprise sales execution",
     summary:
-      "From target-account research to discovery, qualification, proofs of concept, negotiation and forecasting — not just the first meeting.",
-    detail:
-      "Appointment setting stops where enterprise selling starts. We stay with each opportunity through stakeholder mapping, technical evaluation, business case and procurement, working inside your CRM and methodology so the pipeline is visible to your leadership.",
-    points: [
-      "Works inside your CRM and qualification methodology",
-      "Coordinates your solutions engineers for demos and PoCs",
-      "Weekly reporting against agreed measures",
+      "Opportunities are owned from discovery through evaluation and negotiation, not handed back after the first meeting.",
+    method: [
+      "Qualify with MEDDICC, BANT or your own methodology",
+      "Build a stakeholder map and mutual action plan for each opportunity",
+      "Coordinate vendor-led demonstrations and proofs of concept against agreed success criteria",
+      "Negotiate within your pricing and approval framework",
+    ],
+    deliverables: [
+      "Opportunities, stages and next steps in your CRM",
+      "Pipeline reviews and forecasts",
+    ],
+  },
+  {
+    icon: "crosshair",
+    home: false,
+    title: "Direct demand generation",
+    summary:
+      "Demand is developed directly with target accounts around specific enterprise problems, so it does not depend on a partner finding it first.",
+    method: [
+      "Segment and prioritise target accounts",
+      "Open conversations around a defined problem and use case",
+      "Test whether demand is real before scaling effort",
+    ],
+    deliverables: [
+      "Named target-account list with rationale",
+      "Demand validation evidence and buyer feedback",
     ],
   },
   {
     icon: "network",
-    title: "Integrated demand generation and channel development",
+    home: true,
+    title: "Productive channel development",
     summary:
-      "We build demand directly and recruit the partners who extend reach and delivery, then manage both pipelines together.",
-    detail:
-      "Many regional buyers expect to purchase and deploy through local partners, but partners rarely create demand for a new vendor on their own. Direct engagement creates the opportunities that make a partnership worth a partner's time.",
-    points: [
-      "Partners selected for customer relationships and capability",
-      "Joint account plans rather than passive agreements",
-      "Rules of engagement that protect partners and direct deals",
+      "Partners are assessed, aligned, activated and managed against joint pipeline and revenue, rather than counted by signed agreements.",
+    method: [
+      "Assess partner portfolio, capability and conflicts",
+      "Confirm commercial alignment before recruitment",
+      "Activate partners on named accounts and shared opportunities",
+    ],
+    deliverables: [
+      "Partner portfolio and capability assessments",
+      "Joint account plans and a joint pipeline tracker",
+      "Quarterly partner performance reviews",
     ],
   },
   {
     icon: "briefcase",
-    title: "Structured commercial execution and direct accountability",
+    home: true,
+    title: "Structured execution and accountability",
     summary:
-      "Enterprise sales expertise and technical understanding, applied through a structured process with direct accountability for pipeline and reporting.",
-    detail:
-      "Each engagement follows a structured commercial process with direct accountability: a clear point of contact for your sales leaders, weekly reporting against agreed measures and ownership of the opportunity plan. We do not represent directly competing products at the same time, so your account has our full commercial focus.",
-    points: [
-      "Direct accountability for agreed measures and reporting",
-      "Technical expertise to qualify opportunities and support evaluations",
-      "Full commercial focus: no directly competing products",
+      "A defined commercial process, agreed measures and a clear point of contact for your sales leadership.",
+    method: [
+      "Run the five stages: discover, validate, develop, execute, scale",
+      "Agree objectives, measures and ownership at the outset",
+      "Hold review points where you decide what happens next",
     ],
-  },
-];
-
-/** What a vendor can expect from an engagement — used on the Why Us page. */
-export const expectations: { icon: IconName; title: string; description: string; points: string[] }[] = [
-  {
-    icon: "cpu",
-    title: "Technology expertise",
-    description: "Conversations with architects, platform teams and security leaders start from real technical understanding.",
-    points: ["Technical qualification of every opportunity", "Support for your solutions engineers in evaluations"],
-  },
-  {
-    icon: "target",
-    title: "Commercial execution",
-    description: "Target-account engagement, opportunity management and negotiation, run inside your CRM and methodology.",
-    points: ["Weekly activity and pipeline reporting", "Opportunities progressed against agreed stages"],
-  },
-  {
-    icon: "telescope",
-    title: "Market intelligence",
-    description: "What buyers, competitors and partners are actually saying, captured and reported back to your leadership.",
-    points: ["Regional ICP and competitive landscape", "Buyer and partner feedback summaries"],
+    deliverables: [
+      "Agreed objectives and activity plan",
+      "Weekly activity and pipeline reports",
+      "Quarterly business reviews",
+    ],
   },
   {
     icon: "gauge",
-    title: "Measurable deliverables",
-    description: "Every engagement defines what you receive and when, with review points to adjust or stop.",
-    points: ["Named deliverables and review milestones", "Leading indicators reported, never guaranteed outcomes"],
+    home: true,
+    title: "Evidence-led decision-making",
+    summary:
+      "Investment recommendations rest on what buyers and partners actually say and do, with the limits of that evidence stated.",
+    method: [
+      "Separate evidence-based conclusions from informed estimates",
+      "Report leading indicators, buyer feedback and loss reasons",
+      "Recommend whether to expand, continue, adjust or stop",
+    ],
+    deliverables: [
+      "Market validation report with a clear recommendation",
+      "Evidence-based regional investment recommendations",
+    ],
   },
 ];
 
@@ -260,7 +339,7 @@ export const generalFaqs: Faq[] = [
   {
     question: "What types of technology companies do you work with?",
     answer:
-      "International enterprise technology vendors with a commercially proven, differentiated product, established customers in their home markets and ambitions in Asia-Pacific. Our five areas of commercial focus are AI and automation, cybersecurity and digital trust, cloud infrastructure and IT operations, data and enterprise applications, and industrial and engineering technology. We work with vendors headquartered in the United States, Europe, Israel, Australia and other markets. Product maturity and regional ambition matter more than headquarters location.",
+      "We are positioned to serve international enterprise technology vendors with a commercially proven, differentiated product, established customers in their home markets and ambitions in Asia-Pacific. Our five areas of commercial focus are AI and automation, cybersecurity and digital trust, cloud infrastructure and IT operations, data and enterprise applications, and industrial and engineering technology. Vendors may be headquartered in the United States, Europe, Israel, Australia or elsewhere. Product maturity and regional ambition matter more than headquarters location.",
   },
   {
     question: "Can you help companies that already have an Asia-Pacific presence?",

@@ -8,7 +8,7 @@ date: 2026-11-29
 topic: commercialisation
 type: article
 category: Sales leadership
-tags: [Fractional sales leadership, Outsourced APAC sales, Sales hiring]
+tags: [Fractional sales leadership, Fractional APAC sales, Sales hiring]
 order: 2
 ---
 

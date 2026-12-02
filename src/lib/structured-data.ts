@@ -24,11 +24,11 @@ export function organizationSchema() {
       name,
     })),
     knowsAbout: [
-      "Asia-Pacific market entry for technology companies",
+      "Enterprise technology commercialisation in Asia-Pacific",
+      "Enterprise technology market validation",
       "Enterprise software sales",
       "Fractional sales leadership",
       "Channel partner development",
-      "Technology commercialisation in Asia-Pacific",
       "Artificial intelligence and automation software",
       "Cybersecurity and digital trust software",
       "Cloud infrastructure and IT operations software",

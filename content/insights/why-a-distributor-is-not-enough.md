@@ -5,7 +5,7 @@ excerpt: Signing a distributor is the easy part. Persuading a partner with a lar
 seoTitle: Why a Distributor Alone Will Not Build Enterprise Revenue
 metaDescription: Why distributor agreements often produce little enterprise software revenue in Asia-Pacific, and how vendors can build a channel that generates pipeline.
 date: 2026-11-29
-topic: partner-ecosystem
+topic: channel-distribution
 type: article
 category: Channel strategy
 tags: [Channel development, Distributors, Asia-Pacific channel]

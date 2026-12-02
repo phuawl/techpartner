@@ -12,7 +12,7 @@ import { ButtonLink, Container, MarkerList, Section, SectionHeading, TextLink } 
 export const metadata: Metadata = buildMetadata({
   title: "About Us: Technology Commercialisation",
   description:
-    "A Singapore-based enterprise technology commercialisation company helping global technology vendors enter and grow across Asia-Pacific.",
+    "Singapore-based specialist in enterprise technology commercialisation, helping technology vendors validate demand and grow revenue across Asia-Pacific.",
   path: "/about",
 });
 
@@ -34,7 +34,8 @@ const overTime = [
   "Regional representation in additional markets",
   "Technology partnerships and distribution",
   "Solutions and technical advisory",
-  "Market intelligence products",
+  "Proprietary market intelligence products",
+  "Specialist software products",
 ];
 
 export default function AboutPage() {
@@ -42,12 +43,12 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="An enterprise technology commercialisation company, based in Singapore."
+        title="Specialist enterprise technology commercialisation, based in Singapore."
         intro={
           <p>
-            {siteConfig.name} helps international enterprise technology companies build
-            revenue across Asia-Pacific — from validating the opportunity to winning enterprise customers and
-            developing regional partners.
+            {siteConfig.name} focuses on turning technically complex products into enterprise adoption and revenue
+            across Asia-Pacific: validating demand, winning enterprise customers and developing productive partners,
+            for vendors entering the region and those already in it.
           </p>
         }
         crumbs={[{ name: "About", path: "/about" }]}
@@ -120,7 +121,8 @@ export default function AboutPage() {
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
             <TextLink href={launchProgramme.href}>The {launchProgramme.name}</TextLink>
             <TextLink href="/services">All services</TextLink>
-            <TextLink href="/insights">Technology intelligence</TextLink>
+            <TextLink href="/resources">Sample deliverables</TextLink>
+            <TextLink href="/insights">Insights</TextLink>
           </div>
         </Container>
       </Section>
@@ -136,7 +138,7 @@ export default function AboutPage() {
           />
           <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
             <div className="bg-white p-8">
-              <p className="label-mono text-teal-ink">What we do today</p>
+              <p className="label-mono text-teal-ink">What we offer today</p>
               <MarkerList items={today} className="mt-6 text-ink" />
               <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-ink-muted">
                 Technical architecture, deployment, implementation and support remain with each vendor or its appointed

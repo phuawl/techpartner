@@ -12,7 +12,7 @@ import { FaqSection } from "@/components/sections/faq";
 import { EvidenceSection } from "@/components/credibility/evidence";
 import { sampleKinds } from "@/content/evidence";
 import { CtaBand } from "@/components/sections/cta-band";
-import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/components/ui/primitives";
+import { ButtonLink, Container, MarkerList, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
   title: lp.metaTitle,
@@ -73,6 +73,9 @@ export default function LaunchProgrammePage() {
           <div className="mt-14">
             <LaunchTimeline detailed />
           </div>
+          <TextLink href="/resources" className="mt-10">
+            How our core deliverables are structured
+          </TextLink>
           <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
             <div className="bg-white p-7">
               <p className="label-mono text-teal-ink">What we commit to</p>

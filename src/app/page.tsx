@@ -5,6 +5,7 @@ import { getAllArticles } from "@/lib/insights";
 import { HomeHero } from "@/components/sections/home-hero";
 import { JourneysSection } from "@/components/sections/journeys";
 import { IdealVendorsSection } from "@/components/sections/ideal-vendors";
+import { SpecialisationSection } from "@/components/sections/specialisation";
 import { ServicesRowsSection } from "@/components/sections/services-rows";
 import { TechnologyGridSection } from "@/components/sections/technology-grid";
 import { LaunchProgrammeSection } from "@/components/sections/launch-programme";
@@ -16,7 +17,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 export const metadata: Metadata = buildMetadata({
   title: `${siteConfig.name} | Enterprise Technology Commercialisation`,
   description:
-    "Singapore-based enterprise technology commercialisation: market validation, sales leadership and channel development for software vendors across Asia-Pacific.",
+    "From complex technology to enterprise adoption: market validation, enterprise sales and channel development for technology vendors across Asia-Pacific.",
   path: "/",
   absoluteTitle: true,
   hasOwnImage: true,
@@ -24,8 +25,8 @@ export const metadata: Metadata = buildMetadata({
 
 /**
  * Homepage, ordered for busy executives: proposition, credibility, fit,
- * offer, proof of focus, entry offer, differentiation, coverage, thinking,
- * action. Detailed methodology and FAQs live on the subpages.
+ * specialisation, offer, proof of focus, entry offer, differentiation,
+ * coverage, thinking, action. Detailed methodology and FAQs live on the subpages.
  */
 export default function HomePage() {
   const articles = getAllArticles();
@@ -34,6 +35,7 @@ export default function HomePage() {
       <HomeHero />
       <JourneysSection />
       <IdealVendorsSection tone="canvas" />
+      <SpecialisationSection />
       <ServicesRowsSection />
       <TechnologyGridSection />
       <LaunchProgrammeSection />

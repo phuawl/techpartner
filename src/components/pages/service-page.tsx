@@ -72,6 +72,10 @@ export function ServicePageView({ slug }: { slug: ServiceSlug }) {
                   <p key={p.slice(0, 32)}>{p}</p>
                 ))}
               </div>
+              <div className="mt-8 border-l-2 border-teal-ink pl-6">
+                <h3 className="font-bold text-midnight">Beyond introductions and meetings</h3>
+                <p className="mt-2 leading-relaxed text-ink">{service.beyondIntroductions}</p>
+              </div>
             </div>
             <aside aria-labelledby="fit-title" className="lg:col-span-5">
               <div className="rounded-lg border border-line bg-canvas p-7 sm:p-8">

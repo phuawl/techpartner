@@ -46,6 +46,7 @@ export const mainNav: NavItem[] = [
   { label: "Technology Focus", href: "/technology-focus" },
   { label: "Markets", href: "/asia-pacific-markets" },
   { label: "Why Us", href: "/why-us" },
+  { label: "Resources", href: "/resources" },
   { label: "Insights", href: "/insights" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },

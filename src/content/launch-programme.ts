@@ -12,10 +12,10 @@ export const launchProgramme = {
   shortName: "90-day Launch Programme",
   headline: "Ninety days to find out what Asia-Pacific is worth to your business.",
   summary:
-    "A structured 90-day engagement for commercially proven technology vendors: onboard, prioritise, engage real enterprise buyers and partners, and finish with evidence for your next investment decision.",
+    "A structured 90-day engagement for commercially proven technology vendors, whether new to the region or seeking faster growth: assess readiness, validate enterprise demand, qualify opportunities, align partners and finish with evidence for your next investment decision.",
   metaTitle: "APAC Market Launch Programme: 90 Days",
   metaDescription:
-    "A structured 90-day Asia-Pacific market launch programme: territory plan, outreach, opportunity qualification, partner engagement and a recommendation at day 90.",
+    "A 90-day APAC market launch programme: readiness assessment, demand validation, opportunity qualification, partner alignment and a day-90 recommendation.",
 
   forWhom: [
     "A commercially proven product with reference customers in your home market",
@@ -29,26 +29,27 @@ export const launchProgramme = {
       name: "Prepare and prioritise",
       activities: [
         "Product onboarding",
-        "Market prioritisation",
-        "Target-account research",
-        "Competitive analysis",
-        "Territory planning",
+        "Readiness assessment",
+        "Competitive positioning",
+        "Use-case prioritisation",
+        "Account segmentation",
       ],
       keyDeliverable: {
         name: "APAC Market Opportunity Report and territory strategy",
-        summary: "A written assessment of where to focus first, and the plan for reaching those buyers.",
+        summary: "A written assessment of readiness, positioning and where to focus first, with the plan for reaching those buyers.",
       },
       deliverables: [
-        "Priority markets, segments and regional ideal customer profile",
-        "Named target-account list with rationale",
-        "Competitive landscape summary",
+        "Product and market readiness assessment",
+        "Competitive positioning against regional alternatives",
+        "Technology use-case prioritisation",
+        "Target-account segmentation, with a named account list",
         "Territory strategy and outreach plan",
       ],
       milestone: {
         day: "Day 30",
         name: "Plan review",
         description: "Confirm markets, accounts and measures before outreach begins.",
-        agenda: ["Territory plan and target-account list walked through", "Messaging and outreach plan approved", "Measures for days 31–90 agreed"],
+        agenda: ["Readiness, positioning and priority use cases reviewed", "Target accounts, messaging and outreach plan approved", "Measures for days 31–90 agreed"],
       },
     },
     {
@@ -57,24 +58,26 @@ export const launchProgramme = {
       activities: [
         "Customer outreach",
         "Discovery conversations",
-        "Opportunity qualification",
-        "Potential channel partner engagement",
+        "Demand validation",
+        "Technical and commercial qualification",
+        "Channel partner engagement",
       ],
       keyDeliverable: {
         name: "Commercial Opportunity Register and partner assessment",
-        summary: "A live record of every account and opportunity engaged, and a view of which partners could extend your reach.",
+        summary: "A live record of demand evidence and qualified opportunities, and a view of which partners fit your portfolio and plans.",
       },
       deliverables: [
-        "Accounts engaged, stakeholders and qualification status",
-        "Opportunities, stages and next steps, recorded in your CRM",
-        "Assessment of channel partners engaged: fit, interest and capability",
+        "Enterprise demand validation: which problems and use cases buyers confirm",
+        "Technical and commercial qualification of each opportunity",
+        "Accounts, stakeholders, stages and next steps, recorded in your CRM",
+        "Partner portfolio alignment: fit, conflicts, interest and capability",
         "Buyer feedback captured to date",
       ],
       milestone: {
         day: "Day 60",
         name: "Mid-point review",
         description: "What the market is saying, and what to adjust for the final month.",
-        agenda: ["Activity and pipeline to date, with qualified opportunities", "Buyer and partner feedback so far", "Adjustments to markets, accounts or messaging"],
+        agenda: ["Demand evidence and qualified opportunities to date", "Partner alignment and buyer feedback so far", "Adjustments to markets, use cases, accounts or messaging"],
       },
     },
     {
@@ -82,17 +85,17 @@ export const launchProgramme = {
       name: "Progress and decide",
       activities: [
         "Opportunity progression",
-        "Market feedback",
+        "Commercial opportunity assessment",
         "Pipeline review",
-        "Recommendations for further investment",
+        "Investment recommendations",
       ],
       keyDeliverable: {
         name: "Pipeline assessment and APAC Commercial Growth Plan",
-        summary: "An evidence-based view of the pipeline, and a plan for what to do next.",
+        summary: "An evidence-based view of the commercial opportunity and pipeline, with recommendations on regional investment.",
       },
       deliverables: [
-        "Pipeline assessment: stages, risks and buyer feedback",
-        "Recommended markets, resourcing and partner route",
+        "Commercial opportunity assessment: pipeline stages, evidence and risks",
+        "Evidence-based regional investment recommendations: markets, resourcing and partner route",
         "Twelve-month APAC commercial growth plan",
         "Recommendation: extend, expand, adjust or stop",
       ],
@@ -100,7 +103,7 @@ export const launchProgramme = {
         day: "Day 90",
         name: "Decision review",
         description: "An evidence-based recommendation for the next stage of investment.",
-        agenda: ["Pipeline review: stages, next steps and risks", "Market feedback report presented", "Recommendation: extend, expand, adjust or stop"],
+        agenda: ["Opportunity and pipeline review: stages, next steps and risks", "Market feedback and demand evidence presented", "Investment recommendation: extend, expand, adjust or stop"],
       },
     },
   ],
@@ -142,7 +145,7 @@ export const launchProgramme = {
   /** What we commit to: activities and deliverables. */
   weCommitTo: [
     "APAC Market Opportunity Report and territory strategy, by day 30",
-    "Outreach, discovery conversations and opportunity qualification across days 31–60",
+    "Outreach, discovery, demand validation and technical and commercial qualification across days 31–60",
     "Commercial Opportunity Register and partner assessment, by day 60",
     "Weekly activity and pipeline reporting, in your CRM or a shared tracker",
     "Pipeline assessment and APAC Commercial Growth Plan, by day 90",
@@ -152,7 +155,7 @@ export const launchProgramme = {
   /** What depends on the market: never guaranteed. */
   notGuaranteed: [
     "The number of meetings or opportunities created",
-    "Pipeline value or sales results",
+    "Pipeline value, closed revenue or other sales results",
     "Buyer decisions, procurement timing or partner commitments",
   ],
 
@@ -166,9 +169,11 @@ export const launchProgramme = {
     "APAC Market Opportunity Report and territory strategy",
     "Commercial Opportunity Register and partner assessment",
     "Pipeline assessment and APAC Commercial Growth Plan",
+    "Evidence-based regional investment recommendations",
     "Qualified opportunities recorded in your CRM",
+    "Demand validation evidence and market feedback",
+    "Partner portfolio alignment and conversation summaries",
     "Weekly activity and pipeline reports",
-    "Market feedback and partner conversation summaries",
   ],
 
   commitment:

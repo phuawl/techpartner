@@ -9,16 +9,31 @@ import { ButtonLink, Container, MarkerList, Section, SectionHeading } from "@/co
 export const metadata: Metadata = buildMetadata({
   title: "For Regional Technology Partners",
   description:
-    "Resellers, distributors, system integrators and MSPs: how regional partners can work with international enterprise technology vendors.",
+    "For resellers, distributors, system integrators and MSPs: channel development, commercial collaboration and joint enterprise revenue generation.",
   path: "/partners",
 });
 
+const engagement = [
+  {
+    title: "Channel development",
+    body: "Identifying where a partner's customers, capabilities and portfolio fit a vendor's product, and what activation would require.",
+  },
+  {
+    title: "Commercial collaboration",
+    body: "Aligning on target segments, roles, margins and rules of engagement before effort is committed on either side.",
+  },
+  {
+    title: "Joint enterprise revenue",
+    body: "Working named accounts together, with joint account plans, shared pipeline and regular reviews.",
+  },
+];
+
 const offer = [
-  "Opportunities to work with international enterprise technology vendors as our engagements create a need for regional partners",
+  "Introductions to relevant international vendor opportunities as engagements create a need for regional partners",
   "Joint pipeline development, with direct demand generation shared with partners rather than competing with them",
   "Coordination of vendor-led sales and technical enablement",
   "Clear rules of engagement agreed with each vendor, including deal registration",
-  "A single point of contact for the vendor relationship in the region",
+  "A single point of contact for coordinating with the vendor in the region",
 ];
 
 const lookFor = [
@@ -36,15 +51,33 @@ export default function PartnersPage() {
         title="Partners in delivery, not competitors for the deal."
         intro={
           <p>
-            Many Asia-Pacific enterprises buy and deploy technology through local partners. We see resellers,
-            distributors, system integrators and service providers as essential to every vendor we work with — and we
-            aim to bring them real opportunities, not just new line cards.
+            Many Asia-Pacific enterprises buy and deploy technology through local partners. We engage resellers,
+            distributors, system integrators and service providers to support channel development, commercial
+            collaboration and joint enterprise revenue generation, building relationships around real opportunities
+            rather than new line cards.
           </p>
         }
         crumbs={[{ name: "For Regional Partners", path: "/partners" }]}
       >
         <ButtonLink href="/contact#enquiry">Register your interest</ButtonLink>
       </PageHero>
+
+      <Section tone="white" labelledBy="engagement-title" className="!pb-0">
+        <Container>
+          <h2 id="engagement-title" className="sr-only">
+            How we work with partners
+          </h2>
+          <ol className="grid gap-x-10 gap-y-10 md:grid-cols-3">
+            {engagement.map((e, i) => (
+              <li key={e.title} className="border-t-2 border-line-strong pt-6">
+                <span className="label-mono text-teal-ink">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 text-lg font-bold text-midnight">{e.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{e.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </Section>
 
       <Section tone="white" labelledBy="types-title">
         <Container>
@@ -68,15 +101,16 @@ export default function PartnersPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
-              <SectionHeading id="offer-title" eyebrow="What partners can expect" title="Why work with us." />
+              <SectionHeading id="offer-title" eyebrow="Working together" title="What partners can expect." />
               <MarkerList items={offer} className="mt-8 text-ink" />
             </div>
             <div className="rounded-lg border border-line bg-white p-8">
               <h2 className="text-2xl font-bold text-midnight">What we look for</h2>
               <MarkerList items={lookFor} className="mt-6 text-ink" />
               <p className="mt-8 border-t border-line pt-6 text-sm leading-relaxed text-ink-muted">
-                Partner opportunities depend on the vendors we work with at any given time. We will be clear about which
-                vendors and categories are relevant to you, and we do not ask partners for fees to be considered.
+                We are building partner relationships as vendor engagements require them. Opportunities depend on those
+                engagements, we will be clear about what is relevant to you, and we do not ask partners for fees to be
+                considered.
               </p>
             </div>
           </div>

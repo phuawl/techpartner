@@ -44,7 +44,7 @@ export function InsightsPreviewSection({ articles }: { articles: ArticleMeta[] }
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             id="insights-title"
-            eyebrow="Insights · Asia-Pacific Technology Intelligence"
+            eyebrow="Insights · Asia-Pacific Enterprise Technology Intelligence"
             title="Practical thinking on Asia-Pacific expansion."
           />
           <TextLink href="/insights" className="shrink-0">

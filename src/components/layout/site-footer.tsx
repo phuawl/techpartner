@@ -119,6 +119,7 @@ export async function SiteFooter() {
                 { label: "About", href: "/about" },
                 { label: "Why us", href: "/why-us" },
                 { label: "Insights", href: "/insights" },
+                { label: "Sample deliverables", href: "/resources" },
                 { label: "For regional partners", href: "/partners" },
                 { label: "Contact", href: "/contact" },
               ]}

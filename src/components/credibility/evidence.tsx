@@ -16,7 +16,7 @@ export function IllustrativeLabel() {
 }
 
 /** Fails the build if a published item points at a download that does not exist. */
-function assertDownloadsExist(items: EvidenceItem[]) {
+export function assertDownloadsExist(items: EvidenceItem[]) {
   for (const e of items) {
     if (e.download && !existsSync(join(process.cwd(), "public", e.download.path))) {
       throw new Error(`Evidence "${e.slug}" links to a missing download: public${e.download.path}`);

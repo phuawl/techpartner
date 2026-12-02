@@ -1,35 +1,34 @@
 import type { Metadata } from "next";
-import { insightTopics } from "@/content/insight-topics";
+import Link from "next/link";
+import { insightGroups, insightTopics } from "@/content/insight-topics";
 import { EvidenceSection } from "@/components/credibility/evidence";
 import { getAllArticles } from "@/lib/insights";
 import { buildMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/page-hero";
 import { ArticleCard } from "@/components/sections/insights-preview";
 import { CtaBand } from "@/components/sections/cta-band";
-import { Container, Section, SectionHeading } from "@/components/ui/primitives";
+import { Container, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Insights: APAC Technology Intelligence",
+  title: "APAC Enterprise Technology Intelligence",
   description:
-    "Practical perspectives on Asia-Pacific market entry, regional sales leadership, partner ecosystems and enterprise technology buying, from Singapore.",
+    "Perspectives on enterprise technology commercialisation in Asia-Pacific: market entry, sales leadership, channel strategy and planned research areas.",
   path: "/insights",
 });
 
 export default function InsightsPage() {
   const articles = getAllArticles();
-  const counts = new Map<string, number>();
-  for (const a of articles) if (a.topic) counts.set(a.topic, (counts.get(a.topic) ?? 0) + 1);
 
   return (
     <>
       <PageHero
         eyebrow="Insights"
-        title="Asia-Pacific Technology Intelligence."
+        title="Asia-Pacific Enterprise Technology Intelligence."
         intro={
           <p>
-            Practical perspectives for international enterprise technology vendors on selling into Asia-Pacific.
-            Articles set out strategic observations from enterprise sales practice and are clearly distinguished from
-            verified research.
+            Insights is the foundation of an intelligence capability we are building for enterprise technology vendors.
+            Today it holds perspective articles drawn from enterprise sales practice. They are not research findings,
+            and research will be published only when real evidence supports it.
           </p>
         }
         crumbs={[{ name: "Insights", path: "/insights" }]}
@@ -54,29 +53,54 @@ export default function InsightsPage() {
 
       <Section tone="white" labelledBy="topics-title">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12">
-            <SectionHeading
-              id="topics-title"
-              eyebrow="Coverage"
-              title="What we write about."
-              intro="The topics our published work covers."
-              className="lg:col-span-4"
-            />
-            <ul className="divide-y divide-line border-y border-line lg:col-span-8">
-              {insightTopics.filter((t) => (counts.get(t.id) ?? 0) > 0).map((t) => {
-                const n = counts.get(t.id) ?? 0;
-                return (
-                  <li key={t.id} className="grid gap-2 py-5 sm:grid-cols-[1fr_auto] sm:gap-8">
-                    <div>
-                      <h3 className="font-bold text-midnight">{t.name}</h3>
-                      <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink-muted">{t.description}</p>
-                    </div>
-                    <span className="label-mono self-start text-teal-ink sm:pt-1">{n} published</span>
-                  </li>
-                );
-              })}
-            </ul>
+          <SectionHeading
+            id="topics-title"
+            eyebrow="Research coverage"
+            title="The areas we intend to cover."
+            intro="Published articles are listed under their area. Areas marked as planned have no published content yet."
+          />
+          <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-10">
+            {insightGroups.map((group) => (
+              <div key={group.id}>
+                <h3 className="label-mono text-teal-ink">{group.name}</h3>
+                <ul className="mt-4 divide-y divide-line border-y border-line">
+                  {insightTopics
+                    .filter((t) => t.group === group.id)
+                    .map((t) => {
+                      const published = articles.filter((a) => a.topic === t.id);
+                      return (
+                        <li key={t.id} id={t.id} className="scroll-mt-28 py-5">
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                            <h4 className="font-bold text-midnight">{t.name}</h4>
+                            <span className={`label-mono ${published.length ? "text-teal-ink" : "text-ink-muted"}`}>
+                              {published.length ? `${published.length} published` : "Planned"}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink-muted">{t.description}</p>
+                          {published.length > 0 && (
+                            <ul className="mt-3 space-y-1.5">
+                              {published.map((a) => (
+                                <li key={a.slug}>
+                                  <Link
+                                    href={`/insights/${a.slug}`}
+                                    className="text-[0.9375rem] font-semibold text-teal-ink underline-offset-4 hover:underline"
+                                  >
+                                    {a.title}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      );
+                    })}
+                </ul>
+              </div>
+            ))}
           </div>
+          <TextLink href="/resources" className="mt-10">
+            Sample deliverables and their structure
+          </TextLink>
         </Container>
       </Section>
 

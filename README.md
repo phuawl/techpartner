@@ -1,9 +1,9 @@
 # Asia Technology Partners — corporate website
 
-The corporate website for **Asia Technology Partners** (company name subject to final approval; change `siteConfig.name` in `src/config/site.ts`), a Singapore-based enterprise technology commercialisation company helping international infrastructure, security, data and AI software companies entering or growing across Asia-Pacific. Initial operational focus is Singapore and Southeast Asia.
+The corporate website for **Asia Technology Partners** (company name subject to final approval; change `siteConfig.name` in `src/config/site.ts`), a Singapore-based specialist in enterprise technology commercialisation and revenue growth, for technology vendors entering or growing across Asia-Pacific. Initial operational focus is Singapore and Southeast Asia.
 
-> Headline: *Build your Asia-Pacific revenue engine. Before building your regional office.*
-> Tagline: *Your technology. Southeast Asia. New growth.*
+> Headline: *From complex technology to enterprise adoption across Asia-Pacific.*
+> Tagline: *Your technology. Asia-Pacific. New growth.*
 
 **Before going live, work through [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md)** — it lists the remaining blockers, the leadership facts that need confirming and the credentials required.
 
@@ -85,15 +85,16 @@ Almost all copy lives in typed data files, so most edits do not touch components
 | --- | --- |
 | Company name, tagline, positioning, location | `src/config/site.ts` |
 | Leadership experience: education, A*STAR, previous employers (roles and periods optional), verified achievements; future team members and country representatives | `src/content/leadership.ts` |
-| Credibility assets: downloadable research reports, case studies, engagement reports, sample market reports, target-account strategies, pipeline dashboards, channel frameworks (empty until genuine) | `src/content/evidence.ts`; reusable components in `src/components/credibility/` |
+| Credibility assets: downloadable research reports, case studies, engagement reports, sample market opportunity assessments, channel assessments, commercial opportunity plans, execution dashboards (empty until genuine) | `src/content/evidence.ts`; reusable components in `src/components/credibility/` |
 | Leadership name, title, LinkedIn | environment variables (see below) or `src/content/leadership.ts` |
 | APAC Market Launch Programme (90-day phases, deliverables, milestones, FAQs) | `src/content/launch-programme.ts` |
-| Insights topics (Asia-Pacific Technology Intelligence taxonomy) | `src/content/insight-topics.ts` |
+| Insights research areas (Asia-Pacific Enterprise Technology Intelligence taxonomy) | `src/content/insight-topics.ts` |
+| Sample Deliverables page (`/resources`): purpose, structure and value of the four resources | `src/content/resources.ts`; publish samples through `src/content/evidence.ts` |
 | Navigation and primary CTA | `src/content/navigation.ts` |
 | Service pages (scope, deliverables, phases, FAQs) | `src/content/services.ts` |
 | Technology categories | `src/content/technology.ts` |
 | Market tiers, regional commercial model, market profiles and prioritisation criteria | `src/content/markets.ts` (keep tiers in sync with `scripts/generate-apac-map.mjs`) |
-| Journeys, the four advantages, boutique comparison, process, operating model, general FAQs, partner page | `src/content/company.ts` |
+| Journeys, specialisation section, Why Us differentiators, ideal vendors, process, operating model, general FAQs, partner types | `src/content/company.ts` |
 | Privacy policy | `src/app/privacy/page.tsx` (update `LAST_UPDATED`) |
 
 ### Insights articles
@@ -118,7 +119,7 @@ draft: false
 Article body in GitHub-flavoured Markdown (headings, lists, tables, blockquotes).
 ```
 
-`topic` must match an id in `src/content/insight-topics.ts`; the Insights page shows each topic as "published" or "in development". `type` can be `article` (default), `market-intelligence`, `research-report`, `country-analysis` or `brief`, and any of them can link a download with `resource: /downloads/file.pdf` (put the file in `public/downloads/`); the article page then shows a download button. The Insights page lists only topics that have published content, so nothing appears empty. This prepares the section for research without adding a backend.
+`topic` must match an id in `src/content/insight-topics.ts` (an unknown id fails the build); the Insights page lists articles under each research area and marks empty areas "Planned". `type` can be `article` (default), `market-intelligence`, `research-report`, `country-analysis` or `brief`, and any of them can link a download with `resource: /downloads/file.pdf` (put the file in `public/downloads/`); the article page then shows a download button. Planned areas have no pages of their own, so nothing empty is published. This prepares the section for research without adding a backend.
 
 Articles are rendered at build time with `marked`, get their own Open Graph image, `Article` structured data and a sitemap entry automatically. `order` controls listing order (lower first); `draft: true` hides an article.
 
@@ -250,7 +251,7 @@ The site is built around the company, not any individual, so it can grow without
 
 | Future need | How to add it |
 | --- | --- |
-| Case studies, engagement reports and samples | Add entries to `src/content/evidence.ts`. Case studies and engagement reports need `clientApproved: true`; samples must set `illustrative: true` and always display "Illustrative sample — not client data". Sections render only when items exist (Insights; sample kinds also on the launch programme page). `PipelineDashboard` in `src/components/credibility/evidence.tsx` renders sample or approved pipeline data. Add `download: { path: "/evidence/report.pdf", format: "PDF" }` for a downloadable file and put it in `public/evidence/`; the build fails if the file is missing, so a dead link can never ship. Never invent client data |
+| Case studies, engagement reports and samples | Add entries to `src/content/evidence.ts`. Case studies and engagement reports need `clientApproved: true`; samples must set `illustrative: true` and always display "Illustrative sample — not client data". Items appear on Insights; sample kinds also appear on the launch programme page and in the matching slot on `/resources`, which shows "Sample forthcoming" until then. `PipelineDashboard` in `src/components/credibility/evidence.tsx` renders sample or approved pipeline data. Add `download: { path: "/evidence/report.pdf", format: "PDF" }` for a downloadable file and put it in `public/evidence/`; the build fails if the file is missing, so a dead link can never ship. Never invent client data |
 | Employees | Append real people to `team` in `src/content/leadership.ts`; they appear on the About page |
 | Country-level representatives | Append to `regionalRepresentatives` in `src/content/leadership.ts`; add a market page under `src/app/asia-pacific-markets/` if warranted |
 | Technology partnerships and vendor pages | `src/content/vendors.ts` + `src/app/vendors/[slug]/page.tsx`; add a "Technology partners" item to `mainNav`. Publish only once agreements exist |

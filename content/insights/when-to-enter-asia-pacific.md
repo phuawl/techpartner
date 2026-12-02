@@ -77,7 +77,7 @@ Rather than a single decision to "enter Asia-Pacific", we recommend treating mar
 | Stage | Question it answers | What it involves | Decision at the end |
 | --- | --- | --- | --- |
 | Validate | Is there a credible opportunity, and where? | Structured research, ICP adaptation, target-account and partner mapping, conversations with potential buyers | Proceed, adjust or wait |
-| Prove | Can we build real pipeline here? | Active selling into named accounts with outsourced or fractional coverage, supported by your technical team | Invest, extend or stop |
+| Prove | Can we build real pipeline here? | Active selling into named accounts with fractional sales coverage, supported by your technical team | Invest, extend or stop |
 | Invest | How do we scale what works? | Permanent hires, partner programme, possibly a local entity — sized to the pipeline you have already built | Expand to further markets |
 
 Each stage is designed to produce a clear decision. The validation stage should tell you whether to proceed and where. The proving stage should tell you whether the pipeline justifies permanent investment. Only at the third stage do you take on the fixed costs — employees, entities, office space — that are difficult to reverse.

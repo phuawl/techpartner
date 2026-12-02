@@ -8,24 +8,25 @@
  * Rules enforced by `publishedEvidence()`:
  *  - Case studies and commercial engagement reports are published only when
  *    `clientApproved` is true (written client approval).
- *  - Samples (market opportunity reports, target-account strategies, pipeline
- *    dashboards, channel frameworks) must set `illustrative: true`; they are
+ *  - Samples (market opportunity assessments, channel assessments, commercial
+ *    opportunity plans, execution dashboards) must set `illustrative: true`; they are
  *    always labelled "Illustrative sample — not client data". An item that is
  *    not a sample and not illustrative must be genuine work product.
  *
  * To publish: add an entry, place any file under /public/evidence/, and set
  * `href` to that path or an internal page. Items then appear automatically on
- * Insights and, for sample kinds, on the APAC Market Launch Programme page.
+ * Insights and, for sample kinds, on the APAC Market Launch Programme page and
+ * in the matching slot on the Sample Deliverables page (/resources).
  */
 
 export type EvidenceKind =
   | "research-report"
   | "case-study"
   | "engagement-report"
-  | "market-opportunity-report"
-  | "target-account-strategy"
-  | "pipeline-dashboard"
-  | "channel-framework";
+  | "market-opportunity-assessment"
+  | "commercial-opportunity-plan"
+  | "execution-dashboard"
+  | "channel-assessment";
 
 export type EvidenceItem = {
   slug: string;
@@ -69,28 +70,28 @@ export const evidenceKinds: Record<EvidenceKind, { plural: string; singular: str
     description: "Anonymised or approved reports from completed engagements.",
     requiresApproval: true,
   },
-  "market-opportunity-report": {
-    plural: "Market opportunity reports",
-    singular: "Market opportunity report",
-    description: "Sample reports showing how a market opportunity is assessed.",
+  "market-opportunity-assessment": {
+    plural: "Market opportunity assessments",
+    singular: "Market opportunity assessment",
+    description: "Sample assessments showing how a market opportunity is evaluated.",
     requiresApproval: false,
   },
-  "target-account-strategy": {
-    plural: "Target-account strategies",
-    singular: "Target-account strategy",
-    description: "Sample account plans showing how enterprise targets are researched and approached.",
+  "channel-assessment": {
+    plural: "Technology channel assessments",
+    singular: "Technology channel assessment",
+    description: "Sample assessments showing how regional partners are evaluated and prioritised.",
     requiresApproval: false,
   },
-  "pipeline-dashboard": {
-    plural: "Pipeline dashboards",
-    singular: "Pipeline dashboard",
-    description: "Sample dashboards showing how pipeline and activity are reported.",
+  "commercial-opportunity-plan": {
+    plural: "Commercial opportunity plans",
+    singular: "Commercial opportunity plan",
+    description: "Sample plans showing how enterprise opportunities are qualified and progressed.",
     requiresApproval: false,
   },
-  "channel-framework": {
-    plural: "Channel development frameworks",
-    singular: "Channel framework",
-    description: "Frameworks for selecting, qualifying and activating regional partners.",
+  "execution-dashboard": {
+    plural: "Commercial execution dashboards",
+    singular: "Execution dashboard",
+    description: "Sample dashboards showing how activity and pipeline are reported.",
     requiresApproval: false,
   },
 };
@@ -103,8 +104,8 @@ export function publishedEvidence(kinds?: EvidenceKind[]) {
 }
 
 export const sampleKinds: EvidenceKind[] = [
-  "market-opportunity-report",
-  "target-account-strategy",
-  "pipeline-dashboard",
-  "channel-framework",
+  "market-opportunity-assessment",
+  "commercial-opportunity-plan",
+  "execution-dashboard",
+  "channel-assessment",
 ];

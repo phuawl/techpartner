@@ -16,9 +16,9 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { ButtonLink, Container, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = buildMetadata({
-  title: "APAC Market Entry, Sales & Channel Services",
+  title: "APAC Commercialisation Services",
   description:
-    "Market validation, fractional APAC sales leadership, channel development and a 90-day launch programme for enterprise technology vendors in Asia-Pacific.",
+    "Technical market validation, fractional APAC sales leadership, channel development and a 90-day launch programme for enterprise technology vendors.",
   path: "/services",
 });
 
@@ -76,12 +76,11 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Enterprise technology commercialisation, from market validation to regional revenue."
+        title="Enterprise technology commercialisation, from validated demand to regional revenue."
         intro={
           <p>
-            We help international technology vendors move from market exploration to customer acquisition, pipeline
-            development, closed business and a sustainable regional presence — with direct commercial accountability at every
-            stage.
+            For vendors entering Asia-Pacific and those already there: market validation, full-cycle enterprise sales
+            and channel development, with direct commercial accountability and defined deliverables at every stage.
           </p>
         }
         crumbs={[{ name: "Services", path: "/services" }]}
@@ -95,7 +94,7 @@ export default function ServicesPage() {
 
       <ServicesOverviewSection
         eyebrow="Core services"
-        intro="Three engagements that can be used on their own, in sequence or after the launch programme — from testing whether the market is ready, to building pipeline and closing business, to developing the partners who extend your reach."
+        intro="Three engagements that can be used on their own, in sequence or after the launch programme. Each goes beyond introductions, contact lists and meeting generation, to tested demand, progressed opportunities and productive partners."
       />
 
       <Section tone="white" labelledBy="paths-title">

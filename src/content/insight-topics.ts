@@ -1,58 +1,76 @@
 /**
- * Asia-Pacific Technology Intelligence — the editorial taxonomy for Insights.
+ * Asia-Pacific Enterprise Technology Intelligence: the editorial taxonomy for
+ * Insights.
  *
- * Articles reference a topic with `topic: <id>` in their front matter. Topics
- * with no published content are shown as "in development", never with
- * invented content. Future content types (reports, briefs, downloadable
- * resources) use the same topics; see README → Insights.
+ * Articles reference a topic with `topic: <id>` in their front matter; an
+ * unknown id fails the build. Areas with no published content are shown only as
+ * "planned" research areas, never with invented content. Future content types
+ * (reports, briefs, downloadable resources) use the same areas; see README →
+ * Insights.
  */
-export type InsightTopic = { id: string; name: string; description: string };
+export type InsightGroup = "technology" | "market";
+
+export const insightGroups: { id: InsightGroup; name: string }[] = [
+  { id: "market", name: "Markets and routes to revenue" },
+  { id: "technology", name: "Technology areas" },
+];
+
+export type InsightTopic = { id: string; group: InsightGroup; name: string; description: string };
 
 export const insightTopics: InsightTopic[] = [
   {
     id: "commercialisation",
-    name: "Enterprise software commercialisation",
-    description: "Market entry, regional sales leadership and building a revenue engine in a new territory.",
+    group: "market",
+    name: "Market Entry & Commercialisation",
+    description: "Market entry, regional sales leadership and building revenue in a new territory.",
   },
   {
-    id: "partner-ecosystem",
-    name: "Regional technology partner ecosystem",
-    description: "How distributors, resellers, system integrators and service providers shape buying in the region.",
+    id: "enterprise-procurement",
+    group: "market",
+    name: "Enterprise Technology Procurement",
+    description: "How regional enterprises evaluate, approve and procure complex technology.",
   },
   {
-    id: "buying-behaviour",
-    name: "Enterprise technology buying behaviour",
-    description: "How regional enterprises evaluate, procure and adopt enterprise technology.",
+    id: "regional-demand",
+    group: "market",
+    name: "Regional Technology Demand",
+    description: "Where demand is forming, by market and sector, and what evidence supports it.",
+  },
+  {
+    id: "channel-distribution",
+    group: "market",
+    name: "Channel & Distribution Strategy",
+    description: "How distributors, resellers, system integrators and service providers shape enterprise revenue.",
   },
   {
     id: "ai-automation",
-    name: "AI and automation",
-    description: "Moving AI from pilots to production: platforms, applications, governance, cost and data residency.",
+    group: "technology",
+    name: "Artificial Intelligence & Automation",
+    description: "Moving AI from pilots to production: use cases, governance, cost and data residency.",
   },
   {
     id: "cybersecurity-digital-trust",
-    name: "Cybersecurity and digital trust",
-    description: "Security priorities, regulatory drivers and partner models across the region.",
+    group: "technology",
+    name: "Cybersecurity & Digital Trust",
+    description: "Security priorities, regulatory drivers and routes to market across the region.",
   },
   {
     id: "cloud-it-operations",
-    name: "Cloud infrastructure and IT operations",
-    description: "Cloud-native, platform engineering, observability and IT operations adoption in regional enterprises.",
+    group: "technology",
+    name: "Cloud Infrastructure & IT Operations",
+    description: "Cloud-native, platform engineering, observability and IT operations adoption.",
   },
   {
     id: "data-enterprise-applications",
-    name: "Data and enterprise applications",
-    description: "Data platforms, content, customer experience and revenue software in regional enterprises.",
+    group: "technology",
+    name: "Data & Enterprise Applications",
+    description: "Data platforms, content, customer experience and revenue software.",
   },
   {
     id: "industrial-engineering",
-    name: "Industrial and engineering technology",
-    description: "Industrial, engineering and energy software adoption across Asia-Pacific.",
-  },
-  {
-    id: "country-intelligence",
-    name: "Country-level market intelligence",
-    description: "Commercial perspectives on individual Asia-Pacific markets, starting with Southeast Asia.",
+    group: "technology",
+    name: "Industrial & Engineering Technology",
+    description: "Industrial, engineering and energy software adoption.",
   },
 ];
 

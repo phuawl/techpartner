@@ -18,8 +18,8 @@ export function ServicesRowsSection() {
             className="lg:col-span-7"
           />
           <p className="text-lg leading-relaxed text-ink-muted lg:col-span-5">
-            Use one service or combine them as your regional business develops. Every engagement is scoped to your
-            commercial maturity and objectives.
+            The value goes beyond introductions, contact lists and booked meetings: tested demand, progressed
+            opportunities and productive partners. Use one service or combine them.
           </p>
         </div>
 
