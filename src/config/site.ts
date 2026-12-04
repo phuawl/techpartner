@@ -16,46 +16,43 @@ function stripTrailingSlash(url: string) {
   return url.endsWith("/") ? url.slice(0, -1) : url;
 }
 
+/** The primary public website. */
+const PRIMARY_URL = "https://crestrelay.asia";
+
 /**
- * Canonical origin. Order of preference:
- *  1. NEXT_PUBLIC_SITE_URL (set this for the custom domain)
- *  2. Vercel's production hostname, exposed automatically at build time
- *  3. Vercel's deployment hostname (previews)
- *  4. localhost for local development
+ * Canonical origin: NEXT_PUBLIC_SITE_URL when set, otherwise the primary
+ * domain, so canonical links, the sitemap and social metadata never point at a
+ * deployment or local hostname.
  */
 function resolveSiteUrl(): { url: string; explicit: boolean } {
   const explicit = env("NEXT_PUBLIC_SITE_URL");
   if (explicit) return { url: stripTrailingSlash(explicit), explicit: true };
-  const vercelProduction = env("VERCEL_PROJECT_PRODUCTION_URL");
-  if (vercelProduction) return { url: `https://${vercelProduction}`, explicit: false };
-  const vercelDeployment = env("VERCEL_URL");
-  if (vercelDeployment) return { url: `https://${vercelDeployment}`, explicit: false };
-  return { url: "http://localhost:3000", explicit: false };
+  return { url: PRIMARY_URL, explicit: false };
 }
 
 const site = resolveSiteUrl();
 
 /**
- * Search indexing is only allowed once a canonical URL has been set explicitly
- * and NEXT_PUBLIC_ALLOW_INDEXING is not "false". Unconfigured deployments
- * (such as *.vercel.app previews) are kept out of search results.
+ * Search indexing is only allowed once NEXT_PUBLIC_SITE_URL has been set
+ * explicitly and NEXT_PUBLIC_ALLOW_INDEXING is not "false". Unconfigured
+ * deployments (including previews) are kept out of search results.
  */
 export const indexingAllowed = site.explicit && env("NEXT_PUBLIC_ALLOW_INDEXING") !== "false";
 
 export const siteConfig = {
   /**
-   * Company name — subject to final approval. Change it here (and the short
-   * name) and it updates across the site, metadata, structured data and
-   * social images. The logo sets the first word in bold.
+   * Brand name, written exactly "CrestRelay". The logo artwork is generated
+   * separately: see `brand/README.md`.
    */
-  name: "Asia Technology Partners",
-  shortName: "Asia Tech Partners",
+  name: "CrestRelay",
+  /** Corporate descriptor, shown with the logo and in page titles. */
+  descriptor: "Enterprise Technology Commercialisation",
   /** Brand tagline, used in the footer, final call to action and social images. */
   tagline: "Your technology. Asia-Pacific. New growth.",
   /** Primary positioning line, used in metadata and structured data. */
   positioning: "Specialist enterprise technology commercialisation and revenue growth across Asia-Pacific.",
   description:
-    "Asia Technology Partners is a Singapore-based specialist in enterprise technology commercialisation and revenue growth, supporting innovative technology vendors with market validation, enterprise sales and channel development across Asia-Pacific.",
+    "CrestRelay is a Singapore-based specialist in enterprise technology commercialisation and revenue growth, supporting innovative technology vendors with market validation, enterprise sales and channel development across Asia-Pacific.",
   url: site.url,
   locale: "en_SG",
 

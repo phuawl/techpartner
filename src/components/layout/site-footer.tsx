@@ -44,8 +44,9 @@ export async function SiteFooter() {
         <div className="grid gap-12 border-b border-white/10 py-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Link href="/" className="inline-block rounded-sm" aria-label={`${siteConfig.name} — home`}>
-              <Logo />
+              <Logo className="h-9" />
             </Link>
+            <p className="label-mono mt-4 text-teal">{siteConfig.descriptor}</p>
             <p className="mt-6 max-w-sm text-lg leading-snug font-semibold text-white">{siteConfig.tagline}</p>
             <p className="mt-3 max-w-sm leading-relaxed text-mist">{siteConfig.positioning}</p>
             <p className="mt-6 flex items-center gap-2 text-sm text-white/75">

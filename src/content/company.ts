@@ -288,8 +288,8 @@ export const operatingModel = {
       title: "International technology vendor",
       detail: "Product, pricing, technical validation, implementation and support",
     },
-    atp: {
-      title: "Asia Technology Partners",
+    company: {
+      title: "CrestRelay",
       detail: "Regional strategy, demand generation, opportunity management and partner development",
     },
     customers: {

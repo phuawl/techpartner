@@ -8,6 +8,7 @@
  * If neither is configured, the API reports `not_configured` and the form
  * clearly tells the visitor their message was NOT sent.
  */
+import { siteConfig } from "@/config/site";
 import type { ContactInput, DeliveryStatus } from "./contact";
 import { labelFor } from "./contact-options";
 
@@ -86,7 +87,7 @@ async function sendEmail(data: ContactInput, submittedAt: string) {
       from: env("CONTACT_FROM_EMAIL"),
       to: env("CONTACT_TO_EMAIL")!.split(",").map((e) => e.trim()),
       reply_to: data.email,
-      subject: `Website enquiry: ${subjectName}`,
+      subject: `${siteConfig.name} website enquiry: ${subjectName}`,
       text: plainTextEmail(data, submittedAt),
     }),
     signal: AbortSignal.timeout(10_000),

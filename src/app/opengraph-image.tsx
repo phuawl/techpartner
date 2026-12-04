@@ -1,6 +1,6 @@
 import { renderOgImage, ogSize } from "@/lib/og-image";
 
-export const alt = "Asia Technology Partners — from complex technology to enterprise adoption across Asia-Pacific";
+export const alt = "CrestRelay — from complex technology to enterprise adoption across Asia-Pacific";
 export const size = ogSize;
 export const contentType = "image/png";
 

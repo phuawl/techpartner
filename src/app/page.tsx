@@ -15,7 +15,7 @@ import { InsightsPreviewSection } from "@/components/sections/insights-preview";
 import { CtaBand } from "@/components/sections/cta-band";
 
 export const metadata: Metadata = buildMetadata({
-  title: `${siteConfig.name} | Enterprise Technology Commercialisation`,
+  title: `${siteConfig.name} | ${siteConfig.descriptor}`,
   description:
     "From complex technology to enterprise adoption: market validation, enterprise sales and channel development for technology vendors across Asia-Pacific.",
   path: "/",

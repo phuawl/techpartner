@@ -6,20 +6,21 @@ Status of the site against launch requirements, and the facts and credentials th
 
 | # | Item | Where | Status |
 | --- | --- | --- | --- |
-| 1 | **Set the canonical domain.** Add `NEXT_PUBLIC_SITE_URL=https://<your-domain>` in Vercel (Production), then redeploy. Until this is set, the site is automatically `noindex` and canonical URLs fall back to the Vercel hostname. | Vercel → Settings → Environment Variables | Not set (live site currently publishes `http://localhost:3000` canonicals — fixed in code, needs redeploy) |
-| 2 | **Connect the custom domain** and make it the primary domain; redirect `www` ↔ apex as preferred. | Vercel → Settings → Domains; DNS provider | Not done |
+| 1 | **Enable indexing.** Add `NEXT_PUBLIC_SITE_URL=https://crestrelay.asia` in Vercel (Production), then redeploy — ideally after item 3. Canonical URLs already point at `https://crestrelay.asia`; until the variable is set the site stays `noindex`. | Vercel → Settings → Environment Variables | Not set |
+| 2 | **Finish the domain setup.** `crestrelay.asia` serves the site. `www.crestrelay.asia` failed the TLS handshake when checked on 4 December 2026: add it in Vercel as a redirect to the apex. | Vercel → Settings → Domains; DNS provider | Apex done; `www` outstanding |
 | 3 | **Configure contact delivery** (Resend and/or webhook), send a real test enquiry, confirm receipt, then set `CONTACT_DELIVERY_VERIFIED=true` and redeploy. The visible "Development mode" / "Pre-launch" notice disappears only after this. | Vercel env vars | Not configured |
-| 4 | **Add a public contact email** (`NEXT_PUBLIC_CONTACT_EMAIL`) on the company domain, and the company LinkedIn page if one exists. Without an email, visitors have no fallback if the form fails. | Vercel env vars | Not set |
+| 4 | **Publish a contact email** only after the Google Workspace mailbox exists and has received a test message: set `NEXT_PUBLIC_CONTACT_EMAIL`, and `NEXT_PUBLIC_LINKEDIN_URL` if a company page exists. Without an email, visitors have no fallback if the form fails. | Google Workspace; Vercel env vars | Not set |
 | 5 | **Review the privacy policy** against actual data handling (email provider, CRM, analytics) and confirm who acts as data protection contact. Update `LAST_UPDATED`. | `src/app/privacy/page.tsx` | Template text — needs review |
 | 6 | **Confirm the leadership facts below** (section 3). | `src/content/leadership.ts` | Awaiting confirmation |
-| 7 | **Approve the company name.** The site uses "Asia Technology Partners" provisionally. Check availability (ACRA name search, domain, trademark) before launch; the name changes in one place (`siteConfig.name`). Old ASEAN-branded URLs (pages and the two earlier article URLs) redirect permanently to the new ones. | `src/config/site.ts` | Pending approval |
+| 7 | **Clear the brand.** The company trades as CrestRelay. Before relying on it, run an ACRA name search and a trademark search covering the name and the logo in target markets. Old ASEAN-branded URLs (pages and the two earlier article URLs) redirect permanently to the current ones. | ACRA, IPOS | Not checked |
 
 ## 2. Recommended before launch
 
 - **Leadership name and LinkedIn** (optional) — `NEXT_PUBLIC_LEADERSHIP_NAME`, `NEXT_PUBLIC_LEADERSHIP_TITLE`, `NEXT_PUBLIC_LEADERSHIP_LINKEDIN_URL`. The About page shows a complete leadership section without them; no photograph is needed.
 - **Scheduling link** — `NEXT_PUBLIC_SCHEDULING_URL` (Calendly, Cal.com or HubSpot Meetings). Adds "pick a time" buttons to the contact page.
 - **Analytics** — `NEXT_PUBLIC_ANALYTICS_PROVIDER=plausible` plus domain (cookie-free; no consent banner needed in most cases).
-- **Logo** — the mark is an initial concept. Have it checked before trademark registration or print use.
+- **Logo** — assets are in `brand/`. Complete the trademark search (item 7) before registration or significant print use.
+- **Email signature** — install it after the mailbox is live (`brand/email-signature/INSTALL.md`).
 - **Social preview check** — after the domain is live, paste URLs into LinkedIn's Post Inspector to refresh cached previews.
 
 ## 3. Claims that need the leadership's confirmation
@@ -60,6 +61,16 @@ Claims that are **not** made anywhere on the site: client names, testimonials, c
 - Contact form submitted locally in development mode: it states that the message was not sent.
 - Lighthouse was not re-run for this change; the figures below predate it.
 
+## 3d. Checks after the CrestRelay rebrand (4 December 2026)
+
+- Lint, TypeScript and production build pass.
+- No reference to the previous company name remains in the repository outside dependencies and build output.
+- Crawl of all 18 sitemap pages on the development server: no broken links or anchors; one `h1` per page, titles ≤ 70 and descriptions ≤ 165 characters.
+- Production build: canonical, Open Graph and sitemap addresses use `https://crestrelay.asia`; manifest, favicons and app icons are served.
+- Header, footer and layout checked at 375, 768 and 1280 px on sampled pages; mobile menu and 404 page checked.
+- Contact form submitted locally in development mode: it states that the message was not sent.
+- Not tested: real email delivery, the signature in Gmail or Outlook, and Lighthouse (not re-run).
+
 ## 4. Verified in the pre-launch QA review (30 November 2026)
 
 - Lint, TypeScript and a production build pass; all pages are statically prerendered except `/api/contact`.
@@ -77,7 +88,7 @@ Not testable locally: real email delivery through Resend, the real booking link,
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Production domain, e.g. `https://asiatechpartners.com` |
+| `NEXT_PUBLIC_SITE_URL` | `https://crestrelay.asia` |
 | `RESEND_API_KEY` | Resend API key (Sending access) |
 | `CONTACT_FROM_EMAIL` | Sender on a Resend-verified domain, e.g. `Website <website@yourdomain.com>` |
 | `CONTACT_TO_EMAIL` | Inbox that receives enquiries |

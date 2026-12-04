@@ -1,7 +1,7 @@
 import { getAllArticles, getArticle } from "@/lib/insights";
 import { renderOgImage, ogSize } from "@/lib/og-image";
 
-export const alt = "Asia Technology Partners insight";
+export const alt = "CrestRelay insight";
 export const size = ogSize;
 export const contentType = "image/png";
 

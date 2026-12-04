@@ -3,7 +3,7 @@ import { ogSize, renderOgImage } from "@/lib/og-image";
 
 const service = getService("fractional-apac-sales-leadership")!;
 
-export const alt = `${service.name} — Asia Technology Partners`;
+export const alt = `${service.name} — CrestRelay`;
 export const size = ogSize;
 export const contentType = "image/png";
 

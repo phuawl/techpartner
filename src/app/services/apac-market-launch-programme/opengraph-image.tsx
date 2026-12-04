@@ -1,7 +1,7 @@
 import { launchProgramme } from "@/content/launch-programme";
 import { ogSize, renderOgImage } from "@/lib/og-image";
 
-export const alt = `${launchProgramme.name} — Asia Technology Partners`;
+export const alt = `${launchProgramme.name} — CrestRelay`;
 export const size = ogSize;
 export const contentType = "image/png";
 

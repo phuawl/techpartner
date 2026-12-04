@@ -24,7 +24,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Enterprise Technology Commercialisation`,
+    default: `${siteConfig.name} | ${siteConfig.descriptor}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

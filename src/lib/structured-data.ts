@@ -11,7 +11,8 @@ export function organizationSchema() {
     "@id": orgId,
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: absoluteUrl("/icon.svg"),
+    logo: absoluteUrl("/brand/icon-512.png"),
+    image: absoluteUrl("/opengraph-image"),
     description: siteConfig.description,
     slogan: siteConfig.positioning,
     address: {

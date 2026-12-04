@@ -78,8 +78,8 @@ function DesktopDiagram() {
     >
       <title id="opmodel-svg-title">Operating model diagram</title>
       <desc id="opmodel-svg-desc">
-        The international technology vendor provides product, pricing and approvals to Asia Technology Partners, which
-        returns pipeline, forecasts and market feedback. Asia Technology Partners leads demand generation and
+        The international technology vendor provides product, pricing and approvals to CrestRelay, which
+        returns pipeline, forecasts and market feedback. CrestRelay leads demand generation and
         opportunity management with Asia-Pacific enterprise customers, and recruits and activates regional partners, who
         provide local procurement and delivery to customers. Technical validation, demonstrations, proofs of concept and
         implementation remain with the vendor or its appointed technical partners.
@@ -97,13 +97,13 @@ function DesktopDiagram() {
       <path d="M125,180 V62 H902" fill="none" stroke="#596b7c" strokeWidth="1.5" strokeDasharray="5 6" markerEnd="url(#arrow-slate)" />
       <Label x={515} y={52}>Technical validation · demos · proofs of concept · implementation</Label>
 
-      {/* Vendor ⇄ ATP */}
+      {/* Vendor ⇄ CrestRelay */}
       <path d="M252,238 H462" fill="none" stroke="#0f766e" strokeWidth="1.75" markerEnd="url(#arrow-teal)" />
       <Label x={360} y={226}>Product, pricing, approvals</Label>
       <path d="M468,284 H256" fill="none" stroke="#0f766e" strokeWidth="1.75" markerEnd="url(#arrow-teal)" />
       <Label x={360} y={306}>Pipeline, forecasts, feedback</Label>
 
-      {/* ATP → customers / partners */}
+      {/* CrestRelay → customers / partners */}
       <path d="M722,228 C815,228 810,120 902,120" fill="none" stroke="#0f766e" strokeWidth="1.75" markerEnd="url(#arrow-teal)" />
       <Label x={815} y={166}>Demand generation</Label>
       <Label x={815} y={182}>& opportunity management</Label>
@@ -127,7 +127,7 @@ function DesktopDiagram() {
         x={470}
         y={180}
         tag="REGIONAL EXTENSION"
-        title={["Asia Technology", "Partners"]}
+        title={["CrestRelay"]}
         detail={["Strategy, demand generation,", "opportunities and partners"]}
         emphasis
       />
@@ -181,11 +181,11 @@ function MobileDiagram() {
     <div>
       <MobileNode title={nodes.vendor.title} detail={nodes.vendor.detail} />
       <MobileConnector>Product, pricing and approvals ⇄ pipeline and forecasts</MobileConnector>
-      <MobileNode title={nodes.atp.title} detail={nodes.atp.detail} emphasis />
+      <MobileNode title={nodes.company.title} detail={nodes.company.detail} emphasis />
       <MobileConnector>Demand generation and opportunity management</MobileConnector>
       <MobileNode title={nodes.customers.title} detail={nodes.customers.detail} />
       <div className="my-5 border-t border-line" />
-      <MobileNode title={nodes.atp.title} detail="Partner development" emphasis />
+      <MobileNode title={nodes.company.title} detail="Partner development" emphasis />
       <MobileConnector>Recruitment, activation and joint pipeline</MobileConnector>
       <MobileNode title={nodes.partners.title} detail={nodes.partners.detail} />
       <MobileConnector>Local procurement and delivery to customers</MobileConnector>

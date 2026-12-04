@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { differentiators } from "@/content/company";
 import { Icon } from "@/components/ui/icon";
 import { Container, Section, SectionHeading, TextLink } from "@/components/ui/primitives";
@@ -14,7 +15,7 @@ export function AdvantagesSection() {
             id="why-title"
             dark
             eyebrow="Why us"
-            title="Why work with Asia Technology Partners?"
+            title={`Why work with ${siteConfig.name}?`}
             className="lg:col-span-7"
           />
           <p className="text-lg leading-relaxed text-mist lg:col-span-5">

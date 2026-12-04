@@ -42,3 +42,6 @@ next-env.d.ts
 
 # keep the documented template
 !.env.example
+
+# filled email signature: personal details and a provisional address; keep out of the public repo
+/brand/email-signature/crestrelay-signature.*

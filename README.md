@@ -1,9 +1,11 @@
-# Asia Technology Partners — corporate website
+# CrestRelay — corporate website
 
-The corporate website for **Asia Technology Partners** (company name subject to final approval; change `siteConfig.name` in `src/config/site.ts`), a Singapore-based specialist in enterprise technology commercialisation and revenue growth, for technology vendors entering or growing across Asia-Pacific. Initial operational focus is Singapore and Southeast Asia.
+The corporate website for **CrestRelay** — *Enterprise Technology Commercialisation* — at <https://crestrelay.asia/>. CrestRelay is a Singapore-based specialist in enterprise technology commercialisation and revenue growth, for technology vendors entering or growing across Asia-Pacific. Initial operational focus is Singapore and Southeast Asia.
 
 > Headline: *From complex technology to enterprise adoption across Asia-Pacific.*
 > Tagline: *Your technology. Asia-Pacific. New growth.*
+
+Brand assets, logo rules and the email signature are in [`brand/`](brand/README.md).
 
 **Before going live, work through [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md)** — it lists the remaining blockers, the leadership facts that need confirming and the credentials required.
 
@@ -40,16 +42,20 @@ Open <http://localhost:3000>. With no environment variables set, the site runs f
 | `npm run typecheck` | TypeScript, no emit |
 | `npm run check` | Lint, typecheck and build in sequence — run before deploying |
 | `npm run generate:map` | Regenerate the Southeast Asia map assets (see [Maps](#maps)) |
+| `npm run generate:brand` | Regenerate logos, favicons and social images (see [`brand/README.md`](brand/README.md)) |
 
 ---
 
 ## Project structure
 
 ```
+brand/                     Brand guidelines, logo masters, concepts, email signature
 content/insights/          Markdown articles (front matter + body)
 docs/LAUNCH_CHECKLIST.md   Launch blockers, claims to confirm, credentials needed
+public/brand/              Served brand images (email logo, app icons)
 public/geo/                Generated map SVGs (dark hero base, light markets map)
 scripts/generate-sea-map.mjs  Builds map assets from Natural Earth data
+scripts/generate-brand.mjs    Builds every brand asset from one definition
 src/
   app/                     Routes (App Router)
     page.tsx               Home
@@ -58,13 +64,15 @@ src/
     insights/              Index + [slug] article pages
     contact/  privacy/
     api/contact/route.ts   Contact form endpoint
-    sitemap.ts  robots.ts  opengraph-image.tsx  icon.svg  apple-icon.tsx
+    sitemap.ts  robots.ts  manifest.ts  opengraph-image.tsx
+    favicon.ico  icon.svg  apple-icon.png
   config/site.ts           Company details, contact & integrations
   content/                 All page copy as typed data
     navigation.ts  services.ts  launch-programme.ts  technology.ts  markets.ts
     company.ts  leadership.ts  evidence.ts  insight-topics.ts
   components/
     layout/                Header (dropdown + mobile menu), footer, logo, analytics
+    brand/                 Generated logo geometry
     sections/              Reusable page sections (hero, services, FAQ, CTA, …)
     pages/service-page.tsx Shared template for the three service pages
     geo/                   Hero network map, markets map, generated coordinates
@@ -83,7 +91,8 @@ Almost all copy lives in typed data files, so most edits do not touch components
 
 | To change… | Edit |
 | --- | --- |
-| Company name, tagline, positioning, location | `src/config/site.ts` |
+| Brand name, descriptor, tagline, positioning, location | `src/config/site.ts` |
+| Logo, favicons, social images | `scripts/generate-brand.mjs`, then `npm run generate:brand` |
 | Leadership experience: education, A*STAR, previous employers (roles and periods optional), verified achievements; future team members and country representatives | `src/content/leadership.ts` |
 | Credibility assets: downloadable research reports, case studies, engagement reports, sample market opportunity assessments, channel assessments, commercial opportunity plans, execution dashboards (empty until genuine) | `src/content/evidence.ts`; reusable components in `src/components/credibility/` |
 | Leadership name, title, LinkedIn | environment variables (see below) or `src/content/leadership.ts` |
@@ -141,7 +150,7 @@ All configuration is via environment variables — see [`.env.example`](.env.exa
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical tags, sitemap, Open Graph and JSON-LD. **Set to the custom domain in production.** If unset, the Vercel production hostname is used and the whole site is `noindex` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical tags, sitemap, Open Graph and JSON-LD. If unset, `https://crestrelay.asia` is used and the whole site is `noindex`. **Set it to `https://crestrelay.asia` in production to allow indexing** |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `false` keeps the site `noindex` even when `NEXT_PUBLIC_SITE_URL` is set (staging domains) |
 | `NEXT_PUBLIC_CONTACT_EMAIL`, `_PHONE`, `NEXT_PUBLIC_LINKEDIN_URL` | Public contact channels (footer, contact page, privacy page, structured data) |
 | `NEXT_PUBLIC_LEADERSHIP_NAME`, `_TITLE`, `_LINKEDIN_URL` | Optional details in the About page leadership section |
@@ -188,7 +197,7 @@ Nothing loads by default. Set `NEXT_PUBLIC_ANALYTICS_PROVIDER=plausible` with `N
 - **Typography:** Manrope (headings and body) with IBM Plex Mono for small technical labels, self-hosted through `next/font`.
 - **Motifs:** fine grid backgrounds, a hub-and-spoke network map, diamond list markers, 6 px radii, 1 px borders. Dark hero and conversion sections alternate with light content sections.
 - **Motion:** a short staggered entrance in heroes, route animations on the hero map and subtle hover states. All motion is disabled under `prefers-reduced-motion`.
-- **Logo:** `src/components/layout/logo.tsx` — a Singapore hub (teal) connected to five regional nodes in an expanding fan. This is an **initial concept**, not a cleared trademark; have it reviewed before registering or using it widely.
+- **Logo:** the CrestRelay "rising relay" mark and wordmark, drawn by `src/components/layout/logo.tsx` from generated geometry. Rationale, colours, spacing and minimum sizes are in [`brand/README.md`](brand/README.md). The mark has not been through a trademark search.
 
 ### Maps
 
@@ -222,12 +231,12 @@ The site needs a Node.js runtime for the single API route; everything else is st
 
 **Vercel (simplest):** import the repository and deploy. Preview and unconfigured deployments are automatically `noindex`.
 
-To connect a custom domain on Vercel:
+The primary domain is `crestrelay.asia`. In Vercel:
 
-1. Settings → Domains → add the apex domain (e.g. `example.com`) and `www.example.com`; choose which one redirects to the other.
-2. Create the DNS records Vercel shows (an `A` record for the apex, a `CNAME` for `www`) at your DNS provider and wait for verification.
-3. Settings → Environment Variables → set `NEXT_PUBLIC_SITE_URL=https://example.com` (matching the primary domain) for Production.
-4. Redeploy so canonical URLs, the sitemap and social previews use the new domain and indexing is enabled.
+1. Settings → Domains: keep `crestrelay.asia` as the primary domain; add `www.crestrelay.asia` as a redirect to it.
+2. At the DNS provider, create the records Vercel shows for any domain not yet verified.
+3. Settings → Environment Variables: set `NEXT_PUBLIC_SITE_URL=https://crestrelay.asia` for Production when the site is ready to be indexed.
+4. Redeploy.
 
 **Any Node host (Render, Railway, Fly.io, a VM):**
 

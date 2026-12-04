@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 /** Update this date whenever the policy changes. */
-const LAST_UPDATED = "29 November 2026";
+const LAST_UPDATED = "4 December 2026";
 
 export default function PrivacyPage() {
   const { contact } = siteConfig;
