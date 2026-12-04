@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { AlertTriangle, ChevronDown, CircleCheck, Info, LoaderCircle } from "lucide-react";
 import {
   emptyContact,
+  FIELD_MAX,
   MESSAGE_MAX,
   validateContact,
   validateField,
@@ -16,6 +17,7 @@ import {
   type DeliveryStatus,
 } from "@/lib/contact";
 import type { ContactOptions, Option } from "@/lib/contact-options";
+import { siteConfig } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
 import { buttonClasses } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
@@ -23,9 +25,16 @@ import { cn } from "@/lib/cn";
 type Status =
   | { kind: "idle" }
   | { kind: "submitting" }
-  | { kind: "success" }
+  | { kind: "success"; reference: string }
   | { kind: "not_configured"; message: string }
-  | { kind: "error"; message: string };
+  /** `unconfirmed`: the server's answer never arrived, so delivery is unknown. */
+  | { kind: "error"; message: string; unconfirmed?: boolean };
+
+/** Identifies one submission, so that retrying it cannot send it twice. */
+type Attempt = { submissionId?: string; submittedAt: number; content: string };
+
+const NO_ANSWER =
+  "Check your connection and try again. Your details are still in the form, and retrying will not send them twice.";
 
 const fieldLabels: Record<ContactField, string> = {
   name: "Full name",
@@ -44,7 +53,7 @@ const inputBase =
 
 /**
  * Primary enquiry form. Four required fields; optional context is collapsed.
- * Success is shown only when the server confirms delivery.
+ * Success is shown only when the server confirms the message was accepted.
  */
 export function ContactForm({
   options,
@@ -67,6 +76,8 @@ export function ContactForm({
   const summaryRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   const startedAt = useRef<number | null>(null);
+  const sending = useRef(false);
+  const attempt = useRef<Attempt | null>(null);
 
   useEffect(() => {
     startedAt.current = Date.now();
@@ -99,7 +110,7 @@ export function ContactForm({
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status.kind === "submitting") return;
+    if (sending.current) return;
 
     const trimmed = Object.fromEntries(
       Object.entries(values).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v]),
@@ -114,6 +125,14 @@ export function ContactForm({
       return;
     }
 
+    const content = JSON.stringify(trimmed);
+    if (attempt.current?.content !== content) {
+      // randomUUID needs a secure context; the server copes without it.
+      attempt.current = { submissionId: crypto.randomUUID?.(), submittedAt: Date.now(), content };
+    }
+    const { submissionId, submittedAt } = attempt.current;
+
+    sending.current = true;
     setStatus({ kind: "submitting" });
     try {
       const res = await fetch("/api/contact", {
@@ -121,6 +140,8 @@ export function ContactForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...trimmed,
+          submissionId,
+          submittedAt,
           fax: honeypot,
           elapsedMs: startedAt.current ? Date.now() - startedAt.current : 0,
         }),
@@ -128,7 +149,8 @@ export function ContactForm({
       const body = (await res.json().catch(() => null)) as ContactResponse | null;
 
       if (res.ok && body?.ok && body.delivered) {
-        setStatus({ kind: "success" });
+        attempt.current = null;
+        setStatus({ kind: "success", reference: body.reference });
         setValues(emptyContact);
         setTouched({});
         setSubmitAttempted(false);
@@ -140,17 +162,15 @@ export function ContactForm({
         return;
       } else if (body && !body.ok && body.code === "not_configured") {
         setStatus({ kind: "not_configured", message: body.message });
+      } else if (body && !body.ok) {
+        setStatus({ kind: "error", message: body.message });
       } else {
-        setStatus({
-          kind: "error",
-          message: body && !body.ok ? body.message : "Something went wrong and your enquiry was not sent.",
-        });
+        setStatus({ kind: "error", unconfirmed: true, message: NO_ANSWER });
       }
     } catch {
-      setStatus({
-        kind: "error",
-        message: "We could not reach the server, so your enquiry was not sent. Check your connection and try again.",
-      });
+      setStatus({ kind: "error", unconfirmed: true, message: NO_ANSWER });
+    } finally {
+      sending.current = false;
     }
     requestFocus("status");
   }
@@ -174,7 +194,10 @@ export function ContactForm({
         <CircleCheck aria-hidden="true" className="size-8 text-teal-ink" />
         <h3 className="mt-4 text-xl font-bold text-midnight">Thank you — your message has been sent.</h3>
         <p className="mt-3 leading-relaxed text-ink">
-          We will reply by email {responseTime} to arrange a time that suits your time zone.
+          {siteConfig.name} will reply by email {responseTime} to arrange a time that suits your time zone.
+        </p>
+        <p className="mt-3 text-sm text-ink-muted">
+          Your reference: <span className="font-mono font-medium text-midnight">{status.reference}</span>
         </p>
         <button
           type="button"
@@ -189,18 +212,18 @@ export function ContactForm({
 
   return (
     <form noValidate onSubmit={onSubmit} aria-describedby={id("privacy")} className="space-y-6">
-      {deliveryStatus !== "live" && (
+      {deliveryStatus !== "ready" && (
         <div className="flex gap-3 rounded-md border border-warning/30 bg-warning-50 p-4 text-sm leading-relaxed text-ink">
           <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warning" />
-          {deliveryStatus === "not_configured" ? (
+          {deliveryStatus === "development" ? (
             <p>
               <strong className="font-semibold">Development mode.</strong> Form delivery has not been configured on
-              this deployment, so messages are validated but not sent.{emailFallback}
+              this development server, so messages are validated but not sent.{emailFallback}
             </p>
           ) : (
             <p>
-              <strong className="font-semibold">Pre-launch.</strong> Form delivery is being tested. If you do not hear
-              back {responseTime}, please contact us another way.{emailFallback}
+              <strong className="font-semibold">Online enquiries are temporarily unavailable.</strong> Messages sent
+              through this form cannot be delivered at the moment. Please try again later.{emailFallback}
             </p>
           )}
         </div>
@@ -233,6 +256,7 @@ export function ContactForm({
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField
           id={id("name")}
+          maxLength={FIELD_MAX.name}
           label={fieldLabels.name}
           required
           autoComplete="name"
@@ -243,6 +267,7 @@ export function ContactForm({
         />
         <TextField
           id={id("email")}
+          maxLength={FIELD_MAX.email}
           label={fieldLabels.email}
           type="email"
           required
@@ -257,6 +282,7 @@ export function ContactForm({
       </div>
       <TextField
         id={id("company")}
+        maxLength={FIELD_MAX.company}
         label={fieldLabels.company}
         required
         autoComplete="organization"
@@ -297,6 +323,7 @@ export function ContactForm({
         <div className="grid gap-5 border-t border-line p-4 sm:grid-cols-2">
           <TextField
             id={id("website")}
+            maxLength={FIELD_MAX.website}
             label={fieldLabels.website}
             autoComplete="url"
             inputMode="url"
@@ -308,6 +335,7 @@ export function ContactForm({
           />
           <TextField
             id={id("jobTitle")}
+            maxLength={FIELD_MAX.jobTitle}
             label={fieldLabels.jobTitle}
             autoComplete="organization-title"
             value={values.jobTitle}
@@ -368,7 +396,10 @@ export function ContactForm({
           <div role="alert" className="flex gap-3 rounded-md border border-danger/40 bg-danger-50 p-4 text-sm leading-relaxed">
             <AlertTriangle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-danger" />
             <p>
-              <strong className="font-semibold text-danger">Your message was not sent.</strong> {status.message}
+              <strong className="font-semibold text-danger">
+                {status.unconfirmed ? "We could not confirm that your message was sent." : "Your message was not sent."}
+              </strong>{" "}
+              {status.message}
               {emailFallback}
             </p>
           </div>
@@ -438,10 +469,12 @@ function TextField({
   autoComplete,
   inputMode,
   placeholder,
+  maxLength,
   onChange,
   onBlur,
 }: {
   id: string;
+  maxLength?: number;
   label: string;
   value: string;
   error?: string;
@@ -462,6 +495,7 @@ function TextField({
         id={id}
         type={type}
         value={value}
+        maxLength={maxLength}
         required={required}
         aria-required={required || undefined}
         aria-invalid={error ? true : undefined}

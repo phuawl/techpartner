@@ -8,7 +8,7 @@ Status of the site against launch requirements, and the facts and credentials th
 | --- | --- | --- | --- |
 | 1 | **Enable indexing.** Add `NEXT_PUBLIC_SITE_URL=https://crestrelay.asia` in Vercel (Production), then redeploy — ideally after item 3. Canonical URLs already point at `https://crestrelay.asia`; until the variable is set the site stays `noindex`. | Vercel → Settings → Environment Variables | Not set |
 | 2 | **Finish the domain setup.** `crestrelay.asia` serves the site. `www.crestrelay.asia` failed the TLS handshake when checked on 4 December 2026: add it in Vercel as a redirect to the apex. | Vercel → Settings → Domains; DNS provider | Apex done; `www` outstanding |
-| 3 | **Configure contact delivery** (Resend and/or webhook), send a real test enquiry, confirm receipt, then set `CONTACT_DELIVERY_VERIFIED=true` and redeploy. The visible "Development mode" / "Pre-launch" notice disappears only after this. | Vercel env vars | Not configured |
+| 3 | **Contact delivery.** Resend is configured on the verified domain `notify.crestrelay.asia`, and a test enquiry from the live form was received on 4 December 2026. Retest after any change to the delivery variables. | Vercel env vars | Done |
 | 4 | **Publish a contact email** only after the Google Workspace mailbox exists and has received a test message: set `NEXT_PUBLIC_CONTACT_EMAIL`, and `NEXT_PUBLIC_LINKEDIN_URL` if a company page exists. Without an email, visitors have no fallback if the form fails. | Google Workspace; Vercel env vars | Not set |
 | 5 | **Review the privacy policy** against actual data handling (email provider, CRM, analytics) and confirm who acts as data protection contact. Update `LAST_UPDATED`. | `src/app/privacy/page.tsx` | Template text — needs review |
 | 6 | **Confirm the leadership facts below** (section 3). | `src/content/leadership.ts` | Awaiting confirmation |
@@ -71,6 +71,13 @@ Claims that are **not** made anywhere on the site: client names, testimonials, c
 - Contact form submitted locally in development mode: it states that the message was not sent.
 - Not tested: real email delivery, the signature in Gmail or Outlook, and Lighthouse (not re-run).
 
+## 3e. Contact form delivery changes (4 December 2026)
+
+- Removed the "Pre-launch" notice. `CONTACT_DELIVERY_VERIFIED` is no longer read; it can stay in Vercel or be deleted.
+- New HTML and plain-text enquiry notification; duplicate protection; stricter validation.
+- Tested locally against a stand-in provider: accepted, rejected, unreachable, duplicate, spam-guard and missing-configuration cases.
+- Still to check after deployment: one real enquiry, its appearance in Gmail and that Reply addresses the visitor.
+
 ## 4. Verified in the pre-launch QA review (30 November 2026)
 
 - Lint, TypeScript and a production build pass; all pages are statically prerendered except `/api/contact`.
@@ -93,7 +100,6 @@ Not testable locally: real email delivery through Resend, the real booking link,
 | `CONTACT_FROM_EMAIL` | Sender on a Resend-verified domain, e.g. `Website <website@yourdomain.com>` |
 | `CONTACT_TO_EMAIL` | Inbox that receives enquiries |
 | `CONTACT_WEBHOOK_URL` / `CONTACT_WEBHOOK_SECRET` | Optional CRM or automation webhook |
-| `CONTACT_DELIVERY_VERIFIED` | Set to `true` only after a successful end-to-end test |
 | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_LINKEDIN_URL` | Public contact channels |
 | `NEXT_PUBLIC_LEADERSHIP_NAME`, `NEXT_PUBLIC_LEADERSHIP_TITLE`, `NEXT_PUBLIC_LEADERSHIP_LINKEDIN_URL` | Optional About page details |
 | `NEXT_PUBLIC_SCHEDULING_URL` | Booking link |

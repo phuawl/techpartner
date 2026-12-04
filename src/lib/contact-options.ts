@@ -3,7 +3,7 @@
  * normalisation. Options are passed to the client form as props.
  */
 import { technologyPillars } from "@/content/technology";
-import { MESSAGE_MAX, type ContactInput } from "./contact";
+import { FIELD_MAX, MESSAGE_MAX, type ContactInput } from "./contact";
 
 export type Option = { value: string; label: string };
 
@@ -28,8 +28,17 @@ export const contactOptions = {
 
 export type ContactOptions = typeof contactOptions;
 
+/** Control, zero-width and text-direction characters that have no place in a form field. */
+const HIDDEN_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200B\u200E\u200F\u2028-\u202E\u2066-\u2069\uFEFF]/g;
+
+/** A single-line value: line breaks and tabs collapse to spaces. */
 function str(v: unknown, max: number) {
-  return typeof v === "string" ? v.trim().slice(0, max) : "";
+  return typeof v === "string" ? v.replace(HIDDEN_CHARS, "").replace(/\s+/g, " ").trim().slice(0, max) : "";
+}
+
+/** Multi-line text keeps its line breaks. */
+function multiline(v: unknown, max: number) {
+  return typeof v === "string" ? v.replace(/\r\n?/g, "\n").replace(HIDDEN_CHARS, "").trim().slice(0, max) : "";
 }
 
 function pick(v: unknown, options: Option[]) {
@@ -40,12 +49,13 @@ function pick(v: unknown, options: Option[]) {
 export function normaliseContact(raw: unknown): ContactInput {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   return {
-    name: str(r.name, 120),
-    email: str(r.email, 254),
-    company: str(r.company, 160),
-    message: typeof r.message === "string" ? r.message.trim().slice(0, MESSAGE_MAX + 1) : "",
-    website: str(r.website, 300),
-    jobTitle: str(r.jobTitle, 120),
+    name: str(r.name, FIELD_MAX.name),
+    // One character over the limit is kept so that validation rejects it rather than silently shortening it.
+    email: str(r.email, FIELD_MAX.email + 1),
+    company: str(r.company, FIELD_MAX.company),
+    message: multiline(r.message, MESSAGE_MAX + 1),
+    website: str(r.website, FIELD_MAX.website),
+    jobTitle: str(r.jobTitle, FIELD_MAX.jobTitle),
     enquirerType: pick(r.enquirerType, contactOptions.enquirerType),
     presence: pick(r.presence, contactOptions.presence),
     technology: pick(r.technology, contactOptions.technology),

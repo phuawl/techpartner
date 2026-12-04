@@ -6,11 +6,10 @@
  *   • A JSON webhook for CRMs / automation  (CONTACT_WEBHOOK_URL, optional CONTACT_WEBHOOK_SECRET)
  *
  * If neither is configured, the API reports `not_configured` and the form
- * clearly tells the visitor their message was NOT sent.
+ * tells the visitor their message was NOT sent.
  */
-import { siteConfig } from "@/config/site";
-import type { ContactInput, DeliveryStatus } from "./contact";
-import { labelFor } from "./contact-options";
+import type { DeliveryStatus } from "./contact";
+import { detailRows, emailHtml, emailSubject, emailText, type Submission } from "./contact-email";
 
 type Channel = "email" | "webhook";
 
@@ -19,9 +18,16 @@ function env(name: string) {
   return v && v.trim() ? v.trim() : null;
 }
 
+function recipients() {
+  return (env("CONTACT_TO_EMAIL") ?? "")
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
+}
+
 export function configuredChannels(): Channel[] {
   const channels: Channel[] = [];
-  if (env("RESEND_API_KEY") && env("CONTACT_TO_EMAIL") && env("CONTACT_FROM_EMAIL")) channels.push("email");
+  if (env("RESEND_API_KEY") && recipients().length > 0 && env("CONTACT_FROM_EMAIL")) channels.push("email");
   if (env("CONTACT_WEBHOOK_URL")) channels.push("webhook");
   return channels;
 }
@@ -30,73 +36,41 @@ export function isDeliveryConfigured() {
   return configuredChannels().length > 0;
 }
 
-/**
- * "live" only once CONTACT_DELIVERY_VERIFIED=true has been set after a
- * successful end-to-end test. Until then the site keeps a visible notice.
- */
 export function deliveryStatus(): DeliveryStatus {
-  if (!isDeliveryConfigured()) return "not_configured";
-  return env("CONTACT_DELIVERY_VERIFIED") === "true" ? "live" : "unverified";
+  if (isDeliveryConfigured()) return "ready";
+  return process.env.NODE_ENV === "production" ? "unavailable" : "development";
 }
 
-function summarise(data: ContactInput) {
-  const opt = (group: "enquirerType" | "presence" | "technology", v: string) => (v ? labelFor(group, v) : "—");
-  return {
-    name: data.name,
-    email: data.email,
-    company: data.company,
-    message: data.message,
-    website: data.website || "—",
-    jobTitle: data.jobTitle || "—",
-    enquirerType: opt("enquirerType", data.enquirerType),
-    presence: opt("presence", data.presence),
-    technology: opt("technology", data.technology),
-  };
-}
-
-function plainTextEmail(data: ContactInput, submittedAt: string) {
-  const s = summarise(data);
-  return [
-    `New introductory call request from ${s.name} (${s.company})`,
-    "",
-    `Name:               ${s.name}`,
-    `Work email:         ${s.email}`,
-    `Company:            ${s.company}`,
-    `Website:            ${s.website}`,
-    `Job title:          ${s.jobTitle}`,
-    `Enquirer type:      ${s.enquirerType}`,
-    `APAC presence:      ${s.presence}`,
-    `Technology:         ${s.technology}`,
-    "",
-    "Message:",
-    s.message,
-    "",
-    `Submitted: ${submittedAt}`,
-  ].join("\n");
-}
-
-async function sendEmail(data: ContactInput, submittedAt: string) {
-  const subjectName = data.company.replace(/[\r\n]+/g, " ").slice(0, 80);
+/** Resolves only when Resend has accepted the message and returned its id. */
+async function sendEmail(submission: Submission, idempotencyKey: string) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env("RESEND_API_KEY")}`,
       "Content-Type": "application/json",
+      // A retry of the same submission within 24 hours is not sent twice.
+      "Idempotency-Key": idempotencyKey,
     },
     body: JSON.stringify({
       from: env("CONTACT_FROM_EMAIL"),
-      to: env("CONTACT_TO_EMAIL")!.split(",").map((e) => e.trim()),
-      reply_to: data.email,
-      subject: `${siteConfig.name} website enquiry: ${subjectName}`,
-      text: plainTextEmail(data, submittedAt),
+      to: recipients(),
+      reply_to: submission.data.email,
+      subject: emailSubject(submission.data),
+      html: emailHtml(submission),
+      text: emailText(submission),
     }),
     signal: AbortSignal.timeout(10_000),
   });
-  if (!res.ok) throw new Error(`Email provider responded ${res.status}`);
+  const body = (await res.json().catch(() => null)) as { id?: unknown; name?: unknown } | null;
+  if (!res.ok || typeof body?.id !== "string") {
+    // Log the provider's error code only: its messages can quote addresses.
+    const code = typeof body?.name === "string" ? ` (${body.name})` : "";
+    throw new Error(`Email provider responded ${res.status}${code}`);
+  }
 }
 
-async function sendWebhook(data: ContactInput, submittedAt: string) {
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
+async function sendWebhook({ data, reference, submittedAt }: Submission, idempotencyKey: string) {
+  const headers: Record<string, string> = { "Content-Type": "application/json", "Idempotency-Key": idempotencyKey };
   const secret = env("CONTACT_WEBHOOK_SECRET");
   if (secret) headers["X-Webhook-Secret"] = secret;
   const res = await fetch(env("CONTACT_WEBHOOK_URL")!, {
@@ -105,9 +79,10 @@ async function sendWebhook(data: ContactInput, submittedAt: string) {
     body: JSON.stringify({
       type: "contact_enquiry",
       source: "website",
-      submittedAt,
+      reference,
+      submittedAt: submittedAt.toISOString(),
       data,
-      labels: summarise(data),
+      labels: Object.fromEntries(detailRows(data)),
     }),
     signal: AbortSignal.timeout(10_000),
   });
@@ -115,20 +90,23 @@ async function sendWebhook(data: ContactInput, submittedAt: string) {
 }
 
 /**
- * Sends the enquiry through every configured channel. Succeeds if at least
- * one channel accepted it; failures are logged server-side without the
- * enquiry contents.
+ * Sends the enquiry through every configured channel. When email is configured,
+ * the enquiry counts as delivered only if the email provider accepted it;
+ * otherwise the webhook decides. Failures are logged without enquiry contents.
  */
-export async function deliverEnquiry(data: ContactInput): Promise<{ delivered: boolean; channels: Channel[] }> {
+export async function deliverEnquiry(submission: Submission, idempotencyKey: string): Promise<boolean> {
   const channels = configuredChannels();
-  const submittedAt = new Date().toISOString();
   const results = await Promise.allSettled(
-    channels.map((c) => (c === "email" ? sendEmail(data, submittedAt) : sendWebhook(data, submittedAt))),
+    channels.map((c) =>
+      c === "email" ? sendEmail(submission, idempotencyKey) : sendWebhook(submission, idempotencyKey),
+    ),
   );
-  const delivered: Channel[] = [];
   results.forEach((r, i) => {
-    if (r.status === "fulfilled") delivered.push(channels[i]);
-    else console.error(`[contact] ${channels[i]} delivery failed:`, r.reason instanceof Error ? r.reason.message : r.reason);
+    if (r.status === "rejected") {
+      const reason = r.reason instanceof Error ? r.reason.message : "unknown error";
+      console.error(`[contact] ${submission.reference}: ${channels[i]} delivery failed: ${reason}`);
+    }
   });
-  return { delivered: delivered.length > 0, channels: delivered };
+  // "email" is listed first, so the first result is the deciding channel.
+  return results[0]?.status === "fulfilled";
 }

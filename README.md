@@ -158,26 +158,24 @@ All configuration is via environment variables — see [`.env.example`](.env.exa
 | `NEXT_PUBLIC_SCHEDULING_URL`, `_LABEL` | Calendly / Cal.com / HubSpot Meetings link |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Email delivery for the contact form |
 | `CONTACT_WEBHOOK_URL`, `CONTACT_WEBHOOK_SECRET` | Webhook delivery for CRM / automation |
-| `CONTACT_DELIVERY_VERIFIED` | `true` once a real test enquiry has been received; removes the pre-launch notice |
 | `NEXT_PUBLIC_ANALYTICS_PROVIDER` + provider settings | Plausible or GA4 |
 
 ### Contact form delivery
 
 `POST /api/contact` validates the submission with the same rules as the browser form (`src/lib/contact.ts`), then sends it through every configured channel (`src/lib/contact-delivery.ts`):
 
-- **Email** via the [Resend](https://resend.com) HTTP API — set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (on a domain verified with Resend). The visitor's address is set as `reply_to`.
-- **Webhook** — set `CONTACT_WEBHOOK_URL` to receive a JSON `POST` (`{ type, source, submittedAt, data, labels }`). Use it to create CRM records via HubSpot, Pipedrive or Salesforce workflows, or through Zapier, Make or n8n. If `CONTACT_WEBHOOK_SECRET` is set it is sent as `X-Webhook-Secret` so the receiver can verify the request.
+- **Email** via the [Resend](https://resend.com) HTTP API — set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (on a domain verified with Resend). The notification is branded HTML with a plain-text alternative (`src/lib/contact-email.ts`), subject `[CrestRelay] New Website Enquiry — {Company}`, with every submitted field, a reference and the time in Singapore time. The visitor's address is set as `reply_to`.
+- **Webhook** — set `CONTACT_WEBHOOK_URL` to receive a JSON `POST` (`{ type, source, reference, submittedAt, data, labels }`). Use it to create CRM records via HubSpot, Pipedrive or Salesforce workflows, or through Zapier, Make or n8n. If `CONTACT_WEBHOOK_SECRET` is set it is sent as `X-Webhook-Secret` so the receiver can verify the request.
 
 The form asks for four things — name, work email, company and a short message. Website, job title, enquirer type, regional presence and technology category sit in a collapsed "Add context (optional)" panel.
 
 Behaviour:
 
-- **Nothing configured:** the API returns `503 not_configured`; the form shows an amber "Development mode — your enquiry was not sent" message (and the public contact email, if set). A notice above the form says the same before submission.
-- **Delivered through at least one channel:** `200` and a success message. Success is **never** shown unless delivery was confirmed.
-- **Configured but not yet verified:** messages are sent, and a "Pre-launch" notice asks visitors to use another channel if they do not hear back. Send a real test enquiry, confirm it arrives, then set `CONTACT_DELIVERY_VERIFIED=true` and redeploy.
-- **All channels failed:** `502`, and the visitor is told the enquiry was not sent. Failures are logged without the enquiry contents.
+- **Nothing configured:** the API returns `503 not_configured` and nothing is sent. A local development server shows a "Development mode" notice; a production build says online enquiries are temporarily unavailable.
+- **Configured:** no notice is shown. A confirmation with the reference appears only after the email provider accepts the message (if only a webhook is configured, after the webhook accepts it).
+- **Delivery failed:** `502`, and the visitor is told the enquiry was not sent. Their entries stay in the form. Failures are logged with the reference and error code, without the enquiry contents.
 
-Built-in protections: JSON-only requests, same-origin check, 20 KB size limit, a hidden honeypot field, a time-to-fill check (submissions under 2.5 seconds are rejected), option allow-lists, length limits and a best-effort in-memory rate limit (5 submissions / 10 minutes / IP). On serverless or multi-instance hosting the in-memory limiter is per instance; add a shared limiter (CDN/WAF rule or KV store) if spam becomes an issue.
+Built-in protections: JSON-only requests, same-origin check, size limit, a hidden honeypot field, a time-to-fill check (submissions under 2.5 seconds are rejected), option allow-lists, length limits, removal of hidden control characters, strict email validation, HTML escaping, and a best-effort in-memory rate limit (5 submissions / 10 minutes / IP). Retrying one submission does not send it twice: it carries the same id, which becomes the provider's idempotency key (honoured by Resend for 24 hours). On serverless or multi-instance hosting the rate limiter is per instance; add a shared limiter (for example a Vercel Firewall rule) if spam becomes an issue.
 
 To use a different email provider, replace `sendEmail` in `src/lib/contact-delivery.ts` — the rest of the flow is provider-agnostic.
 
